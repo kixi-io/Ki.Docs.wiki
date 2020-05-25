@@ -5,7 +5,7 @@ Ki Data (KD) is a simple and concise declarative language used to describe typed
 **Examples**
 ```
 favorite_books {
-  book "Lord of the Rings" author="J. R. R. Tolkien" published=1937/9/21
+  book "The Hobbit" author="J. R. R. Tolkien" published=1937/9/21
   book "Dune" author="Frank Herbert" published=1965/8/1
 }
 
