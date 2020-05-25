@@ -107,15 +107,6 @@ size=5
 size 5
 ```
 
-Because of its terse syntax and type inference capabilities, SDLang is ideally suited to applications such as
-* Configuration Files
-* Build Files
-* Property Files
-* Object Serialization
-* Log files (formatting and parsing)
-
-SDLang was designed to be language agnostic. Currently the Java / Kotlin API is in beta. The next version will be Swift followed by C#.
-
 ## Identifiers
 
 An Ki identifier starts with a unicode letter, emoji or underscore (\_) followed by zero or more unicode letters, numbers, underscores (\_), and dollar signs ($). Examples of valid identifiers are:
@@ -273,7 +264,8 @@ tag4 "fum"
 KD files (any file ending with the extension .kd) should always be encoded using UTF-8. The use of unicode escaping (such as the \uxxxx format used by Java and C#) is not supported or required. Non ASCII characters should be entered directly using a UTF-8 capable editor.
 
 **Note**: ASCII is transparently encoded in UTF8, so ASCII files can be used if only ASCII characters are required.
-# Example SDL File
+
+## Example SDL File
 
 ```
 # a tag having only a name
@@ -342,7 +334,18 @@ matrix {
 #     List rows = tag.getChild("matrix").getChildrenValues("content");
 ```
 
-# References
+## Uses
+
+Because of its terse syntax and type inference capabilities, KD is ideally suited to applications such as:
+* Configuration Files
+* Build Files
+* Property Files
+* Object Serialization
+* Log files (formatting and parsing)
+
+KD was designed to be language agnostic. Currently the Java / Kotlin API is in beta. The next supported language will be Swift followed by C#.
+
+## References
 
 The following languages and frameworks were researched during the development of KD:
 
