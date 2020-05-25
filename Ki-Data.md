@@ -76,7 +76,7 @@ Tags can be listed separated by semicolons on the same line:
 
 # Anonymous Tags
 
-Tags with no name are known as anonymous tags. In SDLang-D, they are automatically assigned empty string ("") as their name. In other implementations, they are automatically assigned the name "content".
+Tags with no name are known as anonymous tags. They are automatically assigned empty string ("") as their name.
 
 **Example: An Anonymous Tag**
 
@@ -87,7 +87,7 @@ greetings {
 
 # If we have a handle on the "greetings" tag we can access the
 # anonymous child tag by calling
-#    Tag child1 = greetingTag.getTag("");
+#    Tag child1 = greetingTag.getChild(0)
 ```
 
 **Note**: Anonymous tags must have at least one value
@@ -111,27 +111,26 @@ Because of its terse syntax and type inference capabilities, SDLang is ideally s
 
 SDLang was designed to be language agnostic. Currently the Java / Kotlin API is in beta. The next version will be Swift followed by C#.
 
-# Identifiers
+## Identifiers
 
-An SDLang identifier starts with a unicode letter or underscore (\_) followed by zero or more unicode letters, numbers, underscores (\_), dashes (-), periods (.) and dollar signs ($). Examples of valid identifiers are:
+An Ki identifier starts with a unicode letter, emoji or underscore (\_) followed by zero or more unicode letters, numbers, underscores (\_), and dollar signs ($). Examples of valid identifiers are:
 
 * myName
+* _myName
+* 😀myName
 * myName123
-* my-name
 * my_name
-* _my-name
 * my_name_
-* com.ikayzo.foo
 
 # Literals
 
-SDLang supports 13 literal types. They are (parenthesis indicate optional components):
+SDLang supports 15 literal types. They are (parenthesis indicate optional components):
 
 1. unicode string - examples: "hello" or `aloha`
 2. unicode character - example: '/'
     * **Note**: \uXXXX style unicode escapes are not supported (or needed because sdl files are UTF8)
 3. integer (32 bits signed) - example: 123
-4. long integer (64 bits signed) - examples: 123L or 123l
+4. long (64 bits signed) - examples: 123L or 123l
 5. float (32 bits signed) - examples 123.43F or 123.43f
 6. double float (64 bits signed) - example: 123.43 or 123.43d or 123.43D
 7. decimal (128+ bits signed*) - example: 123.44BD or 123.44bd
@@ -149,8 +148,12 @@ SDLang supports 13 literal types. They are (parenthesis indicate optional compon
       * 23d:05:21:23.532 (23 days, 5 hours, 21 minutes, 23 seconds, 532 milliseconds)
      * note 1: hours, minutes, and seconds are required - days and milliseconds are optional
      * note 2: if the day component is included it must be suffixed with a lower case 'd'
-12. binary [standard Base64] example - [sdf789GSfsb2+3324sf2]
-13. null A literal for a null value (must be lower case) example - null
+13. URL - example http://cnn.com, https://cnet.com
+14. binary [standard Base64] example - [sdf789GSfsb2+3324sf2]
+15. range
+16. list
+17. map
+15. nil or null - A literal for no value (must be lower case) example - nil
 
 # String Literals
 
