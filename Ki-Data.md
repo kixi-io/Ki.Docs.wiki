@@ -132,7 +132,7 @@ SDLang supports 15 literal types. They are (parenthesis indicate optional compon
 7. decimal (128+ bits signed*) - example: 123.44BD or 123.44bd
     * **Note**: For platforms that do not support this level of precision, decimal should resolve to the most accurate decimal representation possible.
 8. boolean - examples: true or false or on or off
-9. date yyyy/mm/dd - example 2005/12/05
+9. date yyyy/mm/dd - example: 2005/12/05
 10. date time yyyy/mm/dd hh:mm(:ss)(.xxx)(-ZONE)
     * example - 2005/12/05 05:21:23.532-JST
     * **notes**: uses a 24 hour clock (0-23), only hours and minutes are mandatory
@@ -144,12 +144,18 @@ SDLang supports 15 literal types. They are (parenthesis indicate optional compon
       * 23d:05:21:23.532 (23 days, 5 hours, 21 minutes, 23 seconds, 532 milliseconds)
      * note 1: hours, minutes, and seconds are required - days and milliseconds are optional
      * note 2: if the day component is included it must be suffixed with a lower case 'd'
-13. URL - example http://cnn.com, https://cnet.com
-14. binary [standard Base64] example - [sdf789GSfsb2+3324sf2]
-15. range
-16. list
-17. map
-15. nil or null - A literal for no value (must be lower case) example - nil
+13. URL - examples: http://cnn.com, https://cnet.com
+14. binary [standard Base64] example: [sdf789GSfsb2+3324sf2]
+15. range - major.minor.micro.qualifier
+    * examples
+      * 2...5
+      * 2.0..<3.5
+      * 4<..5
+      * 2.0<.<7.0
+      * 5.9.2.beta ... 6.5.1 # version range
+16. list - example: [1 2 3]
+17. map - examples: [name="Rufus" color="rust"], ["name"="Rufus" "color"="rust"] 
+15. nil or null - A literal for no value (must be lower case) - example: nil
 
 ### String Literals
 
