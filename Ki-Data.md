@@ -347,6 +347,7 @@ Because of its terse syntax and type inference capabilities, KD is ideally suite
 * Build Files
 * Property Files
 * Object Serialization
+* UI Layouts (forms, etc.)
 * Log files (formatting and parsing)
 
 KD was designed to be language agnostic. Currently the Java / Kotlin API is in beta. The next supported language will be Swift followed by C#.
