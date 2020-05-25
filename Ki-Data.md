@@ -2,11 +2,16 @@
 
 Ki Data (KD) is a simple and concise declarative language used to describe typed values, ranges, lists, maps, trees and grids. Although XML is an excellent format for marking up documents and embedding in free form text, it can be a cumbersome for expressing basic data structures. KD is ideal for uses ranging from build files to object serialization.
 
-**Example**
+**Examples**
 ```
 favorite_books {
   book "Lord of the Rings" author="J. R. R. Tolkien" published=1937/9/21
   book "Dune" author="Frank Herbert" published=1965/8/1
+}
+
+requires {
+  module http://kixi.io/packages/widgets version = 5.2.beta ..< 6.0
+  module http://kixi.io/packages/kd version = 5.0.0 ... _
 }
 ```
 
@@ -74,7 +79,7 @@ Tags can be listed separated by semicolons on the same line:
     tag1; tag2 "a value"; tag3 name="foo"
 ```
 
-# Anonymous Tags
+## Anonymous Tags
 
 Tags with no name are known as anonymous tags. They are automatically assigned empty string ("") as their name.
 
