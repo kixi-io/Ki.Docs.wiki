@@ -1,0 +1,102 @@
+# Q: Is KD trying to replace XML? What is the relationship?
+
+KD is not trying to replace XML. XML is an excellent format for marking up documents, describing metadata, mixing tags in free form text, and many other applications.
+
+XML is also commonly used for properties files, configuration files, and object serialization. For these purposes, KD offers a terser and more perspicuous syntax. KD is type aware and allows data structures such as ranges, lists, maps, trees and grids to be easily represented.
+
+Lets look at a snippet from a configuration file represented in both languages.
+
+**XML**
+
+```XML
+<path id="prog.src">
+    <pathelement path="${src.dir}" />
+    <pathelement path="${res.dir}" />
+    <pathelement path="${external.src.dir}" />
+</path>
+
+<target name="prog.tests" depends="prog.build" echo="true">
+    <java classname="org.ikayzo.sdl.PackageTests" failonerror="true" dir="${basedir}/test" fork="true">
+        <arg value="-d" />
+        <arg value="${basedir}/test" />
+    </java>
+</target>
+```
+
+An SDLang equivalent is shorter, more readable, and type aware:
+
+``` 
+paths "prog.src" {
+    "${src.dir}" "${res.dir}" "${external.src.dir}"  
+}
+
+target "prog.tests" depends="prog.build" echo=on {
+    java "-d" "${basedir}/test" "org.ikayzo.sdl.PackageTests" failonerror=true \
+        dir="${basedir}/test" fork=true
+}
+```
+
+# Q: How mature is KD? Is it safe to use on my project?
+
+SDL, KD's predecessor, was released in 2005. It is in use on a number of large projects and is actively maintained by multiple contributors. 
+
+# Q: Can I use KD with older versions of Java (pre Java 11)?
+
+KD.Java uses new language features introduced in Java 11. The included binaries will only work with Java 11 or later.
+
+# Q: Can I use KD with older versions of C#?
+
+KD.NET requires C# 5.0. There are currently no known plans to provide support for earlier versions, but if you would like to contribute a backport, by all means, feel free to fork the project.
+
+# Q: I have a question about KD. Who can help me?
+
+TODO
+
+# Q: Are the KD libraries thread-safe?
+
+The Tag data structure is not thread-safe. It is up to you to handle thread safety in a way most appropriate to your application. For Java and Kotlin, if multiple threads have access to a tree of Tags it's a good idea to synchronize on the root Tag.
+
+# Q: If tags are nested to very deep levels, doesn't the lack of a closing name cause confusion?
+
+It is our experience that for most purposes SDL doesn't need to be nested as deeply as XML (because of the value lists, anonymous tags, etc.) If you need deeply nested SDL tags you can add a simple comment to the close bracket to avoid confusion.
+
+```
+tag1 {
+    tag2 {
+        tag3 {
+        }
+    } # tag2
+} # tag1
+```
+
+Besides, the lack of a closing name works fine for most programming languages ;)
+
+# Q: Does the order of values, attributes, or children in a Tag matter?
+
+The order of values and children is significant. Duplicates are allowed and the order in which they are listed is maintained in the model. The order of attributes is not significant. Only one instance of an attribute key is allowed in a given tag. 
+
+# Q: Why don't you add \<insert suggested literal type\>?
+
+We are trying to keep KD simple by including only very commonly needed literal types. Others may be added in future versions based on demand.
+
+# Q: Have you heard of \<insert related language\>? Why wasn't it good enough?
+
+If it is listed in the references section of the [Language Guide](https://github.com/kixi-io/Docs/wiki/Ki-Data), then yes, we have heard of it. Similar declarative languages like YAML met some but not all of our design goals. YAML code such as:
+
+```YAML
+!!map {
+  ? !!str "---"
+  : !!str "foo",
+  ? !!str "...",
+  : !!str "bar"
+}
+```
+
+does not seem very natural in the modern language landscape. We feel KD's type inference from "natural" looking literals similar to those found in Swift, Kotlin and C# are preferable. KD's maps (attributes) and lists look similar to analogous constructs in popular scripting languages.
+
+Additionally, KD was designed to cleanly map to and from XML. This is not true for all the languages in our references list.
+
+# Q: I want to contribute to KD. Who do I talk to?
+
+Great! Feel free to fork KD and submit pull requests.
+
