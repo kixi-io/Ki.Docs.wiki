@@ -10,7 +10,7 @@ favorite_books {
 }
 ```
 
-KD uses the portable Ki Type System, which it shares with Ki Markup and Ki Script. Ki's intuitive API is available for supported platforms.
+KD uses the portable Ki Type System, which it shares with Ki Markup and Ki Script. In the example above the value of the "published" attribute is a date object, not a string. Ki's intuitive API is available for supported platforms.
 
 ## Structure of a Tag
 
@@ -19,7 +19,7 @@ The structure of a tag is:
    namespace:name value(s) attribute(s)
 ```
 
-A tag must have either a name or, in the case of an anonymous tag, a value. All other components are optional. Following are examples of KD definitions:
+A tag must have either a name or, in the case of an anonymous tag, a value. All other components are optional. Following are examples of tag definitions:
 
 
 
