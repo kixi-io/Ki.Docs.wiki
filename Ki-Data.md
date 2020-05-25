@@ -122,7 +122,7 @@ An Ki identifier starts with a unicode letter, emoji or underscore (\_) followed
 * my_name
 * my_name_
 
-# Literals
+## Literals
 
 SDLang supports 15 literal types. They are (parenthesis indicate optional components):
 
@@ -155,7 +155,7 @@ SDLang supports 15 literal types. They are (parenthesis indicate optional compon
 17. map
 15. nil or null - A literal for no value (must be lower case) example - nil
 
-# String Literals
+### String Literals
 
 There are two ways to write a string literal. Double quoted literals begin and end with a double quote ("). They cannot span lines unless the new line is escaped. If the new line is escaped, all white space to the left of the first non-white space character in the next line is ignored. For example, if we write
 
@@ -192,7 +192,8 @@ regex `\w+\.suite\(\)`
 ```
 
 **Note**: SDLang interprets new lines in backquote String literals as a single new line character (\n) regarless of the platform.
-# Binary Literals
+
+### Binary Literals
 
 Binary literals use base64 characters enclosed in square brackets ([]). The binary literal type can also span lines. White space is ignored.
 
@@ -212,7 +213,7 @@ upload from="ikayzo.org" data=[
 ]
 ```
 
-# Date and Date/Time Literals
+### Date and Date/Time Literals
 
 SDLang supports date and date/time literals. Date and date/time literals use a 24 hour clock (0-23). If a timezone is not specified, the default locale's timezone will be used.
 
@@ -231,7 +232,7 @@ in_japan 2005/12/05 14:12:23.345-JST
 
 **Note**: Timezones must be specified using a valid timezone ID (ex. America/Los_Angeles), three letter abbreviation (ex. HST), or GMT(+/-)hh(:mm) formatted custom timezone (ex. GMT+02 or GMT+02:30)
 
-## Duration Literals
+### Duration Literals
 
 Ki Duration literals represent a length of time (which may be negative.) Duration literals are useful for expressing the duration of an event, intervals, or chronological distances from a reference point.
 
@@ -247,7 +248,7 @@ before -00:02:30 # 2 hours and 30 minutes ago
 about_two_days_ago -2d:00:04:00 
 ```
 
-# Comments
+## Comments
 
 KD supports single line comments beginning with `#` and C-style multiline comments that begin with `/*` and end with `*/`. Multiline comments can be nested. Examples:
 
@@ -262,7 +263,7 @@ tag3 "fo"
 tag4 "fum"
 ```
 
-# KD Files
+## KD Files
 
 KD files (any file ending with the extension .kd) should always be encoded using UTF-8. The use of unicode escaping (such as the \uxxxx format used by Java and C#) is not supported or required. Non ASCII characters should be entered directly using a UTF-8 capable editor.
 
@@ -273,24 +274,24 @@ KD files (any file ending with the extension .kd) should always be encoded using
 # a tag having only a name
 my_tag
 
-# three tags acting as name value pairs
+## three tags acting as name value pairs
 first_name "Akiko"
 last_name "Johnson"
 height 68
 
-# a tag with a value list
+## a tag with a value list
 person "Akiko" "Johnson" 68
 
-# a tag with attributes
+## a tag with attributes
 person first_name="Akiko" last_name="Johnson" height=68
 
-# a tag with values and attributes
+## a tag with values and attributes
 person "Akiko" "Johnson" height=60
 
-# a tag with attributes using namespaces
+## a tag with attributes using namespaces
 person name:first-name="Akiko" name:last-name="Johnson"
 
-# a tag with values, attributes, namespaces, and children
+## a tag with values, attributes, namespaces, and children
 my_namespace:person "Akiko" "Johnson" dimensions:height=68 {
     son "Nouhiro" "Johnson"
     daughter "Sabrina" "Johnson" location="Italy" {
@@ -307,15 +308,11 @@ my_namespace:person "Akiko" "Johnson" dimensions:height=68 {
 #            attribute (error)
 entry 2005/11/23 10:14:23.253-GMT "Something bad happened" error=true
 
-# a long line
+## a long line
 mylist "something" "another" true "shoe" 2002/12/13 "rock" \
     "morestuff" "sink" "penny" 12:15:23.425
-
-# a long string
-text "this is a long rambling line of text with a continuation \
-   and it keeps going and going..."
    
-# anonymous tag examples
+## anonymous tag examples
 
 files {
     "/folder1/file.txt"
@@ -359,10 +356,6 @@ The following languages and frameworks were researched during the development of
   * [Python](http://www.python.org/)
   * [Ruby](http://www.ruby-lang.org/en/)
   * [ECMAScript](http://www.ecma-international.org/ecma-262/10.0/index.html) (Javascript)
-
-
-
-
 
 
 
