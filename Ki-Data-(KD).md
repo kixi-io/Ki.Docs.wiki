@@ -120,11 +120,11 @@ An Ki identifier starts with a unicode letter, emoji or underscore (\_) followed
 
 ## Literals
 
-SDLang supports 15 literal types. They are (parenthesis indicate optional components):
+KD supports 15 literal types. They are (parenthesis indicate optional components):
 
 1. unicode string - examples: "hello" or `aloha`
 2. unicode character - example: '/'
-    * **Note**: \uXXXX style unicode escapes are not supported (or needed because sdl files are UTF8)
+    * **Note**: \uXXXX style unicode escapes are not supported (or needed because KD files are UTF8)
 3. integer (32 bits signed) - example: 123
 4. long (64 bits signed) - examples: 123L or 123l
 5. float (32 bits signed) - examples 123.43F or 123.43f
@@ -136,7 +136,7 @@ SDLang supports 15 literal types. They are (parenthesis indicate optional compon
 10. date time yyyy/mm/dd hh:mm(:ss)(.xxx)(-ZONE)
     * example - 2005/12/05 05:21:23.532-JST
     * **notes**: uses a 24 hour clock (0-23), only hours and minutes are mandatory
-11. time span using the format (d:)hh:mm:ss(.xxx)
+11. duration using the format (d:)hh:mm:ss(.xxx)
     * examples
       * 12:14:42 (12 hours, 14 minutes, 42 seconds)
       * 00:09:12 (9 minutes, 12 seconds)
@@ -144,18 +144,18 @@ SDLang supports 15 literal types. They are (parenthesis indicate optional compon
       * 23d:05:21:23.532 (23 days, 5 hours, 21 minutes, 23 seconds, 532 milliseconds)
      * note 1: hours, minutes, and seconds are required - days and milliseconds are optional
      * note 2: if the day component is included it must be suffixed with a lower case 'd'
-13. URL - examples: http://cnn.com, https://cnet.com
-14. binary [standard Base64] example: [sdf789GSfsb2+3324sf2]
-15. range - major.minor.micro.qualifier
+12. URL - examples: http://cnn.com, https://cnet.com
+13. binary [standard Base64] example: [sdf789GSfsb2+3324sf2]
+14. range - major.minor.micro.qualifier
     * examples
       * 2...5
       * 2.0..<3.5
       * 4<..5
       * 2.0<.<7.0
       * 5.9.2.beta ... 6.5.1 # version range
-16. list - example: [1 2 3]
-17. map - examples: [name="Rufus" color="rust"], ["name"="Rufus" "color"="rust"] 
-15. nil or null - A literal for no value (must be lower case) - example: nil
+15. list - example: [1 2 3]
+16. map - examples: [name="Rufus" color="rust"], ["name"="Rufus" "color"="rust"] # these are the same
+17. nil or null - A literal for no value (must be lower case) - example: nil
 
 ### String Literals
 
@@ -193,22 +193,22 @@ xml `
 regex `\w+\.suite\(\)`
 ```
 
-**Note**: SDLang interprets new lines in backquote String literals as a single new line character (\n) regarless of the platform.
+**Note**: KD interprets new lines in backquote String literals as a single new line character (\n) regardless of the platform.
 
 ### Binary Literals
 
-Binary literals use base64 characters enclosed in square brackets ([]). The binary literal type can also span lines. White space is ignored.
+Binary Literals use the format `bin64(encoding)`.
 
 **Examples: Binary Literals**
 
 ```
-key [sdf789GSfsb2+3324sf2] name="my key"
-image [
+key bin64(sdf789GSfsb2+3324sf2) name="my key"
+image bin64(
     R3df789GSfsb2edfSFSDF
     uikuikk2349GSfsb2edfS
     vFSDFR3df789GSfsb2edf
-]
-upload from="ikayzo.org" data=[
+)
+upload from="ikayzo.org" data=bin64[
     R3df789GSfsb2edfSFSDF
     uikuikk2349GSfsb2edfS
     vFSDFR3df789GSfsb2edf
@@ -217,7 +217,7 @@ upload from="ikayzo.org" data=[
 
 ### Date and Date/Time Literals
 
-SDLang supports date and date/time literals. Date and date/time literals use a 24 hour clock (0-23). If a timezone is not specified, the default locale's timezone will be used.
+KD supports date and date/time literals. Date and date/time literals use a 24 hour clock (0-23). If a timezone is not specified, the default locale's timezone will be used.
 
 **Examples: Date and Date/Time Literals**
 
