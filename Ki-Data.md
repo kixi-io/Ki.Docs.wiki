@@ -1,6 +1,6 @@
 ## Introduction
 
-Ki Data (KD) is a simple and concise declarative language used to describe typed values, ranges, lists, maps, trees and grids. Although XML is an excellent format for marking up documents and embedding in free form text, it can be a cumbersome for expressing basic data structures. KD is ideal for configuration and build files, serialization formats, UI definitions and log entries (formatting and parsing).
+Ki Data (KD) is a simple and concise declarative language used to describe typed values, ranges, lists, maps, trees and grids. Although XML is an excellent format for marking up documents and embedding in free form text, it can be a cumbersome for expressing basic data structures. KD is ideal for uses ranging from build files to object serialization.
 
 **Example**
 ```
@@ -16,25 +16,25 @@ KD uses the portable Ki Type System, which it shares with Ki Markup and Ki Scrip
 
 The structure of a tag is:
 ```
-   namespace:name value(s) attribute(s)
+  namespace:name value(s) attribute(s) {
+    children
+  }
 ```
 
-A tag must have either a name or, in the case of an anonymous tag, a value. All other components are optional. Following are examples of tag definitions:
+A tag must have either a name or, in the case of an anonymous tag, a value. All other components are optional. If the name portion is omitted the tag name defaults to the empty string (""). Names and namespaces are identifiers.
 
-**Example 1: Creating a List**
+For values and child tags, order is significant and duplicates are allowed. For attributes, order is not significant and duplicates are not allowed.
 
-``` 
-numbers 12 53 2 635
-```
+Following are examples of tag definitions:
 
-**Example 2: Creating a Map**
-
+1. A name: `book`
+2. A name with a value: `book "Lord of the Rings"`
+3. A name with a list: `nums 3 5 7 11`
+4. A name with attributes:
 ``` 
 pets chihuahua="small" dalmation="hyper" mastiff="big"
 ```
-
-**Example 3: Creating a Tree**
-
+5. A tree of tags (i.e. tags with children)
 ``` 
 plants {
     trees {
@@ -45,9 +45,7 @@ plants {
     }
 }
 ```
-
-**Example 4: Creating a Matrix**
-
+6. A matrix
 ``` 
 myMatrix {
    4  2  5
@@ -55,9 +53,7 @@ myMatrix {
    4  2  1
 }
 ```
-
-**Example 5: A Tree of Nodes with Values and Attributes**
-
+7. A Tree of Nodes with Values and Attributes**
 ```
 folder "myFiles" color="yellow" protection=on {
     folder "my images" {
@@ -70,47 +66,9 @@ folder "myFiles" color="yellow" protection=on {
 }
 ```
 
-Because of its terse syntax and type inference capabilities, SDLang is ideally suited to applications such as
-* Configuration Files
-* Build Files
-* Property Files
-* Simple Object Serialization
-* Log files (formatting and parsing)
+Children are tags and may be nested to an arbitrary depth. They are indented by convention but tabs are not significant in the language.
 
-SDLang was designed to be language agnostic. Currently APIs exist for [Java](https://github.com/ikayzo/SDL), [D](https://github.com/Abscissa/SDLang-D), [Ruby](http://sdl4r.rubyforge.org/) ([source](https://github.com/ikayzo/SDL.rb)) and [.NET](https://github.com/ikayzo/SDL.NET) (written in C#.)
-
-# Tags
-
-A tag can contain a namespace, a name, a value list, attributes (with namespaces), and children. All components are optional. If the name portion is ommited the tag name defaults to "content" (except in the D implementation, SDLang-D, where it defaults to empty string). Namespaces default to empty string (""). Names and namespaces are identifiers.
-
-For values and child tags, order is significant and duplicates are allowed. For attributes, order is not significant and duplicates are not allowed.
-
-Tags are written using the form:
-
-```
-namespace:name values attributes {
-    children
-}
-```
-
-Tags are terminated with a new line (\n) or the ending bracket of a child list (}). Lines can be continued by escaping the new line like so:
-
-```
-values 3.5 true false "hello" \
-    "more" "values" 345 12:23:41
-```
-
-Values are space separated literals and attributes are space separated key value pairs using the format:
-
-```
-namespace:key=value
-```
-
-The namespace portion is optional. The namespace and key are SDLang identifiers and the value is an SDLang literal.
-
-Children are SDLang tags and may be nested to an arbitrary depth. They are indented by convention but tabs are not significant in the language.
-
-As of SDL 1.1 tags can be listed separated by semicolons on the same line:
+Tags can be listed separated by semicolons on the same line:
 
 ```
     tag1; tag2 "a value"; tag3 name="foo"
@@ -143,6 +101,15 @@ size=5
 # ...because it could easily be confused with a tag having a single value
 size 5
 ```
+
+Because of its terse syntax and type inference capabilities, SDLang is ideally suited to applications such as
+* Configuration Files
+* Build Files
+* Property Files
+* Object Serialization
+* Log files (formatting and parsing)
+
+SDLang was designed to be language agnostic. Currently the Java / Kotlin API is in beta. The next version will be Swift followed by C#.
 
 # Identifiers
 
