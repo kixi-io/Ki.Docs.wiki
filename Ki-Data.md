@@ -230,11 +230,12 @@ in_japan 2005/12/05 14:12:23.345-JST
 ```
 
 **Note**: Timezones must be specified using a valid timezone ID (ex. America/Los_Angeles), three letter abbreviation (ex. HST), or GMT(+/-)hh(:mm) formatted custom timezone (ex. GMT+02 or GMT+02:30)
-# Time Span Literals
 
-SDLang Time Span literals represent a length of time (which may be negative.) TimeSpan literals are useful for expressing the duration of an event, intervals, or chronological distances from a reference point.
+## Duration Literals
 
-**Examples: Time Span Literals**
+Ki Duration literals represent a length of time (which may be negative.) Duration literals are useful for expressing the duration of an event, intervals, or chronological distances from a reference point.
+
+**Examples: Duration Literals**
 
 ```
 hours 03:00:00
@@ -248,26 +249,7 @@ about_two_days_ago -2d:00:04:00
 
 # Comments
 
-SDLang supports four comment types.
-
-The first three are line comment types. Line comments can start with a #, //, or --. Everything between the beginning of the single line comment and the new line is ignored. The -- style separator comment is often used to visually separate sections like so:
-
-```
-ints 1 2 3
-doubles 5.0 3.1 6.4
-
-------------------
-
-lists {
-    6 3 5 1
-    'a' 'r' 'q'
-    "bag" "of" "tricks"
-}
-```
-
-The fourth type of comment is the /\* \*/ style multiline comment used in Java and C family languages. Everything between the /\* and \*/ is ignored. /\* \*/ comments may span lines and occur in the middle of lines.
-
-**Examples: Multiline Comments**
+KD supports single line comments beginning with `#` and C-style multiline comments that begin with `/*` and end with `*/`. Multiline comments can be nested. Examples:
 
 ```
 myInts 1 2 /* 3 */ 4 // note: this list will contain 1, 2 and 4
@@ -280,9 +262,9 @@ tag3 "fo"
 tag4 "fum"
 ```
 
-# SDLang Files
+# KD Files
 
-SDLang files (any file ending with the extension .sdl) should always be encoded using UTF-8. The use of unicode escaping (such as the \uxxxx format used by Java and C#) is not supported or required. Non ASCII characters should be entered directly using a UTF-8 capable editor.
+KD files (any file ending with the extension .kd) should always be encoded using UTF-8. The use of unicode escaping (such as the \uxxxx format used by Java and C#) is not supported or required. Non ASCII characters should be entered directly using a UTF-8 capable editor.
 
 **Note**: ASCII is transparently encoded in UTF8, so ASCII files can be used if only ASCII characters are required.
 # Example SDL File
