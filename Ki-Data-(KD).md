@@ -1,3 +1,12 @@
+TODO:
+* Strings
+* Date, Duration, Time types
+* URL
+* Ranges
+* Lists
+* Maps
+* Grids
+
 ## Introduction
 
 Ki Data (KD) is a simple and concise declarative language used to describe typed values, ranges, lists, maps, trees and grids. Although XML is an excellent format for marking up documents and embedding in free form text, it can be a cumbersome for expressing basic data structures. KD is ideal for uses ranging from build files to object serialization.
