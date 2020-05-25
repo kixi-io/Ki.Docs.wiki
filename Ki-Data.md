@@ -271,7 +271,7 @@ KD files (any file ending with the extension .kd) should always be encoded using
 
 **Note**: ASCII is transparently encoded in UTF8, so ASCII files can be used if only ASCII characters are required.
 
-## Example SDL File
+## Example KD File
 
 ```
 # a tag having only a name
