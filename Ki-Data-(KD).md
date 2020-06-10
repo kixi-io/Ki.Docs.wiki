@@ -1,7 +1,7 @@
 TODO:
 * Strings
 * Date, Time and Duration types
-* URL
+* URLs
 * Ranges
 * Lists
 * Maps
