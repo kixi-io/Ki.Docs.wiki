@@ -1,6 +1,6 @@
 TODO:
 * Strings
-* Date, Duration, Time types
+* Date, Time and Duration types
 * URL
 * Ranges
 * Lists
@@ -19,8 +19,8 @@ favorite_books {
 }
 
 requires {
-  module http://kixi.io/packages/widgets version = 5.2.beta ..< 6.0
-  module http://kixi.io/packages/kd version = 5.0.0 ... _
+  module http://kixi.io/packages/widgets version = 5.2.beta .. 5.9
+  module http://kixi.io/packages/kd version = 5.0.0 .. _
 }
 ```
 
@@ -90,7 +90,7 @@ Tags can be listed separated by semicolons on the same line:
 
 ## Anonymous Tags
 
-Tags with no name are known as anonymous tags. They are automatically assigned empty string ("") as their name.
+Tags with no name are known as anonymous tags. They are automatically assigned the empty string ("") as their name.
 
 **Example: An Anonymous Tag**
 
@@ -137,8 +137,8 @@ KD supports 15 literal types. They are (parenthesis indicate optional components
 3. integer (32 bits signed) - example: 123
 4. long (64 bits signed) - examples: 123L or 123l
 5. float (32 bits signed) - examples 123.43F or 123.43f
-6. double float (64 bits signed) - example: 123.43 or 123.43d or 123.43D
-7. decimal (128+ bits signed*) - example: 123.44BD or 123.44bd
+6. double float (64 bits signed) - example: 123.43, 123.43D or 123d
+7. decimal (128+ bits signed*) - example: 123.44M or 123.44m
     * **Note**: For platforms that do not support this level of precision, decimal should resolve to the most accurate decimal representation possible.
 8. boolean - examples: true or false or on or off
 9. date yyyy/mm/dd - example: 2005/12/05
@@ -234,10 +234,10 @@ KD supports date and date/time literals. Date and date/time literals use a 24 ho
 # create a tag called "date" with a date value of Dec 5, 2005
 date 2005/12/05
      
-# a date time literal without a timezone
+# a local date time literal without a timezone
 here 2005/12/05 14:12:23.345
 
-# a date time literal with a timezone
+# a zoned date time literal with a timezone
 in_japan 2005/12/05 14:12:23.345-JST
 ```
 
@@ -264,7 +264,7 @@ about_two_days_ago -2d:00:04:00
 KD supports single line comments beginning with `#` and C-style multiline comments that begin with `/*` and end with `*/`. Multiline comments can be nested. Examples:
 
 ```
-myInts 1 2 /* 3 */ 4 // note: this list will contain 1, 2 and 4
+myInts 1 2 /* 3 */ 4 # note: this list will contain 1, 2 and 4
 
 tag1 "fee"
 /*
@@ -333,11 +333,11 @@ files {
     
 # To retrieve the files as a list of strings
 #
-#     List files = tag.getChild("files").getChildrenValues("content");
+#     List files = tag.getChild("files").getChildrenValues("");
 # 
-# We us the name "content" because the files tag has two children, each of 
+# We us the empty string ("") because the files tag has two children, each of 
 # which are anonymous tags (values with no name.)  These tags are assigned
-# the name "content"
+# the empty string ("").
     
 matrix {
     1 2 3
@@ -346,7 +346,7 @@ matrix {
 
 # To retrieve the values from the matrix (as a list of lists)
 #
-#     List rows = tag.getChild("matrix").getChildrenValues("content");
+#     List rows = tag.getChild("matrix").getChildrenValues("");
 ```
 
 ## Uses
