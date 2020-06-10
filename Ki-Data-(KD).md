@@ -157,11 +157,13 @@ KD supports 15 literal types. They are (parenthesis indicate optional components
 13. binary [standard Base64] example: [sdf789GSfsb2+3324sf2]
 14. range - major.minor.micro.qualifier
     * examples
-      * 2...5
+      * 2..5
       * 2.0..<3.5
       * 4<..5
-      * 2.0<.<7.0
-      * 5.9.2.beta ... 6.5.1 # version range
+      * 2.0<..<7.0
+      * 5.9.2.beta .. 6.5.1 # version range
+      * _ .. 6.5.1 # version range up to 6.5.1 (inclusive)
+      * 5.9.2.beta .. _ # version from 5.9.2.beta (inclusive)
 15. list - example: [1 2 3]
 16. map - examples: [name="Rufus" color="rust"], ["name"="Rufus" "color"="rust"] # these are the same
 17. nil or null - A literal for no value (must be lower case) - example: nil
