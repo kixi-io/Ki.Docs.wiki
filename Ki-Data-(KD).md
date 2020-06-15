@@ -382,6 +382,7 @@ The following languages and frameworks were researched during the development of
   * [Python](http://www.python.org/)
   * [Ruby](http://www.ruby-lang.org/en/)
   * [ECMAScript](http://www.ecma-international.org/ecma-262/10.0/index.html) (Javascript)
+  * [TypeScript](https://www.typescriptlang.org/)
 
 
 
