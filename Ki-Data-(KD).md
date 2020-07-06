@@ -1,5 +1,6 @@
 TODO:
 * Strings
+* Binary numbers
 * Date, Time and Duration types
 * URLs
 * Ranges
