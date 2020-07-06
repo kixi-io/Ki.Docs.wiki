@@ -154,7 +154,7 @@ KD supports 15 literal types. They are (parenthesis indicate optional components
      * note 1: hours, minutes, and seconds are required - days and milliseconds are optional
      * note 2: if the day component is included it must be suffixed with a lower case 'd'
 12. URL - examples: http://cnn.com, https://cnet.com
-13. binary [standard Base64] example: [sdf789GSfsb2+3324sf2]
+13. bin64 [standard Bin64] example: .bin64(sdf789GSfsb2+3324sf2)
 14. range - major.minor.micro.qualifier
     * examples
       * 2..5
