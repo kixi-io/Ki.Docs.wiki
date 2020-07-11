@@ -129,7 +129,7 @@ An Ki identifier starts with a unicode letter, emoji or underscore (\_) followed
 
 ## Literals
 
-KD supports 15 literal types. They are (parenthesis indicate optional components):
+KD supports 18 literal types. They are (parenthesis indicate optional components):
 
 1. unicode string - examples: "hello" or `aloha`
 2. unicode character - example: '/'
@@ -170,7 +170,7 @@ KD supports 15 literal types. They are (parenthesis indicate optional components
 
 ### String Literals
 
-There are two ways to write a string literal. Double quoted literals begin and end with a double quote ("). They cannot span lines unless the new line is escaped. If the new line is escaped, all white space to the left of the first non-white space character in the next line is ignored. For example, if we write
+There are two ways to write a string literal. Double quoted literals begin and end with a double quote ("). They cannot span lines unless the new line is escaped. If the new line is escaped, all white space to the left of the first non-whitespace character in the next line is ignored. For example, if we write
 
 ```
 test "john \
