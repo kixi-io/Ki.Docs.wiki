@@ -154,9 +154,9 @@ KD supports 15 literal types. They are (parenthesis indicate optional components
      * note 1: hours, minutes, and seconds are required - days and milliseconds are optional
      * note 2: if the day component is included it must be suffixed with a lower case 'd'
 12. URL - examples: http://cnn.com, https://cnet.com
-13. bin64 [standard Bin64] example: .bin64(sdf789GSfsb2+3324sf2)
-14. range - major.minor.micro.qualifier
-    * examples
+13. bin64 (standard bin64 binary encoding) example: .bin64(sdf789GSfsb2+3324sf2)
+14. version (major.minor.micro.qualifier) - examples: 4.2.5, 5.2.beta, 2.8.5.alpha
+15. range
       * 2..5
       * 2.0..<3.5
       * 4<..5
@@ -164,9 +164,9 @@ KD supports 15 literal types. They are (parenthesis indicate optional components
       * 5.9.2.beta .. 6.5.1 # version range
       * _ .. 6.5.1 # version range up to 6.5.1 (inclusive)
       * 5.9.2.beta .. _ # version from 5.9.2.beta (inclusive)
-15. list - example: [1 2 3]
-16. map - examples: [name="Rufus" color="rust"], ["name"="Rufus" "color"="rust"] # these are the same
-17. nil or null - A literal for no value (must be lower case) - example: nil
+16. list - example: [1 2 3]
+17. map - examples: [name="Rufus" color="rust"], ["name"="Rufus" "color"="rust"] # these are the same
+18. nil (written "nil" or "null") - A literal for no value
 
 ### String Literals
 
