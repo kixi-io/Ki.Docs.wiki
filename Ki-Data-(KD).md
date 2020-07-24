@@ -142,17 +142,18 @@ KD supports 18 literal types. They are (parenthesis indicate optional components
     * **Note**: For platforms that do not support this level of precision, decimal should resolve to the most accurate decimal representation possible.
 8. boolean - examples: true or false or on or off
 9. date yyyy/mm/dd - example: 2005/12/05
-10. date time yyyy/mm/dd hh:mm(:ss)(.xxx)(-ZONE)
-    * example - 2005/12/05 05:21:23.532-JST
+10. date time yyyy/mm/dd@hh:mm(:ss)(.xxxxxxxxx)(/ZONE)
+    * example - 2005/12/05 05:21:23.532/JST
     * **notes**: uses a 24 hour clock (0-23), only hours and minutes are mandatory
-11. duration using the format (d:)hh:mm:ss(.xxx)
+11. duration using the format (d:)hh:mm:ss(.xxxxxxxxx)
     * examples
-      * 12:14:42 (12 hours, 14 minutes, 42 seconds)
-      * 00:09:12 (9 minutes, 12 seconds)
-      * 00:00:01.023 (1 second, 23 milliseconds)
-      * 23d:05:21:23.532 (23 days, 5 hours, 21 minutes, 23 seconds, 532 milliseconds)
-     * note 1: hours, minutes, and seconds are required - days and milliseconds are optional
-     * note 2: if the day component is included it must be suffixed with a lower case 'd'
+    * 12:14:42 (12 hours, 14 minutes, 42 seconds)
+    * 00:09:12 (9 minutes, 12 seconds)
+    * 00:00:01.023 (1 second, 23 milliseconds)
+    * 00:00:00.000000051 or 00:00:00.000_000_051 (51 nanoseconds)
+    * 23d:05:21:23.532 (23 days, 5 hours, 21 minutes, 23 seconds, 532 milliseconds)
+    * note 1: hours, minutes, and seconds are required - days and milliseconds are optional
+    * note 2: if the day component is included it must be suffixed with a lower case 'd'
 12. URL - examples: http://cnn.com, https://cnet.com
 13. bin64 (standard bin64 binary encoding) example: .bin64(sdf789GSfsb2+3324sf2)
 14. version (major.minor.micro.qualifier) - examples: 4.2.5, 5.2.beta, 2.8.5.alpha
@@ -208,18 +209,18 @@ regex `\w+\.suite\(\)`
 
 ### Binary Literals
 
-Binary Literals use the format `bin64(encoding)`.
+Binary Literals use the format `.bin64(encoding)`.
 
 **Examples: Binary Literals**
 
 ```
-key bin64(sdf789GSfsb2+3324sf2) name="my key"
+key .bin64(sdf789GSfsb2+3324sf2) name="my key"
 image bin64(
     R3df789GSfsb2edfSFSDF
     uikuikk2349GSfsb2edfS
     vFSDFR3df789GSfsb2edf
 )
-upload from="ikayzo.org" data=bin64[
+upload from="ikayzo.org" data=.bin64[
     R3df789GSfsb2edfSFSDF
     uikuikk2349GSfsb2edfS
     vFSDFR3df789GSfsb2edf
@@ -237,10 +238,10 @@ KD supports date and date/time literals. Date and date/time literals use a 24 ho
 date 2005/12/05
      
 # a local date time literal without a timezone
-here 2005/12/05 14:12:23.345
+here 2005/12/05@14:12:23.345_432_124
 
 # a zoned date time literal with a timezone
-in_japan 2005/12/05 14:12:23.345-JST
+in_japan 2005/12/05 14:12:23.345_432_124-JST
 ```
 
 **Note**: Timezones must be specified using a valid timezone ID (ex. America/Los_Angeles), three letter abbreviation (ex. HST), or GMT(+/-)hh(:mm) formatted custom timezone (ex. GMT+02 or GMT+02:30)
@@ -256,6 +257,7 @@ hours 03:00:00
 minutes 00:12:00
 seconds 00:00:42
 short_time 00:12:32.423 # 12 minutes, 32 seconds, 423 milliseconds
+very_short_time 00:01:32.000_002_584 # 12 minutes, 32 seconds, 2.584 nanoseconds
 long_time 30d:15:23:04.023 # 30 days, 15 hours, 23 mins, 4 secs, 23 millis 
 before -00:02:30 # 2 hours and 30 minutes ago
 about_two_days_ago -2d:00:04:00 
