@@ -322,7 +322,7 @@ my_namespace:person "Akiko" "Johnson" dimensions:height=68 {
 # a log entry
 #     note - this tag has two values (date_time and string) and an 
 #            attribute (error)
-entry 2005/11/23 10:14:23.253-GMT "Something bad happened" error=true
+entry 2005/11/23@10:14:23.253-GMT "Something bad happened" error=true
 
 ## a long line
 mylist "something" "another" true "shoe" 2002/12/13 "rock" \
