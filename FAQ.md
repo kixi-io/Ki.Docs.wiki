@@ -38,15 +38,15 @@ target "prog.tests" depends="prog.build" echo=on {
 
 # Q: How mature is KD? Is it safe to use on my project?
 
-SDL, KD's predecessor, was released in 2005. It is in use on a number of large projects and is actively maintained by multiple contributors. 
+SDL, KD's predecessor, was released in 2005. It is in use on a number of large projects ranging from open source frameworks to systems developed for global investment banks. The project is actively maintained by multiple contributors. 
 
 # Q: Can I use KD with older versions of Java (pre Java 11)?
 
-KD.Java uses new language features introduced in Java 11. The included binaries will only work with Java 11 or later.
+KD-JVM uses new language features introduced in Java 11. The included binaries will only work with Java 11 JVM or later.
 
 # Q: Can I use KD with older versions of C#?
 
-KD.NET requires C# 5.0. There are currently no known plans to provide support for earlier versions, but if you would like to contribute a backport, by all means, feel free to fork the project.
+KD-.NET requires C# 5.0. There are currently no plans to provide support for earlier versions, but if you would like to contribute a backport, by all means, feel free to fork the project.
 
 # Q: I have a question about KD. Who can help me?
 
@@ -58,7 +58,7 @@ The Tag data structure is not thread-safe. It is up to you to handle thread safe
 
 # Q: If tags are nested to very deep levels, doesn't the lack of a closing name cause confusion?
 
-It is our experience that for most purposes SDL doesn't need to be nested as deeply as XML (because of the value lists, anonymous tags, etc.) If you need deeply nested SDL tags you can add a simple comment to the close bracket to avoid confusion.
+It is our experience that for most purposes KD doesn't need to be nested as deeply as XML (because of the value lists, anonymous tags, list and map literals, etc.) If you need deeply nested KD tags you can add a simple comment to the close bracket to avoid confusion.
 
 ```
 tag1 {
@@ -69,11 +69,9 @@ tag1 {
 } # tag1
 ```
 
-Besides, the lack of a closing name works fine for most programming languages ;)
-
 # Q: Does the order of values, attributes, or children in a Tag matter?
 
-The order of values and children is significant. Duplicates are allowed and the order in which they are listed is maintained in the model. The order of attributes is not significant. Only one instance of an attribute key is allowed in a given tag. 
+The order of values and children is significant. Duplicates are allowed and the order in which they are listed is maintained in the KOM (KD Object Model). The order of attributes is not significant. Only one instance of an attribute key is allowed in a given tag. 
 
 # Q: Why don't you add \<insert suggested literal type\>?
 
@@ -92,7 +90,7 @@ If it is listed in the references section of the [Language Guide](https://github
 }
 ```
 
-does not seem very natural in the modern language landscape. We feel KD's type inference from "natural" looking literals similar to those found in Swift, Kotlin and C# are preferable. KD's maps (attributes) and lists look similar to analogous constructs in popular scripting languages.
+...does not seem very natural in the modern language landscape. We feel KD's type inference from "natural" looking literals similar to those found in Swift, Java, Kotlin, Dart and C# are preferable. KD's maps (attributes) and lists look similar to analogous constructs in popular scripting languages.
 
 Additionally, KD was designed to cleanly map to and from XML. This is not true for all the languages in our references list.
 
