@@ -147,8 +147,8 @@ KD supports 19 literal types, many of which have subtypes. They are:
 | Version | Version descriptor | 4.2.5, 5.2-beta, 2.8.5-alpha-2 | See [Version](#Version) |
 | Range | Range for comparables | 2..5, 2.0..<3.5, 2.0<.._ | See [Range](#Range) |
 | Base64 | Base64 binary encoding | .base64(sdf789GSfsb2+3324sf2) | See [Base64](#Base64) |
-| List | Ordered list | [1 2 3], [4, 5, 6], ['a' 'b' 'c'] | Commas are optional; See [List](#List) |
-| Map | Set of key=value pairs |  [name="Rufus" color="rust"], ['a'=1, 'c'=3] | Commas are optional; See [Map](#Map) |
+| List | Ordered list | [1 2 3], [4, 5, 6], ['a' 'b' 'c'] | Commas optional; See [List](#List) |
+| Map | Set of key=value pairs |  [name="Rufus" color="rust"], ['a'=1, 'c'=3] | Commas optional; See [Map](#Map) |
 | nil | Absence of a value | nil, null | |
 
 
