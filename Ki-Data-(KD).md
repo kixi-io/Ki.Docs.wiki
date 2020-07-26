@@ -356,30 +356,31 @@ KD files (any file ending with the extension .kd) should always be encoded using
 # a tag having only a name
 my_tag
 
-## three tags acting as name value pairs
+# three tags acting as name value pairs
 first_name "Akiko"
 last_name "Johnson"
 height 68
 dailyReading 1h..2h # 1 to 2 hours
 
-## a tag with a value list
+# a tag with a value list
 person "Akiko" "Johnson" 68
 
-## a tag with attributes
+# a tag with attributes
 person first_name="Akiko" last_name="Johnson" height=68
 
-## a tag with values and attributes
-person "Akiko" "Johnson" height=60
+# a tag with values and attributes
+person Akiko Johnson height=60 # Values are using quoteless strings
 
-## a tag with attributes using namespaces
+# a tag with attributes using namespaces
 person name:first-name="Akiko" name:last-name="Johnson"
 
-## a tag with values, attributes, namespaces, and children
+# a tag with values, attributes, namespaces, and children
 my_namespace:person "Akiko" "Johnson" dimensions:height=68 {
     son "Nouhiro" "Johnson"
     daughter "Sabrina" "Johnson" location="Italy" {
         hobbies "swimming" "surfing"
-        languages "English" "Italian"
+        languages English Italian 
+        books_per_week 2..4 // range from 2 to 4
         smoker false
     }
 }   
@@ -391,20 +392,20 @@ my_namespace:person "Akiko" "Johnson" dimensions:height=68 {
 #            attribute (error)
 entry 2005/11/23@10:14:23.253-GMT "Something bad happened" error=true
 
-## a long line
+# a long line
 mylist "something" "another" true "shoe" 2002/12/13 "rock" \
     "morestuff" "sink" "penny" 12:15:23.425
    
-## anonymous tag examples
+# anonymous tag examples
 
 files {
     "/folder1/file.txt"
     "/file2.txt"
 }
     
-# To retrieve the files as a list of strings
+# To retrieve the files as a list of strings using Java
 #
-#     List files = tag.getChild("files").getChildrenValues("");
+#     var files = tag.getChild("files").getChildrenValues();
 # 
 # We use the empty string ("") because the files tag has two children, each of 
 # which are anonymous tags (values with no name.)  These tags are assigned
@@ -418,10 +419,12 @@ Because of its terse syntax and type inference capabilities, KD is ideally suite
 * Build Files
 * Property Files
 * Object Serialization
+* Rules engines
+* Automation scripts
 * UI Layouts (forms, etc.)
 * Log files (formatting and parsing)
 
-KD was designed to be language agnostic. Currently the Java / Kotlin API is in beta. The next supported language will be Swift followed by C#.
+KD was designed to be language agnostic. Currently the JVM API is in beta. It is written in Kotlin with annotations that make it easy to access in Java and other JVM languages such as Scala and JRuby. The next supported language will be Swift followed by C#.
 
 ## References
 
