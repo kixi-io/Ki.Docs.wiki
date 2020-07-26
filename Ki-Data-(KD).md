@@ -219,7 +219,7 @@ Binary Literals use the format `.bin64(encoding)`.
 
 ```
 key .bin64(sdf789GSfsb2+3324sf2) name="my key"
-image bin64(
+image .bin64(
     R3df789GSfsb2edfSFSDF
     uikuikk2349GSfsb2edfS
     vFSDFR3df789GSfsb2edf
@@ -231,9 +231,20 @@ upload from="ikayzo.org" data=.bin64[
 ]
 ```
 
-### Date and Date/Time Literals
+### Date and DateTime Literals
 
-KD supports date and date/time literals. Date and date/time literals use a 24 hour clock (0-23). If a timezone is not specified, the default locale's timezone will be used.
+**Dates**
+Date literals in KD are specified as year/month/day. Examples:
+* 2005/12/05
+* 2020/09/18
+* 2020/9/18
+
+**Local DateTime***
+LocalDateTime literals don't specify a time zone ID, name or offset. They are to be interpreted as the local time whenever and wherever it is read. The timezone or offset is not ever set, and is to be considered relative to the reader.
+
+Single digit months and days don't require a leading zero, but it is allowed. The canonical representation uses leading zeros for single digits.
+
+
 
 **Examples: Date and Date/Time Literals**
 
