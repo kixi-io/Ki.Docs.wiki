@@ -153,7 +153,7 @@ KD supports 19 literal types, many of which have subtypes. They are:
 
 
 #### Notes
-<sup>*</sup>For platforms that do not support this level of precision, decimal should resolve to the most accurate decimal representation possible.
+<sup>*</sup>For platforms that do not support this level of precision, decimal should resolve to the most accurate decimal representation possible and produce a warning.
 
 ### String
 
