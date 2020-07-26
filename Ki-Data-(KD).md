@@ -134,7 +134,7 @@ KD supports 18 literal types, many of which have subtypes. They are:
 | Type | Description | Example | Notes |
 | ---- | ----------- | ------- | ----- |
 | String | Unicode Text | "hello", "ท้องฟ้า", "대양" | |
-| Char | Unicode Character | 'A', 'Ж', '桜', '😎' | |
+| Char | Unicode Character | 'A', 'Ж', '桜', '😎'' | |
 | Int | 32 bit signed integer | 123, 424_235_412 | Optional underscores for legibility |
 | Long | 64 bit signed integer | 123L, 424_235_412L | |
 | Float | 32 bit signed FP num | 123.43F, 123.43f | |
@@ -181,7 +181,7 @@ KD supports 18 literal types, many of which have subtypes. They are:
 18. Nil (written "nil" or "null") - A literal for no value
 -->
 
-**Notes**
+#### Notes
 <sup>*</sup>For platforms that do not support this level of precision, decimal should resolve to the most accurate decimal representation possible.
 
 ### String Literals
