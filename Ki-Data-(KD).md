@@ -381,7 +381,7 @@ files {
 #
 #     List files = tag.getChild("files").getChildrenValues("");
 # 
-# We us the empty string ("") because the files tag has two children, each of 
+# We use the empty string ("") because the files tag has two children, each of 
 # which are anonymous tags (values with no name.)  These tags are assigned
 # the empty string ("").
     
@@ -392,7 +392,7 @@ matrix {
 
 # To retrieve the values from the matrix (as a list of lists)
 #
-#     List rows = tag.getChild("matrix").getChildrenValues("");
+#     List rows = tag.getChild("matrix").getChildrenValues();
 ```
 
 ## Uses
