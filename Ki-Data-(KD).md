@@ -246,6 +246,7 @@ Single digit months, days of the month, hours, seconds and fractional seconds do
 
 #### Zoned DateTime
 Zoned DateTime literals specify a date, time and zone. Zones may be specified by -Z (UTC), (+|-)offset, common name or ID. Examples:
+
 | Example  | Description |
 | ------------- | ------------- |
 | 2005/12/05@05:21:23.532 | No timezone, offset, ID or Name, so this is interpreted as local time (see DateTime below) |
@@ -255,6 +256,8 @@ Zoned DateTime literals specify a date, time and zone. Zones may be specified by
 | 2005/12/05@05:21:23.532-UTC+2 or 2005/12/05 05:21:23.532-UTC+02 | Offset: 2 hours after UTC (Z) |
 | 2005/12/05@05:21:23.532-UTC+2:30 or 2005/12/05 05:21:23.532-UTC+02:30 | Offset: 2.5 hours after UTC (Z) |
 | 2005/12/05@05:21:23.532-UTC-2 # Offset: 2 hours after UTC (Z) | Offset: 2 hours before UTC (Z) |
+
+Note: For clarity and interop between systems, it is recommended that zoned DateTime literals use Z (UTC-00:00). Other zones can easily be confused due to DST (daylight savings time) and other vagaries. Common zone IDs, such as PST (US Pacific Time) and JST (Japanese Standard Time) are accepted for compatibility with legacy systems. For practical purposes a list of 15 commonly used names are supported (see below). For all others use Z, UTC offsets, or IANA TZ database IDs such as (Europe/Budapest).
 
 ### Duration Literals
 
