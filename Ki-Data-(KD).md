@@ -268,6 +268,27 @@ Note: For clarity and interop between systems, it is recommended that zoned Date
 
 Ki Duration literals represent a length of time (which may be negative.) Duration literals are useful for expressing the duration of an event, intervals, or chronological distances from a reference point.
 
+### Ranges
+
+Ranges can be created for all KD types (numbers, chars, Strings, etc.) They can be inclusive or exclusive on either side. They can also be open on either side. Here are some examples:
+
+| Example              | Description                                               |
+| -------------------- | --------------------------------------------------------- |
+| 1..5                 | Int range 1 - 5 (inclusive)                               |
+| 5.0<..<15.0          | Double range > 5, < 15 (exclusive)                        |
+| 2<..17               | Int range > 2, <= 17 (exclusive-left)                     |
+| 6..<12               | Int range >= 6, < 12, (exclusive-right)                   |
+| 6.._                 | Int range >= 6  (open-right)                              |
+| _..100               | Int range <= 100 or less (open-left)                      |
+| 8<.._                | Double range > 8, (exclusive-left, open-right)            |
+| 'a'..'f'             | Char range >= 'a', <='f' (inclusive)                      |
+| 7.2.5-beta-2.._      | Version range, >= 7.2.5-beta-2 (inclusive, open-right)    |
+| 4h..<10h             | Duration range >= 4 hours, <= 10 hours, (exclusive-right) |
+
+### Lists
+### Maps
+### Grids
+
 **Examples: Duration Literals**
 
 ```
