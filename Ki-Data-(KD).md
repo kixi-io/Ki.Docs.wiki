@@ -426,20 +426,11 @@ KD was designed to be language agnostic. Currently the Java / Kotlin API is in b
 ## References
 
 The following languages and frameworks were researched during the development of KD:
+| Declarative Languages | General Purpose (for types) | 
+| [XML](http://www.w3.org/XML/) | [Swift](https://swift.org/documentation/) |
+| [YAML](http://www.yaml.org/) | [Kotlin](https://kotlinlang.org/) |
+| [RDF](http://www.w3.org/RDF/) | [Java](https://docs.oracle.com/javase/specs/jls/se14/html/index.html) |
+| [PYX](http://www.xml.com/pub/a/2000/03/15/feature/index.html) (link from Pat Niemeyer) | [C#](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/) | [Python](http://www.python.org/) |
+| [JSON](http://www.json.org/) | [Ruby](http://www.ruby-lang.org/en/) |
+| [OGML](http://wwwhome.cs.utwente.nl/~laarman/ogml/) | [TypeScript](https://www.typescriptlang.org/) |
 
-* Declarative Languages and Frameworks
-  * [XML](http://www.w3.org/XML/)
-  * [YAML](http://www.yaml.org/)
-  * [RDF](http://www.w3.org/RDF/)
-  * [PYX](http://www.xml.com/pub/a/2000/03/15/feature/index.html) (link from Pat Niemeyer)
-  * [JSON](http://www.json.org/)
-  * [OGML](http://wwwhome.cs.utwente.nl/~laarman/ogml/)
-* General Purpose (referenced for grammar and selection of literal types)
-  * [Swift](https://swift.org/documentation/)
-  * [Kotlin](https://kotlinlang.org/)
-  * [Java](https://docs.oracle.com/javase/specs/jls/se14/html/index.html)
-  * [C#](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/)
-  * [Python](http://www.python.org/)
-  * [Ruby](http://www.ruby-lang.org/en/)
-  * [ECMAScript](http://www.ecma-international.org/ecma-262/10.0/index.html) (Javascript)
-  * [TypeScript](https://www.typescriptlang.org/)
