@@ -303,13 +303,12 @@ Ranges can be created for all KD types (numbers, chars, Strings, etc.) They can 
 ### Lists
 
 KD lists are written in square brackets with space and/or comma separated value. Examples:
-```
-* [1, 2, 3, 4] # A list of Ints
-* [5 6 7 8] # Commas are optional
-* ['a' 'b' 'c'] A list of Chars
-* \[\[1 2\] \[3 4\]\] A list of Lists
-* friends ["Pedro", "Rika", "Naisha"] type="closest" # A tag with a list value and an attribute
-```
+* `[1, 2, 3, 4] # A list of Ints`
+* `[5 6 7 8] # Commas are optional`
+* `['a' 'b' 'c'] A list of Chars`
+* `[[1 2] [3 4]] A list of Lists`
+* `friends ["Pedro", "Rika", "Naisha"] type="closest" # A tag with a list value and an attribute`
+
 ### Maps
 
 ### Grids
@@ -437,6 +436,3 @@ The following languages and frameworks were researched during the development of
   * [Ruby](http://www.ruby-lang.org/en/)
   * [ECMAScript](http://www.ecma-international.org/ecma-262/10.0/index.html) (Javascript)
   * [TypeScript](https://www.typescriptlang.org/)
-
-
-
