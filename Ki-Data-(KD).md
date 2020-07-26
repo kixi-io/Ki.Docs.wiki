@@ -233,33 +233,28 @@ upload from="ikayzo.org" data=.bin64[
 
 ### Date and DateTime Literals
 
-**Dates**
+#### Dates
 Date literals in KD are specified as year/month/day. Examples:
 * 2005/12/05
 * 2020/09/18
 * 2020/9/18
 
-**Local DateTime**
+#### Local DateTime
 Local DateTime literals don't specify a time zone. They are to be interpreted as local (relative) time. The timezone is never set, and is to be considered relative to the reader.
 
 Single digit months, days of the month, hours, seconds and fractional seconds do not require leading zero padding when parsed. Zeros will be used in the canonical representation of single digit months of the year, days of the month and hours of the day, but not seconds of the minute or fractional seconds. For example, and input of `2020/5/9@2:53:2.5` will be parsed correctly, and will output: `2020/05/09@02:53:2.5`.
 
-**Zoned DateTime**
-
-**Examples: Date and Date/Time Literals**
-
-```
-# create a tag called "date" with a date value of Dec 5, 2005
-date 2005/12/05
-     
-# a local date time literal without a timezone
-here 2005/12/05@14:12:23.345_432_124
-
-# a zoned date time literal with a timezone
-in_japan 2005/12/05 14:12:23.345_432_124-JST
-```
-
-**Note**: Timezones must be specified using a valid timezone ID (ex. America/Los_Angeles), three letter abbreviation (ex. HST), or GMT(+/-)hh(:mm) formatted custom timezone (ex. GMT+02 or GMT+02:30)
+#### Zoned DateTime
+Zoned DateTime literals specify a date, time and zone. Zones may be specified by -Z (UTC), (+|-)offset, common name or ID. Examples:
+| Example  | Description |
+| ------------- | ------------- |
+| 2005/12/05@05:21:23.532 | No timezone, offset, ID or Name, so this is interpreted as local time (see DateTime below) |
+| 2005/12/05@05:21:23.532-Z or 2005/12/5@05:21:23.532-UTC | UTC (no offset) |
+| 2005/12/05@05:21:23.532-JST | Supported named TimeZone: Japan Standard Time |
+| 2005/12/05@05:21:23.532(America/Los_Angeles) | TZ Name from the [ICANN supported IANA database] |(https://en.wikipedia.org/wiki/List_of_tz_database_time_zones) |
+| 2005/12/05@05:21:23.532-UTC+2 or 2005/12/05 05:21:23.532-UTC+02 | Offset: 2 hours after UTC (Z) |
+| 2005/12/05@05:21:23.532-UTC+2:30 or 2005/12/05 05:21:23.532-UTC+02:30 | Offset: 2.5 hours after UTC (Z) |
+| 2005/12/05@05:21:23.532-UTC-2 # Offset: 2 hours after UTC (Z) | Offset: 2 hours before UTC (Z) |
 
 ### Duration Literals
 
