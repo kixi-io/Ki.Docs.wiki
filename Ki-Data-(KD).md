@@ -1,9 +1,7 @@
 TODO:
 * Strings
-* Ranges
-* Lists
-* Maps
-* Grids
+* Clean up the literals summary (list -> table)
+* Add new types to KD file example
 
 ## Introduction
 
@@ -329,7 +327,7 @@ matrix {
 
 var rows = tag.getChild("matrix").childrenValues as List<List<Int>>
 ```
-Note: In the future the Ki.Core library may introduce a generic grid type that can be accessed as a grid or a matrix.
+*Note: In the future the Ki.Core library may introduce a generic grid type for use by KD.*
 
 ## Comments
 
