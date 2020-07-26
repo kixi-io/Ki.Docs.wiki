@@ -268,6 +268,21 @@ Note: For clarity and interop between systems, it is recommended that zoned Date
 
 Ki Duration literals represent a length of time (which may be negative.) Duration literals are useful for expressing the duration of an event, intervals, or chronological distances from a reference point.
 
+**Examples: Duration Literals**
+
+| Example                   | Description                                               |
+| ------------------------- | --------------------------------------------------------- |
+| 03:00:00 or 3h            | 3 hours |
+| 00:12:00 or 12min         | 12 minutes |
+| 00:00:42 or 42s           | 42 seconds | 
+| 00:12:32.423              | 12 minutes, 32 seconds, 423 milliseconds |
+| 00:01:32.000_002_584      | 12 minutes, 32 seconds, 2,584 nanoseconds |
+| 30day:15:23:04.023 #      | 30 days, 15 hours, 23 mins, 4 secs, 23 milliseconds |
+| -00:02:30                 | 2 hours and 30 minutes ago |
+| -2d:00:04:00              | About 2 days ago |
+| 3day..5day                | 3 to 5 days (inclusive) |
+| hourRange 1h..<10h        | between 1 and 10 hours (exclusive-right) |
+
 ### Ranges
 
 Ranges can be created for all KD types (numbers, chars, Strings, etc.) They can be inclusive or exclusive on either side. They can also be open on either side. Here are some examples:
@@ -296,23 +311,7 @@ KD lists are written in square brackets with space and/or comma separated value.
 
 ### Maps
 
-
 ### Grids
-
-**Examples: Duration Literals**
-
-```
-hours 03:00:00
-minutes 00:12:00
-seconds 00:00:42
-short_time 00:12:32.423 # 12 minutes, 32 seconds, 423 milliseconds
-very_short_time 00:01:32.000_002_584 # 12 minutes, 32 seconds, 2.584 nanoseconds
-long_time 30d:15:23:04.023 # 30 days, 15 hours, 23 mins, 4 secs, 23 millis 
-before -00:02:30 # 2 hours and 30 minutes ago
-about_two_days_ago -2d:00:04:00 
-durationRange 3day..5day
-hourRange 1h..<10h
-```
 
 ## Comments
 
