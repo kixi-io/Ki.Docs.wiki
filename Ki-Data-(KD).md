@@ -251,8 +251,8 @@ Zoned DateTime literals specify a date, time and zone. Zones may be specified by
 | ------------- | ------------- |
 | 2005/12/05@05:21:23.532 | No timezone, offset, ID or Name, so this is interpreted as local time (see DateTime below) |
 | 2005/12/05@05:21:23.532-Z or 2005/12/5@05:21:23.532-UTC | UTC (no offset) |
-| 2005/12/05@05:21:23.532-JST | Supported named TimeZone: Japan Standard Time |
-| 2005/12/05@05:21:23.532(America/Los_Angeles) | TZ Name from the [ICANN supported IANA database] |(https://en.wikipedia.org/wiki/List_of_tz_database_time_zones) |
+| 2005/12/05@05:21:23.532-JST | Supported common named TimeZone: Japan Standard Time |
+| 2005/12/05@05:21:23.532(America/Los_Angeles) | Time zone ID from the [ICANN supported IANA database](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones) |
 | 2005/12/05@05:21:23.532-UTC+2 or 2005/12/05 05:21:23.532-UTC+02 | Offset: 2 hours after UTC (Z) |
 | 2005/12/05@05:21:23.532-UTC+2:30 or 2005/12/05 05:21:23.532-UTC+02:30 | Offset: 2.5 hours after UTC (Z) |
 | 2005/12/05@05:21:23.532-UTC-2 # Offset: 2 hours after UTC (Z) | Offset: 2 hours before UTC (Z) |
