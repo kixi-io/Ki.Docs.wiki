@@ -131,23 +131,23 @@ An Ki identifier starts with a unicode letter, emoji or underscore (\_) followed
 
 KD supports 18 literal types. They are (parenthesis indicate optional components):
 
-1. unicode string - examples: "hello", `aloha`
-2. unicode character - example: '/'
+1. String - examples: "hello", `aloha`
+2. Char - example: '/'
     * **Note**: \uXXXX style unicode escapes are not supported (or needed because KD files are UTF8)
-3. integer (32 bits signed) - example: 123
-4. long (64 bits signed) - examples: 123L, 123l
-5. float (32 bits signed) - examples: 123.43F, 123.43f
-6. double float (64 bits signed) - examples: 123.43, 123.43D, 123d
-7. decimal (128+ bits signed*) - examples: 123.44M, 123.44m
+3. Int (32 bits signed) - example: 123
+4. Long (64 bits signed) - examples: 123L, 123l
+5. Float (32 bits signed) - examples: 123.43F, 123.43f
+6. Double float (64 bits signed) - examples: 123.43, 123.43D, 123d
+7. Decimal (128+ bits signed*) - examples: 123.44M, 123.44m
     * **Note**: For platforms that do not support this level of precision, decimal should resolve to the most accurate decimal representation possible.
-8. boolean - examples: true, false, on, off
-9. date yyyy/mm/dd - example: 2005/12/05
-10. date time (24 hour clock, 0-23) yyyy/mm/dd@hh:mm(:ss)?(.xxxxxxxxx)?(-("Z" |  UTCOffset | ZoneID  | ZoneName))? See [DateTime](#DateTime)
+8. Boolen - examples: true, false, on, off
+9. Date yyyy/mm/dd - example: 2005/12/05
+10. DateTime (24h 0-23) yyyy/mm/dd@hh:mm(:ss)?(.xxxxxxxxx)?(-("Z" |  UTCOffset | ZoneID  | ZoneName))? See [DateTime](#DateTime)
     * 2005/12/05 05:21:23.532 # No timezone, so this is interpreted as local time (see DateTime below)
     * 2005/12/05 05:21:23.532-Z or 2005/12/05 05:21:23.532-UTC # UTC (no offset)
     * 2005/12/05 05:21:23.532-JST # Supported time zone common name: Japan Standard Time (see DateTime below)
     * 2005/12/05 05:21:23.532-UTC+2 or 2005/12/05 05:21:23.532-UTC+02 # Offset: 2 hours after UTC (Z)
-11. duration using the format (d:)hh:mm:ss(.xxxxxxxxx)
+11. Duration using the format (d:)hh:mm:ss(.xxxxxxxxx)
     * examples
     * 12:14:42 (12 hours, 14 minutes, 42 seconds)
     * 00:09:12 (9 minutes, 12 seconds)
@@ -164,11 +164,10 @@ KD supports 18 literal types. They are (parenthesis indicate optional components
     * nano 54664ns
     * **Note 1:** Hours, minutes, and seconds are required - days and milliseconds are optional.
     * **Note 2:** If the day component is included it must be suffixed with 'day'.
-12. duration 
 12. URL - examples: http://cnn.com, https://cnet.com
-13. bin64 Standard bin64 binary encoding - example: .bin64(sdf789GSfsb2+3324sf2)
-14. version major.(minor(.micro))?(-qualifier(-qualifierNumber)?) - examples: 4.2.5, 5.2-beta, 2.8.5-alpha-2
-15. range
+13. Bin64 Standard bin64 binary encoding - example: .bin64(sdf789GSfsb2+3324sf2)
+14. Version major.(minor(.micro))?(-qualifier(-qualifierNumber)?) - examples: 4.2.5, 5.2-beta, 2.8.5-alpha-2
+15. Range
       * 2..5
       * 2.0..<3.5
       * 4<..5
@@ -176,9 +175,9 @@ KD supports 18 literal types. They are (parenthesis indicate optional components
       * 5.9.2.beta .. 6.5.1 # version range
       * _ .. 6.5.1 # open-left version range up to 6.5.1 (inclusive)
       * 5.9.2.beta<.. _ # open-right version from 5.9.2-beta-2 (exclusive-left)
-16. list - example: [1 2 3]
-17. map - examples: [name="Rufus" color="rust"], ["name"="Rufus" "color"="rust"] # these are the same
-18. nil (written "nil" or "null") - A literal for no value
+16. List - example: [1 2 3]
+17. Map - examples: [name="Rufus" color="rust"], ["name"="Rufus" "color"="rust"] # these are the same
+18. Nil (written "nil" or "null") - A literal for no value
 
 ### String Literals
 
@@ -238,9 +237,9 @@ upload from="ikayzo.org" data=.bin64[
 ]
 ```
 
-<a name="DateTime">>### Date and DateTime Literals</a
+<a name="DateTime">### Date and DateTime Literals</a>
 
-#### Dates
+#### Date
 Date literals in KD are specified as year/month/day. Examples:
 * 2005/12/05
 * 2020/09/18
