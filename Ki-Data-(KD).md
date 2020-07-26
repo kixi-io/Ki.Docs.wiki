@@ -129,17 +129,18 @@ An Ki identifier starts with a unicode letter, emoji or underscore (\_) followed
 
 ## Literals
 
-KD supports 18 literal types. They are (parenthesis indicate optional components):
+KD supports 18 literal types, many of which have subtypes. They are:
 
-1. String - examples: "hello", `aloha`
-2. Char - example: '/'
-    * **Note**: \uXXXX style unicode escapes are not supported (or needed because KD files are UTF8)
-3. Int (32 bits signed) - example: 123
-4. Long (64 bits signed) - examples: 123L, 123l
-5. Float (32 bits signed) - examples: 123.43F, 123.43f
-6. Double float (64 bits signed) - examples: 123.43, 123.43D, 123d
-7. Decimal (128+ bits signed*) - examples: 123.44M, 123.44m
-    * **Note**: For platforms that do not support this level of precision, decimal should resolve to the most accurate decimal representation possible.
+| Type | Description | Example | Notes |
+| ---- | ----------- | ------- | ----- |
+| String | Unicode Text | "hello", "ท้องฟ้า", "대양" | |
+| Char | Unicode Character | 'A', 'Ж', '桜', '😎' | |
+| Int | 32 bit signed integer | 123, 424_235_412 | Optional underscores for legibility |
+| Long | 64 bit signed integer | 123L, 424_235_412L | |
+| Float | 32 bit signed FP num | 123.43F, 123.43f | |
+| Double | 64 bit signed FP num | 123.43, 123.43D, 123d | |
+| Decimal (128+ bits signed) | 123.44M, 123.44m | Uses highest precision for each platform<sup>*</sup> |
+<!--
 8. Boolen - examples: true, false, on, off
 9. Date yyyy/mm/dd - example: 2005/12/05
 10. DateTime (24h 0-23) yyyy/mm/dd@hh:mm(:ss)?(.xxxxxxxxx)?(-("Z" |  UTCOffset | ZoneID  | ZoneName))? See [DateTime](#DateTime)
@@ -178,6 +179,10 @@ KD supports 18 literal types. They are (parenthesis indicate optional components
 16. List - example: [1 2 3]
 17. Map - examples: [name="Rufus" color="rust"], ["name"="Rufus" "color"="rust"] # these are the same
 18. Nil (written "nil" or "null") - A literal for no value
+-->
+
+**Notes**
+<sup>*</sup>For platforms that do not support this level of precision, decimal should resolve to the most accurate decimal representation possible.
 
 ### String Literals
 
