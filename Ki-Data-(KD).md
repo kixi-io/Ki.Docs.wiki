@@ -142,7 +142,7 @@ KD supports 18 literal types. They are (parenthesis indicate optional components
     * **Note**: For platforms that do not support this level of precision, decimal should resolve to the most accurate decimal representation possible.
 8. boolean - examples: true, false, on, off
 9. date yyyy/mm/dd - example: 2005/12/05
-10. date time (24 hour clock, 0-23) yyyy/mm/dd@hh:mm(:ss)?(.xxxxxxxxx)?(-("Z" |  UTCOffset | ZoneID  | ZoneName))?
+10. date time (24 hour clock, 0-23) yyyy/mm/dd@hh:mm(:ss)?(.xxxxxxxxx)?(-("Z" |  UTCOffset | ZoneID  | ZoneName))? See [DateTime](#DateTime)
     * 2005/12/05 05:21:23.532 # No timezone, so this is interpreted as local time (see DateTime below)
     * 2005/12/05 05:21:23.532-Z or 2005/12/05 05:21:23.532-UTC # UTC (no offset)
     * 2005/12/05 05:21:23.532-JST # Supported time zone common name: Japan Standard Time (see DateTime below)
@@ -238,7 +238,7 @@ upload from="ikayzo.org" data=.bin64[
 ]
 ```
 
-### Date and DateTime Literals
+<a name="DateTime">>### Date and DateTime Literals</a
 
 #### Dates
 Date literals in KD are specified as year/month/day. Examples:
