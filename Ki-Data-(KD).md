@@ -305,13 +305,31 @@ Ranges can be created for all KD types (numbers, chars, Strings, etc.) They can 
 KD lists are written in square brackets with space and/or comma separated value. Examples:
 * `[1, 2, 3, 4] # A list of Ints`
 * `[5 6 7 8] # Commas are optional`
-* `['a' 'b' 'c'] A list of Chars`
-* `[[1 2] [3 4]] A list of Lists`
+* `['a' 'b' 'c'] # A list of Chars`
+* `[[1 2] [3 4]] # A list of Lists`
 * `friends ["Pedro", "Rika", "Naisha"] type="closest" # A tag with a list value and an attribute`
 
 ### Maps
 
+KD maps are written in square brackets with entry pairs separated by `=`. Examples:
+* `[Spanish="hola", Fijian="Bula"] # Keys using naked (quoteless) strings (naked strings also work for values)`
+* `[Spanish="hola" Fijian="Bula"] # Commas are optional.`
+* `['a'="Ant", 'b'="Bird"] # Keys and values can be any KD type, including Lists and Maps.`
+
 ### Grids
+Grids in KD are really just a list of lists made from the values of a set of anonymous child tags. They are an API feature rather than a language feature.
+```
+matrix {
+   1  2  3
+   4  5  6
+   7  8  9
+}
+
+// In Kotlin you would access the matrix as a list of rows, type List<List<Int>>:
+
+var rows = tag.getChild("matrix").childrenValues as List<List<Int>>
+```
+Note: In the future the Ki.Core library may introduce a generic grid type that can be accessed as a grid or a matrix.
 
 ## Comments
 
@@ -393,15 +411,6 @@ files {
 # We use the empty string ("") because the files tag has two children, each of 
 # which are anonymous tags (values with no name.)  These tags are assigned
 # the empty string ("").
-    
-matrix {
-    1 2 3
-    4 5 6
-}
-
-# To retrieve the values from the matrix (as a list of lists)
-#
-#     List rows = tag.getChild("matrix").getChildrenValues();
 ```
 
 ## Uses
