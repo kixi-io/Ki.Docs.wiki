@@ -141,7 +141,7 @@ KD supports 19 literal types, many of which have subtypes. They are:
 | Decimal | 128+ bits signed | 123.44M, 123.44m | Highest precision for each platform<sup>*</sup> |
 | Boolean | boolean | true, false | |
 | URL | URL | https://www.nasa.gov, ldap://ds.example.com:389 | |
-| Date | simple date | 2005/12/05, 1592/4/8 | See See [Date](#Date) |
+| Date | simple date | 2005/12/05, 1592/4/8 | See [Date](#Date) |
 | LocalDateTime | local date & time | 2021/12/05@05:21:23.53 | See [LocalDateTime](#LocalDateTime) |
 | ZonedDateTime | date & time w/ zone | 2021/12/05@05:21:23.53-Z | See [ZonedDateTime](#ZonedDateTime) |
 | Duration | length of time |  12:74:42, 23day:05:21:23.53, 85ms | See [Duration](#Duration) |
