@@ -286,7 +286,17 @@ Ranges can be created for all KD types (numbers, chars, Strings, etc.) They can 
 | 4h..<10h             | Duration range >= 4 hours, <= 10 hours, (exclusive-right) |
 
 ### Lists
+
+KD lists are written in square brackets with space and/or comma separated value. Examples:
+* [1, 2, 3, 4] # A list of Ints
+* [5 6 7 8] # Commas are optional
+* ['a' 'b' 'c'] A list of Chars
+* [[1 2] [3 4]] A list of Lists
+* friends ["Pedro", "Rika", "Naisha"] type="closest" # A tag with a list value and an attribute
+
 ### Maps
+
+
 ### Grids
 
 **Examples: Duration Literals**
