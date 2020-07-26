@@ -131,20 +131,24 @@ An Ki identifier starts with a unicode letter, emoji or underscore (\_) followed
 
 KD supports 18 literal types. They are (parenthesis indicate optional components):
 
-1. unicode string - examples: "hello" or `aloha`
+1. unicode string - examples: "hello", `aloha`
 2. unicode character - example: '/'
     * **Note**: \uXXXX style unicode escapes are not supported (or needed because KD files are UTF8)
 3. integer (32 bits signed) - example: 123
-4. long (64 bits signed) - examples: 123L or 123l
-5. float (32 bits signed) - examples 123.43F or 123.43f
-6. double float (64 bits signed) - example: 123.43, 123.43D or 123d
-7. decimal (128+ bits signed*) - example: 123.44M or 123.44m
+4. long (64 bits signed) - examples: 123L, 123l
+5. float (32 bits signed) - examples: 123.43F, 123.43f
+6. double float (64 bits signed) - examples: 123.43, 123.43D, 123d
+7. decimal (128+ bits signed*) - examples: 123.44M, 123.44m
     * **Note**: For platforms that do not support this level of precision, decimal should resolve to the most accurate decimal representation possible.
-8. boolean - examples: true or false or on or off
+8. boolean - examples: true, false, on, off
 9. date yyyy/mm/dd - example: 2005/12/05
-10. date time yyyy/mm/dd@hh:mm(:ss)(.xxxxxxxxx)(/ZONE)
-    * example - 2005/12/05 05:21:23.532/JST
-    * **notes**: uses a 24 hour clock (0-23), only hours and minutes are mandatory
+10. date time (24 hour clock, 0-23) yyyy/mm/dd@hh:mm(:ss)?(.xxxxxxxxx)?(-("Z" |  UTCOffset | ZoneID  | ZoneName))?
+    * 2005/12/05 05:21:23.532 # No timezone, offset, ID or Name, so this is interpreted as local time (see DateTime below)
+    * 2005/12/05 05:21:23.532-Z or 2005/12/05 05:21:23.532-UTC # UTC (no offset)
+    * 2005/12/05 05:21:23.532-JST # Supported named TimeZone: Japan Standard Time
+    * 2005/12/05 05:21:23.532-UTC+2 or 2005/12/05 05:21:23.532-UTC+02 # Offset: 2 hours after UTC (Z)
+    * 2005/12/05 05:21:23.532-UTC+2:30 or 2005/12/05 05:21:23.532-UTC+02:30 # Offset: 2.5 hours after UTC (Z)
+    * 2005/12/05 05:21:23.532-UTC-2 # Offset: 2 hours after UTC (Z) # Offset: 2 hours before UTC (Z)
 11. duration using the format (d:)hh:mm:ss(.xxxxxxxxx)
     * examples
     * 12:14:42 (12 hours, 14 minutes, 42 seconds)
@@ -152,11 +156,11 @@ KD supports 18 literal types. They are (parenthesis indicate optional components
     * 00:00:01.023 (1 second, 23 milliseconds)
     * 00:00:00.000000051 or 00:00:00.000_000_051 (51 nanoseconds)
     * 23d:05:21:23.532 (23 days, 5 hours, 21 minutes, 23 seconds, 532 milliseconds)
-    * note 1: hours, minutes, and seconds are required - days and milliseconds are optional
-    * note 2: if the day component is included it must be suffixed with a lower case 'd'
+    * Note 1: hours, minutes, and seconds are required - days and milliseconds are optional
+    * Note 2: if the day component is included it must be suffixed with a lower case 'd'
 12. URL - examples: http://cnn.com, https://cnet.com
-13. bin64 (standard bin64 binary encoding) example: .bin64(sdf789GSfsb2+3324sf2)
-14. version (major.minor.micro.qualifier) - examples: 4.2.5, 5.2.beta, 2.8.5.alpha
+13. bin64 Standard bin64 binary encoding - example: .bin64(sdf789GSfsb2+3324sf2)
+14. version major.(minor(.micro))?(-qualifier(-qualifierNumber)?) - examples: 4.2.5, 5.2-beta, 2.8.5-alpha-2
 15. range
       * 2..5
       * 2.0..<3.5
