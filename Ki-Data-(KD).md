@@ -5,9 +5,9 @@ TODO:
 
 ## Introduction
 
-Ki Data (KD) is a simple and concise declarative language used to describe typed values, ranges, lists, maps, trees and grids. Although XML is an excellent format for marking up documents and embedding in free form text, it can be a cumbersome for expressing basic data structures.
+Ki Data (KD) is a simple and concise declarative language used to describe typed values, ranges, lists, maps, trees and grids. Although XML is an excellent format for marking up documents and embedding tags in free form text, it can be a cumbersome for expressing basic data structures. KD is designed to be readable at a glance. 
 
-KD is ideal for uses ranging from build files and object serialization to UI layouts and automation scripts. Its rich types and high precision make it well suited for finance and scientific apps. In addition to data structures, KD provides portable higher order types for versions, dates, times, durations and ranges.
+KD is ideal for uses ranging from build files and object serialization to UI layouts and automation scripts. Its rich types and high precision scalars make it well suited for apps in areas such as finance and STEM. In addition to data structures, KD provides portable higher order types for URLs, versions, dates, times, durations and ranges. 
 
 **Examples**
 ```
@@ -17,7 +17,7 @@ favorite_books {
 }
 
 requires {
-  module http://kixi.io/packages/widgets version = 5.2.beta .. 5.9
+  module http://kixi.io/packages/widgets version = 5.2.beta-2 .. 5.9
   module http://kixi.io/packages/kd version = 5.0.0 .. _
 }
 ```
