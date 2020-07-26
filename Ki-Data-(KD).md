@@ -135,8 +135,8 @@ KD supports 19 literal types, many of which have subtypes. They are:
 | Char | Unicode character | 'A', 'Ж', '桜' | |
 | Int | 32 bit signed integer | 123, 424_235_412 | Optional underscores for legibility |
 | Long | 64 bit signed integer | 123L, 424_235_412L | |
-| Float | 32 bit signed FP num | 123.43F, 123.43f | |
-| Double | 64 bit signed FP num | 123.43, 123.43D, 123d | |
+| Float | 32 bit signed float | 123.43F, 123.43f | |
+| Double | 64 bit signed float | 123.43, 123.43D, 123d | |
 | Decimal | 128+ bits signed | 123.44M, 123.44m | Highest precision for each platform<sup>*</sup> |
 | Boolean | boolean | true, false | |
 | URL | URL | https://www.nasa.gov, ldap://ds.example.com:389 | |
