@@ -477,7 +477,7 @@ KD was designed to be language agnostic. Currently the JVM API is in beta. It is
 
 ## References
 
-The following languages and frameworks were researched during the development of KD:
+#### The following languages were researched during the development of KD for the purpose of defining base types and literal formats:
 | Declarative Languages | General Purpose (for types) | 
 | --------------------- | --------------------------- |
 | [XML](http://www.w3.org/XML/) | [Swift](https://swift.org/documentation/) |
