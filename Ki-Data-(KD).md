@@ -427,6 +427,7 @@ KD was designed to be language agnostic. Currently the Java / Kotlin API is in b
 
 The following languages and frameworks were researched during the development of KD:
 | Declarative Languages | General Purpose (for types) | 
+| --------------------- | --------------------------- |
 | [XML](http://www.w3.org/XML/) | [Swift](https://swift.org/documentation/) |
 | [YAML](http://www.yaml.org/) | [Kotlin](https://kotlinlang.org/) |
 | [RDF](http://www.w3.org/RDF/) | [Java](https://docs.oracle.com/javase/specs/jls/se14/html/index.html) |
