@@ -1,7 +1,9 @@
 TODO:
-* Strings
+* Strings (sort out literal strings, multiline and escaping)
 * Clean up the literals summary (list -> table)
 * Add new types to KD file example
+* List supported time zone common names
+* Mention use of standards
 
 ## Introduction
 
