@@ -143,12 +143,10 @@ KD supports 18 literal types. They are (parenthesis indicate optional components
 8. boolean - examples: true, false, on, off
 9. date yyyy/mm/dd - example: 2005/12/05
 10. date time (24 hour clock, 0-23) yyyy/mm/dd@hh:mm(:ss)?(.xxxxxxxxx)?(-("Z" |  UTCOffset | ZoneID  | ZoneName))?
-    * 2005/12/05 05:21:23.532 # No timezone, offset, ID or Name, so this is interpreted as local time (see DateTime below)
+    * 2005/12/05 05:21:23.532 # No timezone, so this is interpreted as local time (see DateTime below)
     * 2005/12/05 05:21:23.532-Z or 2005/12/05 05:21:23.532-UTC # UTC (no offset)
-    * 2005/12/05 05:21:23.532-JST # Supported named TimeZone: Japan Standard Time
+    * 2005/12/05 05:21:23.532-JST # Supported time zone common name: Japan Standard Time (see DateTime below)
     * 2005/12/05 05:21:23.532-UTC+2 or 2005/12/05 05:21:23.532-UTC+02 # Offset: 2 hours after UTC (Z)
-    * 2005/12/05 05:21:23.532-UTC+2:30 or 2005/12/05 05:21:23.532-UTC+02:30 # Offset: 2.5 hours after UTC (Z)
-    * 2005/12/05 05:21:23.532-UTC-2 # Offset: 2 hours after UTC (Z) # Offset: 2 hours before UTC (Z)
 11. duration using the format (d:)hh:mm:ss(.xxxxxxxxx)
     * examples
     * 12:14:42 (12 hours, 14 minutes, 42 seconds)
@@ -253,8 +251,8 @@ Zoned DateTime literals specify a date, time and zone. Zones may be specified by
 | 2005/12/05@05:21:23.532-Z or 2005/12/5@05:21:23.532-UTC | UTC (no offset) |
 | 2005/12/05@05:21:23.532-JST | Supported common named TimeZone: Japan Standard Time |
 | 2005/12/05@05:21:23.532(America/Los_Angeles) | Time zone ID from the [ICANN supported IANA database](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones) |
-| 2005/12/05@05:21:23.532-UTC+2 or 2005/12/05 05:21:23.532-UTC+02 | Offset: 2 hours after UTC (Z) |
-| 2005/12/05@05:21:23.532-UTC+2:30 or 2005/12/05 05:21:23.532-UTC+02:30 | Offset: 2.5 hours after UTC (Z) |
+| 2005/12/05@05:21:23.532-UTC+2 or 2005/12/05@05:21:23.532-UTC+02 | Offset: 2 hours after UTC (Z) |
+| 2005/12/5@05:21:23.532-UTC+2:30 or 2005/12/05@05:21:23.532-UTC+02:30 | Offset: 2.5 hours after UTC (Z) |
 | 2005/12/05@05:21:23.532-UTC-2 # Offset: 2 hours after UTC (Z) | Offset: 2 hours before UTC (Z) |
 
 Note: For clarity and interop between systems, it is recommended that zoned DateTime literals use Z (UTC-00:00). Other zones can easily be confused due to DST (daylight savings time) and other vagaries. Common zone IDs, such as PST (US Pacific Time) and JST (Japanese Standard Time) are accepted for compatibility with legacy systems. For practical purposes a list of 15 commonly used names are supported (see below). For all others use Z, UTC offsets, or IANA TZ database IDs such as (Europe/Budapest).
