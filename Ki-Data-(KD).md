@@ -129,7 +129,7 @@ An Ki identifier starts with a unicode letter, emoji or underscore (\_) followed
 
 ## Literals
 
-KD supports 18 literal types, many of which have subtypes. They are:
+KD supports 20 literal types, many of which have subtypes. They are:
 
 | Type | Description | Example | Notes |
 | ---- | ----------- | ------- | ----- |
@@ -139,15 +139,13 @@ KD supports 18 literal types, many of which have subtypes. They are:
 | Long | 64 bit signed integer | 123L, 424_235_412L | |
 | Float | 32 bit signed FP num | 123.43F, 123.43f | |
 | Double | 64 bit signed FP num | 123.43, 123.43D, 123d | |
-| Decimal (128+ bits signed) | 123.44M, 123.44m | Uses highest precision for each platform<sup>*</sup> |
-<!--
-8. Boolen - examples: true, false, on, off
-9. Date yyyy/mm/dd - example: 2005/12/05
-10. DateTime (24h 0-23) yyyy/mm/dd@hh:mm(:ss)?(.xxxxxxxxx)?(-("Z" |  UTCOffset | ZoneID  | ZoneName))? See [DateTime](#DateTime)
-    * 2005/12/05 05:21:23.532 # No timezone, so this is interpreted as local time (see DateTime below)
-    * 2005/12/05 05:21:23.532-Z or 2005/12/05 05:21:23.532-UTC # UTC (no offset)
-    * 2005/12/05 05:21:23.532-JST # Supported time zone common name: Japan Standard Time (see DateTime below)
-    * 2005/12/05 05:21:23.532-UTC+2 or 2005/12/05 05:21:23.532-UTC+02 # Offset: 2 hours after UTC (Z)
+| Decimal | 128+ bits signed | 123.44M, 123.44m | Highest precision for each platform<sup>*</sup> |
+| Boolean | boolean | true, false | |
+| Date | simple date | 2005/12/05, 1592/4/8 | See See [Date](#Date) |
+| LocalDateTime | local date & time | 2021/12/05@05:21:23.53 | See [LocalDateTime](#LocalDateTime) |
+| ZonedDateTime | date & time w/ zone | 2021/12/05@05:21:23.53-Z | See [ZonedDateTime](#ZonedDateTime) |
+
+<--
 11. Duration using the format (d:)hh:mm:ss(.xxxxxxxxx)
     * examples
     * 12:14:42 (12 hours, 14 minutes, 42 seconds)
@@ -179,7 +177,7 @@ KD supports 18 literal types, many of which have subtypes. They are:
 16. List - example: [1 2 3]
 17. Map - examples: [name="Rufus" color="rust"], ["name"="Rufus" "color"="rust"] # these are the same
 18. Nil (written "nil" or "null") - A literal for no value
--->
+->
 
 #### Notes
 <sup>*</sup>For platforms that do not support this level of precision, decimal should resolve to the most accurate decimal representation possible.
@@ -248,26 +246,38 @@ KD's date and time related types are:
 * **Date** A simple date with year/month/day.
 * **LocalDateTime** A local (relative) DateTime with year/month/day@hour:minute(:second(.fractional_secong)?)?
 * **ZonedDateTime** A DateTime with a time zone (see below)
+_Note: A time of day can be represented by using a [Duration](#Duration) treated as an offset from midnight._
 
 For LocalDateTime and ZonedDateTime single digit month of the year, day of the month, hour, second and fractional second do not require leading zero padding when parsed. Zeros will be used in the canonical representation of single digit months of the year, days of the month and hours of the day, but not seconds of the minute or fractional seconds. For example, and input of `2020/5/9@2:53:2.5` will be parsed correctly, and will output: `2020/05/09@02:53:2.5`.
 
 Note: Fractional second accuracy goes to 9 digits (i.e. nanoseconds). You can use underscores to improve legibility. Example: `8.352_432_632` for 8.352432632 seconds.
 
+<a name="Date"></a>
 #### Date
 Date literals in KD are specified as year/month/day. Examples:
 * 2005/12/05
 * 2020/09/18
 * 2020/9/18
 
+<a name="LocalDateTime"></a>
 #### LocalDateTime
-Local DateTime literals don't specify a time zone. They are to be interpreted as local (relative) time. The timezone is never set, and is to be considered relative to the reader.
+Local DateTime literals don't specify a time zone. They are to be interpreted as local (relative) time. The timezone is never set, and is to be considered relative to the time and place of the reader.
 
-#### ZonedDateTime
-Zoned DateTime literals specify a date, time and zone. Zones may be specified by -Z (UTC), (+|-)offset, common name or ID. Examples:
+Format: yyyy/mm/dd@hh:mm(:ss)?(.xxxxxxxxx)?
 
 | Example  | Description |
 | ------------- | ------------- |
-| 2005/12/05@05:21:23.532 | No timezone, offset, ID or Name, so this is interpreted as local time (see DateTime below) |
+| 2005/09/05@05:08:03.532 | Date and time with all components zero padded (canonical form) |
+| 2020/9/9@05:08:3.532 |  | Date and time with zero padding omitted |
+
+<a name="ZonedDateTime"></a>
+#### ZonedDateTime
+Zoned DateTime literals specify a date, time and zone. Zones may be specified by -Z (UTC), (+|-)offset, common name or ID. Examples:
+
+Format: yyyy/mm/dd@hh:mm(:ss)?(.xxxxxxxxx)?(-("Z" |  UTCOffset | ZoneID  | ZoneName))?
+
+| Example  | Description |
+| ------------- | ------------- |
 | 2005/12/05@05:21:23.532-Z or 2005/12/5@05:21:23.532-UTC | UTC (no offset) |
 | 2005/12/05@05:21:23.532-JST | Supported common named TimeZone: Japan Standard Time |
 | 2005/12/05@05:21:23.532(America/Los_Angeles) | Time zone ID from the [ICANN supported IANA database](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones) |
@@ -277,7 +287,8 @@ Zoned DateTime literals specify a date, time and zone. Zones may be specified by
 
 Note: For clarity and interop between systems, it is recommended that zoned DateTime literals use Z (UTC-00:00). Other zones can easily be confused due to DST (daylight savings time) and other vagaries. Common zone IDs, such as PST (US Pacific Time) and JST (Japanese Standard Time) are accepted for compatibility with legacy systems. For practical purposes a list of 15 commonly used names are supported (see below). For all others use Z, UTC offsets, or IANA TZ database IDs such as (Europe/Budapest).
 
-### Duration Literals
+<a name="Duration"></a>
+### Duration
 
 Ki Duration literals represent a length of time (which may be negative.) Duration literals are useful for expressing the duration of an event, intervals, or chronological distances from a reference point.
 
