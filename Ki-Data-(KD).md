@@ -306,7 +306,7 @@ KD lists are written in square brackets with space and/or comma separated value.
 * [1, 2, 3, 4] # A list of Ints
 * [5 6 7 8] # Commas are optional
 * ['a' 'b' 'c'] A list of Chars
-* [[1 2] [3 4]] A list of Lists
+* \[[1 2] [3 4]\] A list of Lists
 * friends ["Pedro", "Rika", "Naisha"] type="closest" # A tag with a list value and an attribute
 
 ### Maps
