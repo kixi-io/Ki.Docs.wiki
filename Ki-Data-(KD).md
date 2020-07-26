@@ -347,12 +347,12 @@ upload from="ikayzo.org" data=.base64[
 <a name="List"></a>
 ### List
 
-KD lists are written in square brackets with space and/or comma separated value. Examples:
-* `[1, 2, 3, 4] # A list of Ints`
+KD Lists are written in square brackets with space and/or comma separated values. Examples:
+* `[1, 2, 3, 4] # List of Ints`
 * `[5 6 7 8] # Commas are optional`
-* `['a' 'b' 'c'] # A list of Chars`
-* `[[1 2] [3 4]] # A list of Lists`
-* `friends ["Pedro", "Rika", "Naisha"] type="closest" # A tag with a list value and an attribute`
+* `['a' 'b' 'c'] # List of Chars`
+* `[[1 2] [3 4]] # List of Lists`
+* `friends ["Pedro", "Rika", "Naisha"] type="closest" # Tag with a List value and an attribute`
 
 <a name="Map"></a>
 ### Map
