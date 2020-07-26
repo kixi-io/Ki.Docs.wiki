@@ -1,7 +1,5 @@
 TODO:
 * Strings (sort out literal strings, multiline and escaping)
-* Clean up the literals summary (list -> table)
-* Add new types to KD file example
 * List supported time zone common names
 * Mention use of standards
 
@@ -129,60 +127,35 @@ An Ki identifier starts with a unicode letter, emoji or underscore (\_) followed
 
 ## Literals
 
-KD supports 20 literal types, many of which have subtypes. They are:
+KD supports 19 literal types, many of which have subtypes. They are:
 
 | Type | Description | Example | Notes |
 | ---- | ----------- | ------- | ----- |
-| String | Unicode Text | "hello", "ท้องฟ้า", "대양" | |
-| Char | Unicode Character | 'A', 'Ж', '桜', '😎'' | |
+| String | Unicode text | "hello", "ท้องฟ้า", "대양" | |
+| Char | Unicode character | 'A', 'Ж', '桜' | |
 | Int | 32 bit signed integer | 123, 424_235_412 | Optional underscores for legibility |
 | Long | 64 bit signed integer | 123L, 424_235_412L | |
 | Float | 32 bit signed FP num | 123.43F, 123.43f | |
 | Double | 64 bit signed FP num | 123.43, 123.43D, 123d | |
 | Decimal | 128+ bits signed | 123.44M, 123.44m | Highest precision for each platform<sup>*</sup> |
 | Boolean | boolean | true, false | |
+| URL | URL | https://www.nasa.gov, ldap://ds.example.com:389 | |
 | Date | simple date | 2005/12/05, 1592/4/8 | See See [Date](#Date) |
 | LocalDateTime | local date & time | 2021/12/05@05:21:23.53 | See [LocalDateTime](#LocalDateTime) |
 | ZonedDateTime | date & time w/ zone | 2021/12/05@05:21:23.53-Z | See [ZonedDateTime](#ZonedDateTime) |
+| Duration | length of time |  12:74:42, 23day:05:21:23.53, 85ms | See [Duration](#Duration) |
+| Version | Version descriptor | 4.2.5, 5.2-beta, 2.8.5-alpha-2 | See [Version](#Version) |
+| Range | Range for comparables | 2..5, 2.0..<3.5, 2.0<.._ | See [Range](#Range) |
+| Base64 | Base64 binary encoding | .base64(sdf789GSfsb2+3324sf2) | See [Base64](#Base64) |
+| List | Ordered list | [1 2 3], [4, 5, 6], ['a' 'b' 'c'] | Commas are optional; See [List](#List) |
+| Map | Set of key=value pairs |  [name="Rufus" color="rust"], ['a'=1, 'c'=3] | Commas are optional; See [Map](#Map) |
+| nil | Absence of a value | nil, null | |
 
-<--
-11. Duration using the format (d:)hh:mm:ss(.xxxxxxxxx)
-    * examples
-    * 12:14:42 (12 hours, 14 minutes, 42 seconds)
-    * 00:09:12 (9 minutes, 12 seconds)
-    * 00:00:01.023 (1 second, 23 milliseconds)
-    * 00:00:00.000000051 or 00:00:00.000_000_051 (51 nanoseconds)
-    * 23day:05:21:23.532 (23 days, 5 hours, 21 minutes, 23 seconds, 532 milliseconds)
-    * days 15day
-    * hours 16h
-    * minutes 23min
-    * minutes 2.5min # =150s
-    * seconds 15s
-    * seconds 10.25s # =250ms
-    * milli 12ms
-    * nano 54664ns
-    * **Note 1:** Hours, minutes, and seconds are required - days and milliseconds are optional.
-    * **Note 2:** If the day component is included it must be suffixed with 'day'.
-12. URL - examples: http://cnn.com, https://cnet.com
-13. Bin64 Standard bin64 binary encoding - example: .bin64(sdf789GSfsb2+3324sf2)
-14. Version major.(minor(.micro))?(-qualifier(-qualifierNumber)?) - examples: 4.2.5, 5.2-beta, 2.8.5-alpha-2
-15. Range
-      * 2..5
-      * 2.0..<3.5
-      * 4<..5
-      * 2.0<..<7.0
-      * 5.9.2.beta .. 6.5.1 # version range
-      * _ .. 6.5.1 # open-left version range up to 6.5.1 (inclusive)
-      * 5.9.2.beta<.. _ # open-right version from 5.9.2-beta-2 (exclusive-left)
-16. List - example: [1 2 3]
-17. Map - examples: [name="Rufus" color="rust"], ["name"="Rufus" "color"="rust"] # these are the same
-18. Nil (written "nil" or "null") - A literal for no value
-->
 
 #### Notes
 <sup>*</sup>For platforms that do not support this level of precision, decimal should resolve to the most accurate decimal representation possible.
 
-### String Literals
+### String
 
 There are two ways to write a string literal. Double quoted literals begin and end with a double quote ("). They cannot span lines unless the new line is escaped. If the new line is escaped, all white space to the left of the first non-whitespace character in the next line is ignored. For example, if we write
 
@@ -220,26 +193,6 @@ regex `\w+\.suite\(\)`
 
 **Note**: KD interprets new lines in backquote String literals as a single new line character (\n) regardless of the platform.
 
-### Binary Literals
-
-Binary Literals use the format `.bin64(encoding)`.
-
-**Examples: Binary Literals**
-
-```
-key .bin64(sdf789GSfsb2+3324sf2) name="my key"
-image .bin64(
-    R3df789GSfsb2edfSFSDF
-    uikuikk2349GSfsb2edfS
-    vFSDFR3df789GSfsb2edf
-)
-upload from="ikayzo.org" data=.bin64[
-    R3df789GSfsb2edfSFSDF
-    uikuikk2349GSfsb2edfS
-    vFSDFR3df789GSfsb2edf
-]
-```
-
 <a name="DateTime"></a>
 ### Date and DateTime Literals
 KD's date and time related types are:
@@ -272,7 +225,7 @@ Format: yyyy/mm/dd@hh:mm(:ss)?(.xxxxxxxxx)?
 
 <a name="ZonedDateTime"></a>
 #### ZonedDateTime
-Zoned DateTime literals specify a date, time and zone. Zones may be specified by -Z (UTC), (+|-)offset, common name or ID. Examples:
+ZonedDateTime literals specify a date, time and zone. Zones may be specified by -Z (UTC), (+|-)offset, common name or ID. Examples:
 
 Format: yyyy/mm/dd@hh:mm(:ss)?(.xxxxxxxxx)?(-("Z" |  UTCOffset | ZoneID  | ZoneName))?
 
@@ -292,8 +245,7 @@ Note: For clarity and interop between systems, it is recommended that zoned Date
 
 Ki Duration literals represent a length of time (which may be negative.) Duration literals are useful for expressing the duration of an event, intervals, or chronological distances from a reference point.
 
-**Examples: Duration Literals**
-
+#### Examples: Duration Literals
 | Example                   | Description                                               |
 | ------------------------- | --------------------------------------------------------- |
 | 03:00:00 or 3h            | 3 hours |
@@ -304,27 +256,96 @@ Ki Duration literals represent a length of time (which may be negative.) Duratio
 | 30day:15:23:04.023 #      | 30 days, 15 hours, 23 mins, 4 secs, 23 milliseconds |
 | -00:02:30                 | 2 hours and 30 minutes ago |
 | -2d:00:04:00              | About 2 days ago |
+| 15day                     | 15 days |
+| hours 16h                 | 16 hours |
+| 23min                     | 23 minutes |
+| 2.5min # =150s            | 2.5 minutes |
+| 15s                       | 15 seconds |
+| 10.25s                    | 10.25 seconds |
+| 12ms                      | 12 milliseconds | 
+| 54664ns                   | 54,664 nanoseconds |
 | 3day..5day                | 3 to 5 days (inclusive) |
-| hourRange 1h..<10h        | between 1 and 10 hours (exclusive-right) |
+| hourRange 1h..<10h        | Between 1 and 10 hours (exclusive-right) |
 
-### Ranges
+#### Notes
+* Unless you are using a single number with units specified, hours, minutes, and seconds are required. Days and milliseconds are optional.
+* If the day component is included it must be suffixed with the unit `day`.
+
+<a name="Version"></a>
+### Version
+
+The KD Version type uses a simple schema based on [Semantic Versioning 2](https://semver.org). All numeric components
+must be zero or positive integers. 
+
+Format: `major('.'minor('.'micro)?)?('-'qualifier(('-')?qualiferNumber)?)?`
+
+#### Version Components
+| Component | Role | Description |
+| --------- | ---- |----------- |
+| major | Major feature release, possible breaking changes | positive integer |
+| minor | Minor feature release, no breaking changes | positive integer |
+| micro | Bug fixes and performance enhancement | positive integer |
+| qualifier | Text label, e.g. "alpha", "beta" or "RC" | Unicode string |
+| qualifierNumber | A positive integer (requires a qualifier) | positive integer |
+
+#### Comparing Versions
+For the purpose of comparison and inclusion in ranges, the sort order compares numeric components and qualifier, if
+present, ignoring case. Versions that have qualifiers are sorted below versions that are otherwise equal without a
+qualifier (e.g. 5.2-alpha is lower than 5.2). Qualifiers are sorted by alphabetical ordering (case insensitive), and
+finally the qualifier number, if present, is compared.
+
+#### Examples
+1. 5.2.7
+2. 5-beta
+3. 5.2-alpha
+4. 5.2.7-rc
+5. 5-beta-1
+6. 5-beta1 # same as above (dash is optional)
+7. 5.2-alpha-3
+8. 5.2.7-rc-5
+
+<a name="Range"></a>
+### Range
 
 Ranges can be created for all KD types (numbers, chars, Strings, etc.) They can be inclusive or exclusive on either side. They can also be open on either side. Here are some examples:
 
 | Example              | Description                                               |
 | -------------------- | --------------------------------------------------------- |
-| 1..5                 | Int range 1 - 5 (inclusive)                               |
-| 5.0<..<15.0          | Double range > 5, < 15 (exclusive)                        |
-| 2<..17               | Int range > 2, <= 17 (exclusive-left)                     |
-| 6..<12               | Int range >= 6, < 12, (exclusive-right)                   |
-| 6.._                 | Int range >= 6  (open-right)                              |
-| _..100               | Int range <= 100 or less (open-left)                      |
-| 8<.._                | Double range > 8, (exclusive-left, open-right)            |
-| 'a'..'f'             | Char range >= 'a', <='f' (inclusive)                      |
-| 7.2.5-beta-2.._      | Version range, >= 7.2.5-beta-2 (inclusive, open-right)    |
-| 4h..<10h             | Duration range >= 4 hours, <= 10 hours, (exclusive-right) |
+| 1..5                 | Int Range 1 - 5 (inclusive)                               |
+| 5.0<..<15.0          | Double Range > 5, < 15 (exclusive)                        |
+| 2<..17               | Int Range > 2, <= 17 (exclusive-left)                     |
+| 6..<12               | Int Range >= 6, < 12, (exclusive-right)                   |
+| 6.._                 | Int Range >= 6  (open-right)                              |
+| _..100               | Int Range <= 100 or less (open-left)                      |
+| 8<.._                | Double Range > 8, (exclusive-left, open-right)            |
+| 'a'..'f'             | Char Range >= 'a', <='f' (inclusive)                      |
+| 7.2.5-beta-2.._      | Version Range, >= 7.2.5-beta-2 (inclusive, open-right)    |
+| 4h..<10h             | Duration Range >= 4 hours, <= 10 hours, (exclusive-right) |
 
-### Lists
+### Base64
+
+Base64 literals are binary encodings of data. KD uses standard (canonical) Base64 encoding as specified in
+[RFC 4648](https://tools.ietf.org/html/rfc4648#section-4).
+
+Format: `.Base64(encoding_chars)`
+
+#### Examples: Bin64 Literals
+```
+key .base64(sdf789GSfsb2+3324sf2) name="my key"
+image .base64(
+    R3df789GSfsb2edfSFSDF
+    uikuikk2349GSfsb2edfS
+    vFSDFR3df789GSfsb2edf
+)
+upload from="ikayzo.org" data=.base64[
+    R3df789GSfsb2edfSFSDF
+    uikuikk2349GSfsb2edfS
+    vFSDFR3df789GSfsb2edf
+]
+```
+
+<a name="List"></a>
+### List
 
 KD lists are written in square brackets with space and/or comma separated value. Examples:
 * `[1, 2, 3, 4] # A list of Ints`
@@ -333,14 +354,16 @@ KD lists are written in square brackets with space and/or comma separated value.
 * `[[1 2] [3 4]] # A list of Lists`
 * `friends ["Pedro", "Rika", "Naisha"] type="closest" # A tag with a list value and an attribute`
 
-### Maps
+<a name="Map"></a>
+### Map
 
 KD maps are written in square brackets with entry pairs separated by `=`. Examples:
 * `[Spanish="hola", Fijian="Bula"] # Keys using naked (quoteless) strings`
 * `[Spanish="hola" Fijian="Bula"] # Commas are optional.`
 * `['a'="Ant", 'b'="Bird"] # Keys and values can be any KD type, including Lists and Maps.`
 
-### Grids
+<a name="Grid"></a>
+### Grid
 Grids in KD are really just a list of lists made from the values of anonymous children tags. They are an API feature rather than a language feature.
 ```
 matrix {
@@ -383,13 +406,13 @@ KD files (any file ending with the extension .kd) should always be encoded using
 my_tag
 
 # three tags acting as name value pairs
-first_name "Akiko"
-last_name "Johnson"
+given_name "Akiko"
+family_name "Johnson"
 height 68
-dailyReading 1h..2h # 1 to 2 hours
+daily_reading 1h..2h # 1 to 2 hours
 
 # a tag with a value list
-person "Akiko" "Johnson" 68
+person "Akiko" "Johnson" 68 kids=["Yuka" "Naoki"]
 
 # a tag with attributes
 person first_name="Akiko" last_name="Johnson" height=68
