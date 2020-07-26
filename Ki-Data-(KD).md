@@ -1,7 +1,7 @@
 TODO:
 * Strings (sort out literal strings, multiline and escaping)
 * List supported time zone common names
-* Reference standards used for types
+* Reference standards used for literals
 
 ## Introduction
 
