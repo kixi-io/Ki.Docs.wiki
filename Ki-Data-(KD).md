@@ -239,12 +239,12 @@ Date literals in KD are specified as year/month/day. Examples:
 * 2020/09/18
 * 2020/9/18
 
-**Local DateTime***
-LocalDateTime literals don't specify a time zone ID, name or offset. They are to be interpreted as the local time whenever and wherever it is read. The timezone or offset is not ever set, and is to be considered relative to the reader.
+**Local DateTime**
+Local DateTime literals don't specify a time zone. They are to be interpreted as local (relative) time. The timezone is never set, and is to be considered relative to the reader.
 
-Single digit months and days don't require a leading zero, but it is allowed. The canonical representation uses leading zeros for single digits.
+Single digit months, days of the month, hours, seconds and fractional seconds do not require leading zero padding when parsed. Zeros will be used in the canonical representation of single digit months of the year, days of the month and hours of the day, but not seconds of the minute or fractional seconds. For example, and input of `2020/5/9@2:53:2.5` will be parsed correctly, and will output: `2020/05/09@02:53:2.5`.
 
-
+**Zoned DateTime**
 
 **Examples: Date and Date/Time Literals**
 
