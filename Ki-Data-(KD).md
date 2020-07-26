@@ -312,12 +312,12 @@ KD lists are written in square brackets with space and/or comma separated value.
 ### Maps
 
 KD maps are written in square brackets with entry pairs separated by `=`. Examples:
-* `[Spanish="hola", Fijian="Bula"] # Keys using naked (quoteless) strings (naked strings also work for values)`
+* `[Spanish="hola", Fijian="Bula"] # Keys using naked (quoteless) strings`
 * `[Spanish="hola" Fijian="Bula"] # Commas are optional.`
 * `['a'="Ant", 'b'="Bird"] # Keys and values can be any KD type, including Lists and Maps.`
 
 ### Grids
-Grids in KD are really just a list of lists made from the values of a set of anonymous child tags. They are an API feature rather than a language feature.
+Grids in KD are really just a list of lists made from the values of anonymous children tags. They are an API feature rather than a language feature.
 ```
 matrix {
    1  2  3
@@ -325,7 +325,7 @@ matrix {
    7  8  9
 }
 
-// In Kotlin you would access the matrix as a list of rows, type List<List<Int>>:
+// In Kotlin you would access the matrix as a list of rows:
 
 var rows = tag.getChild("matrix").childrenValues as List<List<Int>>
 ```
