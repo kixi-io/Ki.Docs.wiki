@@ -151,9 +151,18 @@ KD supports 18 literal types. They are (parenthesis indicate optional components
     * 00:09:12 (9 minutes, 12 seconds)
     * 00:00:01.023 (1 second, 23 milliseconds)
     * 00:00:00.000000051 or 00:00:00.000_000_051 (51 nanoseconds)
-    * 23d:05:21:23.532 (23 days, 5 hours, 21 minutes, 23 seconds, 532 milliseconds)
-    * Note 1: hours, minutes, and seconds are required - days and milliseconds are optional
-    * Note 2: if the day component is included it must be suffixed with a lower case 'd'
+    * 23day:05:21:23.532 (23 days, 5 hours, 21 minutes, 23 seconds, 532 milliseconds)
+    * days 15day
+    * hours 16h
+    * minutes 23min
+    * minutes 2.5min # =150s
+    * seconds 15s
+    * seconds 10.25s # =250ms
+    * milli 12ms
+    * nano 54664ns
+    * **Note 1:** Hours, minutes, and seconds are required - days and milliseconds are optional.
+    * **Note 2:** If the day component is included it must be suffixed with 'day'.
+12. duration 
 12. URL - examples: http://cnn.com, https://cnet.com
 13. bin64 Standard bin64 binary encoding - example: .bin64(sdf789GSfsb2+3324sf2)
 14. version major.(minor(.micro))?(-qualifier(-qualifierNumber)?) - examples: 4.2.5, 5.2-beta, 2.8.5-alpha-2
@@ -163,8 +172,8 @@ KD supports 18 literal types. They are (parenthesis indicate optional components
       * 4<..5
       * 2.0<..<7.0
       * 5.9.2.beta .. 6.5.1 # version range
-      * _ .. 6.5.1 # version range up to 6.5.1 (inclusive)
-      * 5.9.2.beta .. _ # version from 5.9.2.beta (inclusive)
+      * _ .. 6.5.1 # open-left version range up to 6.5.1 (inclusive)
+      * 5.9.2.beta<.. _ # open-right version from 5.9.2-beta-2 (exclusive-left)
 16. list - example: [1 2 3]
 17. map - examples: [name="Rufus" color="rust"], ["name"="Rufus" "color"="rust"] # these are the same
 18. nil (written "nil" or "null") - A literal for no value
@@ -270,11 +279,13 @@ very_short_time 00:01:32.000_002_584 # 12 minutes, 32 seconds, 2.584 nanoseconds
 long_time 30d:15:23:04.023 # 30 days, 15 hours, 23 mins, 4 secs, 23 millis 
 before -00:02:30 # 2 hours and 30 minutes ago
 about_two_days_ago -2d:00:04:00 
+durationRange 3day..5day
+hourRange 1h..<10h
 ```
 
 ## Comments
 
-KD supports single line comments beginning with `#` and C-style multiline comments that begin with `/*` and end with `*/`. Multiline comments can be nested. Examples:
+KD supports single line comments beginning with `#` or `//` and C-style multiline comments that begin with `/*` and end with `*/`. Multiline comments can be nested. Examples:
 
 ```
 myInts 1 2 /* 3 */ 4 # note: this list will contain 1, 2 and 4
@@ -284,7 +295,7 @@ tag1 "fee"
 tag2 "fi"
 tag3 "fo"
 */
-tag4 "fum"
+tag4 "fum" // We are done!
 ```
 
 ## KD Files
@@ -303,6 +314,7 @@ my_tag
 first_name "Akiko"
 last_name "Johnson"
 height 68
+dailyReading 1h..2h # 1 to 2 hours
 
 ## a tag with a value list
 person "Akiko" "Johnson" 68
