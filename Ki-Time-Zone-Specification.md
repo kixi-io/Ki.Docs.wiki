@@ -6,6 +6,8 @@ A: Because they are _long_, _heavily redundant_ (multiple IDs for the same offse
 
 Ki Time Zones are new, and are not yet comprehensive. Currently supported countries are Argentina, Brazil, Canada, Columbia, China, Egypt, Ethiopia, France, Germany, India, Japan, Nigeria, Russia, Ukraine, the United Kingdom, and the United States.
 
+The KiTZ spec does not capture time zones present before January 1, 2020. Using UTC offsets is recommended for legacy time zones. 
+
 | KiTZ | Country | UTC Offset |
 | --- | ------- | ---------- |
 | AR/ART  | Argentina | -3 |
