@@ -9,7 +9,7 @@ Ki Time Zones are new, and are not yet comprehensive. Currently supported countr
 | KiTZ | Country | UTC Offset |
 | --- | ------- | ---------- |
 | AR/ART  | Argentina | -3 |
-| BR/ACT  | Brazil | -5
+| BR/ACT  | Brazil | -5 |
 | BR/AMT  | Brazil | -4 |
 | BR/BRT  | Brazil | -3 |
 | BR/FNT  | Brazil | -2 |
@@ -37,6 +37,8 @@ Ki Time Zones are new, and are not yet comprehensive. Currently supported countr
 | RU/PETT | Russia | +12 |
 | UA/EET  | Ukraine | +2 |
 | UA/EEST | Ukraine | +3 |
+| UTC     | United Kingdom | 0 |
+| GB/DST  | United Kingdom | +1 |
 | US/AKST | United States | -9 |
 | US/AKDT | United States | -8 |
 | US/CST  | United States | −6 |
@@ -48,7 +50,6 @@ Ki Time Zones are new, and are not yet comprehensive. Currently supported countr
 | US/MDT  | United States | -6 |
 | US/PST  | United States | -8 |
 | US/PDT  | United States | -7 |
-| UTC     | United Kingdom | 0 |
-| GB/DST  | United Kingdom | +1 |
+
 
 
