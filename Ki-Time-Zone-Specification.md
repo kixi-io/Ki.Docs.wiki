@@ -96,8 +96,10 @@ The KiTZ spec does not capture time zones present before January 1, 2020. Using 
 | UA/EEST | Ukraine | +3 |
 | UTC     | United Kingdom | 0 |
 | GB/DST  | United Kingdom | +1 |
+| US/AST  | United States | -4 |
 | US/AKST | United States | -9 |
 | US/AKDT | United States | -8 |
+| US/CHST | United States | +10
 | US/CST  | United States | −6 |
 | US/CDT  | United States | -5 |
 | US/EST  | United States | -5 |
@@ -107,6 +109,8 @@ The KiTZ spec does not capture time zones present before January 1, 2020. Using 
 | US/MDT  | United States | -6 |
 | US/PST  | United States | -8 |
 | US/PDT  | United States | -7 |
+| US/SST  | United States | -11 |
+
 
 
 
