@@ -1,0 +1,12 @@
+# Ki Time Zones
+
+Ki time zones are unique identifiers for common time zone names such as PST for US Pacific Standard Time and JST for Japan Standard Time. Ki Time Zones are disambiguated with a two letter country code prefix. This is necessary for time zone names such as CST, which can mean Chinese Standard Time, US Central Standard Time or Australian Central Standard Time. Their Ki Time Zones are, respectively, CN/CST, US/CST and AU/CST
+
+**Q: Why not use Time Zone IDs from the [IANA time zone database](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)?**
+
+A: Because they are _long_ and heavily redundant (multiple IDs for the same offsets in the same country). For example, everyone in Los Angeles will tell you they are in the `PST` time zone, but the IANA timezone ID (written for ISO-8601 date/time) is `[America/Los_Angeles]`. LA's Ki Time Zone is short, immediately recognizable and unambiguous: `US/PST`. It works for everywhere in the US Pacific Standard time zone. During daylight savings time, it is US/PDT. Similarly, the IANA timezone ID for Buenos Aires is [America/Argentina/Buenos_Aires]. Argentina has one time zone but 13 IANA time zone IDs, all with the same UTC offset: `UTC-3`. Everywhere in Argentina the KTZ is AR/ART, which is short, unambiguous, and recognizable to anyone in Argentina as "Argentina Time".
+
+Ki Time Zones are new, and are not yet comprehensive. Currently supported countries are Argentina, Canada, China, Japan and the United States.
+
+
+
