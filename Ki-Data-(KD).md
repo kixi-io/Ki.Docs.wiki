@@ -234,12 +234,12 @@ _Note: Z and UTF without an offset are equivalent to UTC+0. The canonical repres
 
 | Example  | Description |
 | ------------- | ------------- |
-| 2005/12/05@05:21:23.532-Z or 2005/12/5@05:21:23.532-UTC | UTC (no offset) |
-| 2005/12/05@05:21:23.532-JP/JST | Ki Time Zone `JP/JST` - Japan Standard Time  |
-| 2005/12/05@05:21:23.532-US/PST | Ki Time Zone `US/PST` - US Pacific Standard Time  |
-| 2005/12/05@05:21:23.532-UTC+2 or 2005/12/05@05:21:23.532-UTC+02 | UTC+02 offset |
-| 2005/12/05@05:21:23.532-UTC-2 | UTC-02 offset |
-| 2005/12/5@05:21:23.532-UTC+2:30 or 2005/12/05@05:21:23.532-UTC+02:30 | UTC+02:30 offset |
+| 2005/12/05 @05:21:23.532-Z or 2005/12/5 @05:21:23.532-UTC | UTC (no offset) |
+| 2005/12/05 @05:21:23.532-JP/JST | Ki Time Zone `JP/JST` - Japan Standard Time  |
+| 2005/12/05 @05:21:23.532-US/PST | Ki Time Zone `US/PST` - US Pacific Standard Time  |
+| 2005/12/05 @05:21:23.532-UTC+2 or 2005/12/05 @05:21:23.532-UTC+02 | UTC+02 offset |
+| 2005/12/05 @05:21:23.532-UTC-2 | UTC-02 offset |
+| 2005/12/5 @05:21:23.532-UTC+2:30 or 2005/12/05 @05:21:23.532-UTC+02:30 | UTC+02:30 offset |
 
 <a name="Duration"></a>
 ### Duration
