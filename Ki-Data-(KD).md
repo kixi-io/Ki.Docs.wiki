@@ -1,7 +1,5 @@
 TODO:
 * Strings (sort out literal strings, multiline and escaping)
-* List supported time zone common names
-* Consider Country Code : Timezone Common Name - example US:CST, CN:CST
 * Reference standards used for literals
 
 ## Introduction
@@ -130,8 +128,8 @@ An Ki identifier starts with a unicode letter, emoji or underscore (\_) followed
 
 KD supports 19 literal types, many of which have subtypes. They are:
 
-| Type | Description | Example | Notes |
-| ---- | ----------- | ------- | ----- |
+| Type | Description | Examples | Notes |
+| ---- | ----------- | -------- | ----- |
 | String | Unicode text | "hello", "ท้องฟ้า", "대양" | |
 | Char | Unicode character | 'A', 'Ж', '桜' | |
 | Int | 32 bit signed integer | 123, 424_235_412 | Optional underscores for legibility |
@@ -142,8 +140,8 @@ KD supports 19 literal types, many of which have subtypes. They are:
 | Boolean | boolean | true, false | |
 | URL | URL | https://www.nasa.gov, ldap://ds.example.com:389 | |
 | Date | simple date | 2005/12/05, 1592/4/8 | See [Date](#Date) |
-| LocalDateTime | local date & time | 2021/12/05@05:21:23.53 | See [LocalDateTime](#LocalDateTime) |
-| ZonedDateTime | date & time w/ zone | 2021/12/05@05:21:23.53-Z | See [ZonedDateTime](#ZonedDateTime) |
+| LocalDateTime | local date & time | 2021/12/05 @05:21:23.53 | See [LocalDateTime](#LocalDateTime) |
+| ZonedDateTime | date & time w/ zone | 2021/12/05 @05:21:23.53-UTF+03 | See [ZonedDateTime](#ZonedDateTime) |
 | Duration | length of time |  12:74:42, 23day:05:21:23.53, 85ms | See [Duration](#Duration) |
 | Version | Version descriptor | 4.2.5, 5.2-beta, 2.8.5-alpha-2 | See [Version](#Version) |
 | Range | Range for comparables | 2..5, 2.0..<3.5, 2.0<.._ | See [Range](#Range) |
@@ -215,9 +213,10 @@ Date literals in KD are specified as year/month/day. Examples:
 
 <a name="LocalDateTime"></a>
 #### LocalDateTime
-Local DateTime literals don't specify a time zone. They are to be interpreted as local (relative) time. The timezone is never set, and is to be considered relative to the time and place of the reader.
+Local DateTime literals don't specify a time zone. They are to be interpreted as local (relative) time. The timezone is
+never set, and is to be considered relative to the time and place of the reader.
 
-Format: yyyy/mm/dd@hh:mm(:ss)?(.xxxxxxxxx)?
+    Format: yyyy/mm/dd@hh:mm(:ss)?(.xxxxxxxxx)?
 
 | Example  | Description |
 | ------------- | ------------- |
@@ -226,20 +225,22 @@ Format: yyyy/mm/dd@hh:mm(:ss)?(.xxxxxxxxx)?
 
 <a name="ZonedDateTime"></a>
 #### ZonedDateTime
-ZonedDateTime literals specify a date, time and zone. Zones may be specified by -Z (UTC), (+|-)offset, common name or ID. Examples:
+ZonedDateTime literals specify a date, time and zone. Zones can be specified with -Z, -UTF,
+-UTF[+/-]offset, or -[Ki Time Zone](https://github.com/kixi-io/Ki.Docs/wiki/Ki-Time-Zone-Specification):
 
-Format: yyyy/mm/dd@hh:mm(:ss)?(.xxxxxxxxx)?(-("Z" |  UTCOffset | ZoneID  | ZoneName))?
+    Format: yyyy/mm/dd@hh:mm(:ss)?(.xxxxxxxxx)?(-Z | -UTC | -UTC[+/-]offset | -[Ki Time Zone](https://github.com/kixi-io/Ki.Docs/wiki/Ki-Time-Zone-Specification))?
+
+_Note: Z and UTF without an offset are equivalent to UTC+0. The canonical representation is Z._ 
 
 | Example  | Description |
 | ------------- | ------------- |
 | 2005/12/05@05:21:23.532-Z or 2005/12/5@05:21:23.532-UTC | UTC (no offset) |
-| 2005/12/05@05:21:23.532-JST | Supported common named TimeZone: Japan Standard Time |
-| 2005/12/05@05:21:23.532(America/Los_Angeles) | TimeZone ID from the [ICANN supported IANA database](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones) |
-| 2005/12/05@05:21:23.532-UTC+2 or 2005/12/05@05:21:23.532-UTC+02 | Offset: 2 hours after Z |
-| 2005/12/5@05:21:23.532-UTC+2:30 or 2005/12/05@05:21:23.532-UTC+02:30 | Offset: 2.5 hours after Z |
-| 2005/12/05@05:21:23.532-UTC-2 # Offset: 2 hours after UTC (Z) | Offset: 2 hours before Z |
-
-Note: For clarity and interop between systems, it is recommended that zoned DateTime literals use Z (UTC-00:00) or UTC with an offset. Common named zones can be confused due to DST (daylight savings time) and clashes such as US CST and Chinese CST. Common zone names, such as PST (US Pacific Time) and JST (Japanese Standard Time) are accepted for compatibility with legacy systems. For practical purposes a list of 15 commonly used names are supported (see below). For all others use Z, UTC offsets, or IANA TZ database IDs such as (Europe/Budapest).
+| 2005/12/05@05:21:23.532-JP/JST | Ki Time Zone `JP/JST` - Japan Standard Time  |
+| 2005/12/05@05:21:23.532-US/PST | Ki Time Zone `US/PST` - US Pacific Standard Time  |
+<!-- | 2005/12/05@05:21:23.532(America/Los_Angeles) | TimeZone ID from the [ICANN supported IANA database](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones) | -->
+| 2005/12/05@05:21:23.532-UTC+2 or 2005/12/05@05:21:23.532-UTC+02 | UTC+02 offset |
+| 2005/12/05@05:21:23.532-UTC-2 | UTC-02 offset |
+| 2005/12/5@05:21:23.532-UTC+2:30 or 2005/12/05@05:21:23.532-UTC+02:30 | UTC+02:30 offset |
 
 #### Supported Time Zone Common Names
 
@@ -248,7 +249,8 @@ TODO: List supported common names, 2 letter country code : common name
 <a name="Duration"></a>
 ### Duration
 
-Ki Duration literals represent a length of time (which may be negative.) Duration literals are useful for expressing the duration of an event, intervals, or chronological distances from a reference point.
+Ki Duration literals represent a length of time (which may be negative.) Duration literals are useful for expressing the
+duration of an event, intervals, or chronological distances from a reference point.
 
 #### Examples: Duration Literals
 | Example                   | Description                                               |
@@ -282,7 +284,7 @@ Ki Duration literals represent a length of time (which may be negative.) Duratio
 The KD Version type uses a simple schema based on [Semantic Versioning 2](https://semver.org). All numeric components
 must be zero or positive integers. 
 
-Format: `major('.'minor('.'micro)?)?('-'qualifier(('-')?qualiferNumber)?)?`
+    Format: `major('.'minor('.'micro)?)?('-'qualifier(('-')?qualiferNumber)?)?`
 
 #### Version Components
 | Component | Role | Description |
@@ -312,7 +314,8 @@ finally the qualifier number, if present, is compared.
 <a name="Range"></a>
 ### Range
 
-Ranges can be created for all KD types (numbers, chars, Strings, etc.) They can be inclusive or exclusive on either side. They can also be open on either side. Here are some examples:
+Ranges can be created for all KD types (numbers, chars, Strings, etc.) They can be inclusive or exclusive on either
+side. They can also be open on either side. Here are some examples:
 
 | Example              | Description                                               |
 | -------------------- | --------------------------------------------------------- |
@@ -385,7 +388,8 @@ var rows = tag.getChild("matrix").childrenValues as List<List<Int>>
 
 ## Comments
 
-KD supports single line comments beginning with `#` or `//` and C-style multiline comments that begin with `/*` and end with `*/`. Multiline comments can be nested. Examples:
+KD supports single line comments beginning with `#` or `//` and C-style multiline comments that begin with `/*` and end
+with `*/`. Multiline comments can be nested. Examples:
 
 ```
 myInts 1 2 /* 3 */ 4 # note: this list will contain 1, 2 and 4
@@ -400,7 +404,9 @@ tag4 "fum" // We are done!
 
 ## KD Files
 
-KD files (any file ending with the extension .kd) should always be encoded using UTF-8. The use of unicode escaping (such as the \uxxxx format used by Java and C#) is not supported or required. Non ASCII characters should be entered directly using a UTF-8 capable editor.
+KD files (any file ending with the extension .kd) should always be encoded using UTF-8. The use of unicode escaping
+(such as the \uxxxx format used by Java and C#) is not supported or required. Non ASCII characters should be entered
+directly using a UTF-8 capable editor.
 
 **Note**: ASCII is transparently encoded in UTF8, so ASCII files can be used if only ASCII characters are required.
 
@@ -478,7 +484,9 @@ Because of its terse syntax and type inference capabilities, KD is ideally suite
 * UI Layouts (forms, etc.)
 * Log files (formatting and parsing)
 
-KD was designed to be language agnostic. Currently the JVM API is in beta. It is written in Kotlin with annotations that make it easy to access in Java and other JVM languages such as Scala and JRuby. The next supported language will be Swift followed by C#.
+KD was designed to be language agnostic. Currently the JVM API is in beta. It is written in Kotlin with annotations that
+make it easy to access in Java and other JVM languages such as Scala and JRuby. The next supported language will be
+Swift followed by C#.
 
 ## References
 
