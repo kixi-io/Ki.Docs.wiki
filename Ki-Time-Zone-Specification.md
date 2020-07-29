@@ -1,0 +1,33 @@
+The Ki Time Zone (KiTZ) specification defines unique identifiers for common time zone names such as PST for US Pacific Standard Time and JST for Japan Standard Time. Ki Time Zones are disambiguated with a two letter country code prefix. This is necessary for time zone names such as CST, which can mean China Standard Time, US Central Standard Time, Canada Central Standard Time, or Australia Central Standard Time. Their Ki Time Zones are, respectively, CN/CST, US/CST, CA/CST, and AU/CST
+
+**Q: Why not use Time Zone IDs from the [IANA time zone database](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)?**
+
+A: Because they are _long_, _heavily redundant_ (multiple IDs for the same offsets in the same country), and aren't what people actually use when they speak or write. For example, everyone in Los Angeles, California (US) will tell you they are in the `PST` time zone, but the IANA timezone ID (written for ISO-8601 date/time) is `[America/Los_Angeles]`. Los Angeles' Ki Time Zone is short, immediately recognizable and unambiguous: `US/PST`. It applies to the entire US Pacific Standard time zone. During daylight savings time, it is US/PDT. Similarly, the IANA timezone ID for Buenos Aires is [America/Argentina/Buenos_Aires]. Argentina has one time zone but 13 IANA time zone IDs, all with the same `UTC-3` offset. The Ki time zone AR/ART applies to the entire country, is short, unambiguous, and easily recognizable as "Argentina Time".
+
+Ki Time Zones are new, and are not yet comprehensive. Currently supported countries are Argentina, China, France, Germany, Japan, Nigeria, the United Kingdom, and the United States.
+
+| KiTZ | Country | UTC Offset |
+| --- | ------- | ---------- |
+| AR/ART  | Argentina | -3 |
+| CN/CST  | China | +8 |
+| FR/CET  | France | +1 |
+| FR/CEST | France | +2 |
+| DE/CET  | Germany | +1 |
+| DE/CEST | Germany | +2 |
+| JP/JST  | Japan | +9 |
+| NG/WAT | Nigeria | +1 |
+| US/AKST | United States | -9 |
+| US/AKDT | United States | -8 |
+| US/CST  | United States | −6 |
+| US/CDT  | United States | -5 |
+| US/EST  | United States | -5 |
+| US/EDT  | United States | -4 |
+| US/HST  | United States | -10 |
+| US/MST  | United States | -7 |
+| US/MDT  | United States | -6 |
+| US/PST  | United States | -8 |
+| US/PDT  | United States | -7 |
+| UTC     | United Kingdom | 0 |
+| GB/DST  | United Kingdom | +1 |
+
+
