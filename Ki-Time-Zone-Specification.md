@@ -4,7 +4,7 @@ The Ki Time Zone (KiTZ) specification defines unique identifiers for common time
 
 A: Because they are _long_, _heavily redundant_ (multiple IDs for the same offsets in the same country), and aren't what people actually use when they speak or write. For example, everyone in Los Angeles, California (US) will tell you they are in the `PST` time zone, but the IANA timezone ID (written for ISO-8601 date/time) is `[America/Los_Angeles]`. Los Angeles' KiTZ is short, immediately recognizable and unambiguous: `US/PST`. It applies to the entire US Pacific Standard time zone. During daylight savings time, it is US/PDT. Similarly, the IANA timezone ID for Buenos Aires is [America/Argentina/Buenos_Aires]. Argentina has one time zone but 13 IANA time zone IDs, all with the same `UTC-3` offset. The Ki time zone AR/ART applies to the entire country, is short, unambiguous, and easily recognizable as "Argentina Time".
 
-Ki Time Zones are new, and are not yet comprehensive. Currently supported countries are Argentina, Australia, Brazil, Canada, Columbia, China, Czech Republic, Egypt, Ethiopia, France, Germany, Greece, India, Indonesia, Iran, Iraq, Italy, Japan, Kenya, Mexico, Netherlands, Nigeria, Pakistan, Poland, Romania, Russia, South Africa, South Korea, Spain, Switzerland, Turkey, Ukraine, the United Kingdom, and the United States.
+Ki Time Zones are new, and are not yet comprehensive. Currently supported countries are Argentina, Australia, Brazil, Canada, Columbia, China, Czech Republic, Egypt, Ethiopia, France, Germany, Greece, India, Indonesia, Iran, Iraq, Italy, Japan, Kenya, Mexico, Netherlands, Nigeria, Pakistan, Poland, Romania, Russia, Saudi Arabia, South Africa, South Korea, Spain, Switzerland, Turkey, Ukraine, the United Kingdom, and the United States.
 
 The KiTZ spec does not capture time zones present before January 1, 2020. Using UTC offsets is recommended for legacy time zones. 
 
@@ -84,6 +84,7 @@ The KiTZ spec does not capture time zones present before January 1, 2020. Using 
 | RU/VLAT | Russia | +10 |
 | RU/MAGT | Russia | +11 |
 | RU/PETT | Russia | +12 |
+| SA/AST | Saudi Arabia | +3 |
 | ZA/SAST | South Africa | +2 |
 | KR/KST  | South Korea | +9 |
 | ES/CET  | Spain | +1 |
