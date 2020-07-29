@@ -13,12 +13,16 @@ Ki Time Zones are new, and are not yet comprehensive. Currently supported countr
 | BR/AMT  | Brazil | -4 |
 | BR/BRT  | Brazil | -3 |
 | BR/FNT  | Brazil | -2 |
+| CA/AST  | Canada | -4 |
+| CA/ADT  | Canada | -3 |
 | CA/CST  | Canada | -6 |
 | CA/CDT  | Canada | -5 |
 | CA/EST  | Canada | -5 |
 | CA/EDT  | Canada | -4 |
 | CA/MST  | Canada | -7 |
 | CA/MDT  | Canada | -6 |
+| CA/NST  | Canada | -3:30 |
+| CA/NDT  | Canada | -2:30 |
 | CA/PST  | Canada | -8 |
 | CA/PDT  | Canada | -7 |
 | CN/CST  | China | +8 |
