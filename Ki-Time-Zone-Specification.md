@@ -4,13 +4,20 @@ The Ki Time Zone (KiTZ) specification defines unique identifiers for common time
 
 A: Because they are _long_, _heavily redundant_ (multiple IDs for the same offsets in the same country), and aren't what people actually use when they speak or write. For example, everyone in Los Angeles, California (US) will tell you they are in the `PST` time zone, but the IANA timezone ID (written for ISO-8601 date/time) is `[America/Los_Angeles]`. Los Angeles' KiTZ is short, immediately recognizable and unambiguous: `US/PST`. It applies to the entire US Pacific Standard time zone. During daylight savings time, it is US/PDT. Similarly, the IANA timezone ID for Buenos Aires is [America/Argentina/Buenos_Aires]. Argentina has one time zone but 13 IANA time zone IDs, all with the same `UTC-3` offset. The Ki time zone AR/ART applies to the entire country, is short, unambiguous, and easily recognizable as "Argentina Time".
 
-Ki Time Zones are new, and are not yet comprehensive. Currently supported countries are Argentina, Brazil, Canada, Columbia, China, Egypt, Ethiopia, France, Germany, India, Japan, Mexico, Nigeria, Russia, Ukraine, the United Kingdom, and the United States.
+Ki Time Zones are new, and are not yet comprehensive. Currently supported countries are Argentina, Australia, Brazil, Canada, Columbia, China, Egypt, Ethiopia, France, Germany, India, Japan, Mexico, Nigeria, Russia, Ukraine, the United Kingdom, and the United States.
 
 The KiTZ spec does not capture time zones present before January 1, 2020. Using UTC offsets is recommended for legacy time zones. 
 
 | KiTZ | Country | UTC Offset |
 | --- | ------- | ---------- |
 | AR/ART  | Argentina | -3 |
+| AU/ACST | Australia | +9:30 |
+| AU/ACDT | Australia | +10:30 |
+| AU/AEST | Australia | +10 |
+| AU/AEDT | Australia | +11 |
+| AU/AWST | Australia | +8 |
+| AU/NFT  | Australia | +11 |
+| AU/NFDT | Australia | +12 |
 | BR/ACT  | Brazil | -5 |
 | BR/AMT  | Brazil | -4 |
 | BR/BRT  | Brazil | -3 |
