@@ -4,7 +4,26 @@ Ki Time Zones (KTZs) are unique identifiers for common time zone names such as P
 
 A: Because they are _long_ and heavily redundant (multiple IDs for the same offsets in the same country). For example, everyone in Los Angeles will tell you they are in the `PST` time zone, but the IANA timezone ID (written for ISO-8601 date/time) is `[America/Los_Angeles]`. LA's Ki Time Zone is short, immediately recognizable and unambiguous: `US/PST`. It works for everywhere in the US Pacific Standard time zone. During daylight savings time, it is US/PDT. Similarly, the IANA timezone ID for Buenos Aires is [America/Argentina/Buenos_Aires]. Argentina has one time zone but 13 IANA time zone IDs, all with the same UTC offset: `UTC-3`. Everywhere in Argentina the KTZ is AR/ART, which is short, unambiguous, and recognizable to anyone in Argentina as "Argentina Time".
 
-Ki Time Zones are new, and are not yet comprehensive. Currently supported countries are Argentina, Canada, China, Japan and the United States.
+Ki Time Zones are new, and are not yet comprehensive. Currently supported countries are Argentina, China, Japan and the United States.
+
+| KTZ | Country | UTC Offset |
+| --- | ------- | ---------- |
+| AR/ART  | Argentina | -03 |
+| CN/CST  | China | +08 |
+| JP/JST  | Japan | +09 |
+| US/CDT  | United States | - 05 |
+| US/CST  | United States | −06 |
+| US/EDT  | United States | -4 |
+| US/EST  | United States | -5 |
+| US/MDT  | United States | -6 |
+| US/MST  | United States | -7 |
+| US/PDT  | United States | -7 |
+| US/PST  | United States | -8 |
+
+
+
+
+
 
 
 
