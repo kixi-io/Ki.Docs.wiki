@@ -216,7 +216,7 @@ Date literals in KD are specified as year/month/day. Examples:
 Local DateTime literals don't specify a time zone. They are to be interpreted as local (relative) time. The timezone is
 never set, and is to be considered relative to the time and place of the reader.
 
-    Format: yyyy/mm/dd @hh:mm(:ss)?(.xxxxxxxxx)?
+    Format: yyyy/mm/dd @hh:mm(:ss(.fractional)?)?
 
 | Example  | Description |
 | ------------- | ------------- |
@@ -226,17 +226,17 @@ never set, and is to be considered relative to the time and place of the reader.
 <a name="ZonedDateTime"></a>
 #### ZonedDateTime
 ZonedDateTime literals specify a date, time and zone. Zones can be specified with -Z, -UTC,
--UTC[+/-]offset, or -[Ki Time Zone](https://github.com/kixi-io/Ki.Docs/wiki/Ki-Time-Zone-Specification):
+-UTC[+/-]offset, or -[KiTZ](https://github.com/kixi-io/Ki.Docs/wiki/Ki-Time-Zone-Specification):
 
-    Format: yyyy/mm/dd @hh:mm(:ss)?(.xxxxxxxxx)?(-Z | -UTC | -UTC[+/-]offset | -[Ki Time Zone](https://github.com/kixi-io/Ki.Docs/wiki/Ki-Time-Zone-Specification))?
+    Format: yyyy/mm/dd @hh:mm(:ss(.fractional)?)?(-Z | -UTC | -UTC[+/-]offset | -[KiTZ](https://github.com/kixi-io/Ki.Docs/wiki/Ki-Time-Zone-Specification))?
 
 _Note: Z and UTF without an offset are equivalent to UTC+0. The canonical representation is Z._ 
 
 | Example  | Description |
 | ------------- | ------------- |
 | 2005/12/05 @05:21:23.532-Z | UTC (no offset) |
-| 2005/12/05 @05:21:23.532-JP/JST | Ki Time Zone `JP/JST`: Japan Standard Time  |
-| 2005/12/05 @05:21:23.532-US/PST | Ki Time Zone `US/PST`: US Pacific Standard Time  |
+| 2005/12/05 @05:21:23.532-JP/JST | Ki Time Zone (KiTZ) `JP/JST`: Japan Standard Time  |
+| 2005/12/05 @05:21:23.532-US/PST | Ki Time Zone (KiTZ) `US/PST`: US Pacific Standard Time  |
 | 2005/12/05 @05:21:23.532-UTC+2 | UTC+02 offset |
 | 2005/12/05 @05:21:23.532-UTC-2 | UTC-02 offset |
 | 2005/12/5 @05:21:23.532-UTC+2:30 | UTC+02:30 offset |
