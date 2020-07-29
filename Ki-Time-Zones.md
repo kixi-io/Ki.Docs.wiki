@@ -2,9 +2,9 @@ Ki Time Zones (KTZs) are unique identifiers for common time zone names such as P
 
 **Q: Why not use Time Zone IDs from the [IANA time zone database](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)?**
 
-A: Because they are _long_ and heavily redundant (multiple IDs for the same offsets in the same country). For example, everyone in Los Angeles will tell you they are in the `PST` time zone, but the IANA timezone ID (written for ISO-8601 date/time) is `[America/Los_Angeles]`. LA's Ki Time Zone is short, immediately recognizable and unambiguous: `US/PST`. It works for everywhere in the US Pacific Standard time zone. During daylight savings time, it is US/PDT. Similarly, the IANA timezone ID for Buenos Aires is [America/Argentina/Buenos_Aires]. Argentina has one time zone but 13 IANA time zone IDs, all with the same UTC offset: `UTC-3`. Everywhere in Argentina the KTZ is AR/ART, which is short, unambiguous, and recognizable to anyone in Argentina as "Argentina Time".
+A: Because they are _long_ and heavily redundant (multiple IDs for the same offsets in the same country). For example, everyone in Los Angeles will tell you they are in the `PST` time zone, but the IANA timezone ID (written for ISO-8601 date/time) is `[America/Los_Angeles]`. LA's Ki Time Zone is short, immediately recognizable and unambiguous: `US/PST`. It applies to the entire US Pacific Standard time zone. During daylight savings time, it is US/PDT. Similarly, the IANA timezone ID for Buenos Aires is [America/Argentina/Buenos_Aires]. Argentina has one time zone but 13 IANA time zone IDs, all with the same UTC offset: `UTC-3`. Everywhere in Argentina the KTZ is AR/ART, which is short, unambiguous, and recognizable to anyone in Argentina as "Argentina Time".
 
-Ki Time Zones are new, and are not yet comprehensive. Currently supported countries are Argentina, China, Japan and the United States.
+Ki Time Zones are new, and are not yet comprehensive. Currently supported countries are Argentina, China, Japan, the United Kingdon, and the United States.
 
 | KTZ | Country | UTC Offset |
 | --- | ------- | ---------- |
@@ -19,11 +19,7 @@ Ki Time Zones are new, and are not yet comprehensive. Currently supported countr
 | US/MST  | United States | -7 |
 | US/PDT  | United States | -7 |
 | US/PST  | United States | -8 |
-
-
-
-
-
-
+| UTC     | United Kingdom | 0 |
+| GB/DST  | United Kingdom | +1 |
 
 
