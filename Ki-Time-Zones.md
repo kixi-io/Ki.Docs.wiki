@@ -1,6 +1,4 @@
-# Ki Time Zones (KTZs)
-
-Ki time zones are unique identifiers for common time zone names such as PST for US Pacific Standard Time and JST for Japan Standard Time. Ki Time Zones are disambiguated with a two letter country code prefix. This is necessary for time zone names such as CST, which can mean Chinese Standard Time, US Central Standard Time or Australian Central Standard Time. Their Ki Time Zones are, respectively, CN/CST, US/CST and AU/CST
+Ki Time Zones (KTZs) are unique identifiers for common time zone names such as PST for US Pacific Standard Time and JST for Japan Standard Time. Ki Time Zones are disambiguated with a two letter country code prefix. This is necessary for time zone names such as CST, which can mean Chinese Standard Time, US Central Standard Time or Australian Central Standard Time. Their Ki Time Zones are, respectively, CN/CST, US/CST and AU/CST
 
 **Q: Why not use Time Zone IDs from the [IANA time zone database](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)?**
 
