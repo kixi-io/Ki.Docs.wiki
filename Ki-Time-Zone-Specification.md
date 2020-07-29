@@ -2,9 +2,9 @@ The Ki Time Zone (KiTZ) specification defines unique identifiers for common time
 
 **Q: Why not use Time Zone IDs from the [IANA time zone database](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)?**
 
-A: The IANA database is comprehensive database, including historical time zones, that is useful for many purposes. That being said, it is cumbersome for many practical applications because the IDs are _long_, _heavily redundant_ (multiple IDs for the same offsets in the same country), and aren't what people actually use when they speak or write. For example, everyone in Los Angeles, California (US) will tell you they are in the `PST` time zone, but the IANA timezone ID (written for ISO-8601 date/time) is `[America/Los_Angeles]`. Los Angeles' KiTZ is short, immediately recognizable and unambiguous: `US/PST`. It applies to the entire US Pacific Standard Time Zone. During daylight savings time, it is US/PDT. Similarly, the IANA timezone ID for Buenos Aires is [America/Argentina/Buenos_Aires]. Argentina has _one time zone_ but 13 IANA time zone IDs, all with the same `UTC-3` offset. The KiTZ for Argentina is AR/ART. It applies to the entire country, is short, unambiguous, and easily recognizable as "Argentina Time" (ART is the common name for Argentina's time zone.)
+A: The IANA Time Zone DB is comprehensive database, including historical time zones, that is useful for many purposes. That being said, it is cumbersome for many practical applications because the IDs are _long_, _heavily redundant_ (multiple IDs for the same offsets in the same country), and aren't what people actually use when they speak or write. For example, everyone in Los Angeles, California (US) will tell you they are in the `PST` time zone, but the IANA timezone ID (formatted for ISO-8601 date/time) is `[America/Los_Angeles]`. Los Angeles's KiTZ, `US/PST`, is short, immediately recognizable and unambiguous. It applies to the entire US Pacific Standard Time Zone. During daylight savings time, it is US/PDT. Similarly, the IANA timezone ID for Buenos Aires is [America/Argentina/Buenos_Aires]. Argentina has _one time zone_ but 13 IANA time zone IDs, all with the same `UTC-3` offset. The KiTZ for Argentina is `AR/ART`. It applies to the entire country, is short, unambiguous, and easily recognizable as "Argentina Time" (ART is the common name for Argentina's time zone.)
 
-Ki Time Zones are new, and are not yet comprehensive. Currently supported countries are Argentina, Australia, Brazil, Canada, Columbia, China, Czech Republic, Egypt, Ethiopia, France, Germany, Greece, India, Indonesia, Iran, Iraq, Italy, Japan, Kenya, Mexico, Netherlands, Nigeria, Pakistan, Poland, Romania, Russia, Saudi Arabia, South Africa, South Korea, Spain, Switzerland, Turkey, Ukraine, the United Kingdom, and the United States.
+Ki Time Zones are in beta, and are not yet comprehensive. Currently supported countries are Argentina, Australia, Brazil, Canada, Columbia, China, Czech Republic, Egypt, Ethiopia, France, Germany, Greece, India, Indonesia, Iran, Iraq, Italy, Japan, Kenya, Mexico, Netherlands, Nigeria, Pakistan, Poland, Romania, Russia, Saudi Arabia, South Africa, South Korea, Spain, Switzerland, Turkey, Ukraine, United Kingdom, and United States.
 
 The KiTZ spec does not capture historical time zones before January 1, 2020. Using UTC offsets is recommended for legacy time zones. 
 
@@ -52,7 +52,7 @@ The KiTZ spec does not capture historical time zones before January 1, 2020. Usi
 | ID/WIT  | Indonesia | +9 |
 | IR/IRST | Iran | +3:30 |
 | IR/IRDT | Iran | +4:30 |
-| IQ/AST | Iraq | +3 |
+| IQ/AST  | Iraq | +3 |
 | IT/CET  | Italy | +1 |
 | IT/CEST | Italy | +2 |
 | JP/JST  | Japan | +9 |
@@ -68,7 +68,7 @@ The KiTZ spec does not capture historical time zones before January 1, 2020. Usi
 | NL/CEST | Netherlands | +2 |
 | NL/AST  | Netherlands | -4 |
 | NG/WAT  | Nigeria | +1 |
-| PK/PST| Pakistan | +5 |
+| PK/PST  | Pakistan | +5 |
 | PL/CET  | Poland | +1 |
 | PL/CEST | Poland | +2 |
 | RO/EET  | Romania | +2 |
@@ -84,7 +84,7 @@ The KiTZ spec does not capture historical time zones before January 1, 2020. Usi
 | RU/VLAT | Russia | +10 |
 | RU/MAGT | Russia | +11 |
 | RU/PETT | Russia | +12 |
-| SA/AST | Saudi Arabia | +3 |
+| SA/AST  | Saudi Arabia | +3 |
 | ZA/SAST | South Africa | +2 |
 | KR/KST  | South Korea | +9 |
 | ES/CET  | Spain | +1 |
