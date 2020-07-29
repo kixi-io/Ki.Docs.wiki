@@ -4,7 +4,7 @@ The Ki Time Zone (KiTZ) specification defines unique identifiers for common time
 
 A: Because they are _long_, _heavily redundant_ (multiple IDs for the same offsets in the same country), and aren't what people actually use when they speak or write. For example, everyone in Los Angeles, California (US) will tell you they are in the `PST` time zone, but the IANA timezone ID (written for ISO-8601 date/time) is `[America/Los_Angeles]`. Los Angeles' KiTZ is short, immediately recognizable and unambiguous: `US/PST`. It applies to the entire US Pacific Standard time zone. During daylight savings time, it is US/PDT. Similarly, the IANA timezone ID for Buenos Aires is [America/Argentina/Buenos_Aires]. Argentina has one time zone but 13 IANA time zone IDs, all with the same `UTC-3` offset. The Ki time zone AR/ART applies to the entire country, is short, unambiguous, and easily recognizable as "Argentina Time".
 
-Ki Time Zones are new, and are not yet comprehensive. Currently supported countries are Argentina, Brazil, Canada, Columbia, China, Egypt, Ethiopia, France, Germany, India, Japan, Nigeria, Russia, Ukraine, the United Kingdom, and the United States.
+Ki Time Zones are new, and are not yet comprehensive. Currently supported countries are Argentina, Brazil, Canada, Columbia, China, Egypt, Ethiopia, France, Germany, India, Japan, Mexico, Nigeria, Russia, Ukraine, the United Kingdom, and the United States.
 
 The KiTZ spec does not capture time zones present before January 1, 2020. Using UTC offsets is recommended for legacy time zones. 
 
@@ -37,6 +37,13 @@ The KiTZ spec does not capture time zones present before January 1, 2020. Using 
 | DE/CEST | Germany | +2 |
 | IN/IST  | India| +5:30 |
 | JP/JST  | Japan | +9 |
+| MX/CST  | Mexico | -6 |
+| MX/CDT  | Mexico | -5 |
+| MX/EST  | Mexico | -5 |
+| MX/MST  | Mexico | -7 |
+| MX/MDT  | Mexico | -6 |
+| MX/PST  | Mexico | -8 |
+| MX/PDT  | Mexico | -7 |
 | NG/WAT  | Nigeria | +1 |
 | RU/KALT | Russia | +2 |
 | RU/MSK  | Russia | +3 |
