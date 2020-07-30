@@ -140,8 +140,8 @@ KD supports 19 literal types, many of which have subtypes. They are:
 | Boolean | boolean | true, false | |
 | URL | URL | https://www.nasa.gov, ldap://ds.example.com:389 | |
 | Date | simple date | 2005/12/05, 1592/4/8 | See [Date](#Date) |
-| LocalDateTime | local date & time | 2021/12/05 @05:21:23.53 | See [LocalDateTime](#LocalDateTime) |
-| ZonedDateTime | date & time w/ zone | 2021/12/05 @05:21:23.53-UTC+03 | See [ZonedDateTime](#ZonedDateTime) |
+| LocalDateTime | local date & time | 2021/12/05@05:21:23.53 | See [LocalDateTime](#LocalDateTime) |
+| ZonedDateTime | date & time w/ zone | 2021/12/05@05:21:23.53+03 | See [ZonedDateTime](#ZonedDateTime) |
 | Duration | length of time |  12:74:42, 23day:05:21:23.53, 85ms | See [Duration](#Duration) |
 | Version | Version descriptor | 4.2.5, 5.2-beta, 2.8.5-alpha-2 | See [Version](#Version) |
 | Range | Range for comparables | 2..5, 2.0..<3.5, 2.0<.._ | See [Range](#Range) |
@@ -226,22 +226,21 @@ never set, and is to be considered relative to the time and place of the reader.
 <a name="ZonedDateTime"></a>
 #### ZonedDateTime
 ZonedDateTime literals specify a date, time and zone. Zones can be specified with -Z, -UTC,
--UTC[+/-]offset, or -[KiTZ](https://github.com/kixi-io/Ki.Docs/wiki/Ki-Time-Zone-Specification):
+[+/-]offset, or -[KiTZ](https://github.com/kixi-io/Ki.Docs/wiki/Ki-Time-Zone-Specification):
 
-    Format: yyyy/mm/dd @hh:mm(:ss(.fractional)?)?(-Z | -UTC | -UTC[+/-]offset | -[KiTZ](https://github.com/kixi-io/Ki.Docs/wiki/Ki-Time-Zone-Specification))?
+    Format: yyyy/mm/dd @hh:mm(:ss(.fractional)?)?(-Z | -UTC | [+/-]offset | -KiTZ)
 
-_Note: Z and UTF without an offset are equivalent to UTC+0. The canonical representation is Z._ 
+_Note: Z and UTF without an offset are equivalent to UTC-0. The canonical representation is Z._ 
 
 | Example  | Description |
 | ------------- | ------------- |
-| 2005/12/05 @05:21:23.532-Z | UTC (no offset) |
-| 2005/12/05 @05:21:23.532-JP/JST | Ki Time Zone (KiTZ) `JP/JST`: Japan Standard Time  |
-| 2005/12/05 @05:21:23.532-US/PST | Ki Time Zone (KiTZ) `US/PST`: US Pacific Standard Time  |
-| 2005/12/05 @05:21:23.532-UTC+2 | UTC+02 offset |
-| 2005/12/05 @05:21:23.532-UTC-2 | UTC-02 offset |
-| 2005/12/5 @05:21:23.532-UTC+2:30 | UTC+02:30 offset |
-
-_Note: The space between date and time is optional. The first example above can also be written `2005/12/05@05:21:23.532-Z`._
+| 2005/12/05@05:21:23.532-Z | UTC (no offset) |
+| 2005/12/05@05:21:23.532-UTC | UTC (no offset) |
+| 2005/12/05@05:21:23.532-JP/JST | Ki Time Zone (KiTZ) `JP/JST`: Japan Standard Time  |
+| 2005/12/05@05:21:23.532-US/PST | Ki Time Zone (KiTZ) `US/PST`: US Pacific Standard Time  |
+| 2005/12/05@05:21:23.532+2 | UTC+02 offset |
+| 2005/12/05@05:21:23.532-2 | UTC-02 offset |
+| 2005/12/5@05:21:23.532+2:30 | UTC+02:30 offset |
 
 <a name="Duration"></a>
 ### Duration
