@@ -68,6 +68,8 @@ The KiTZ spec does not capture historical time zones existing before January 1, 
 | NL/CET  | Netherlands | +1 |
 | NL/CEST | Netherlands | +2 |
 | NL/AST  | Netherlands | -4 |
+| NZ/NZST | New Zealand | +12 |
+| NZ/NZDT | New Zealand | +13 |
 | NG/WAT  | Nigeria | +1 |
 | PK/PST  | Pakistan | +5 |
 | PL/CET  | Poland | +1 |
