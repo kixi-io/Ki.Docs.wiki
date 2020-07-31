@@ -73,6 +73,10 @@ tag1 {
 
 The order of values and children is significant. Duplicates are allowed and the order in which they are listed is maintained in the KOM (KD Object Model). The order of attributes is not significant. Only one instance of an attribute key is allowed in a given tag. 
 
+# Q: Why doesn't KD use squiggly brackets like JSON for maps?
+
+Because squiggly brackets are used for tag bodies. KD's map literals use square brackets (à la Swift) with a list of key/value pairs separated by `=`.
+
 # Q: Why don't you add \<insert suggested literal type\>?
 
 We are trying to keep KD simple by including only very commonly needed literal types. Others may be added in future versions based on demand.
