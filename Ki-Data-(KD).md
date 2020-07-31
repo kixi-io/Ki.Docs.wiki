@@ -126,7 +126,7 @@ An Ki identifier starts with a unicode letter, emoji or underscore (\_) followed
 
 ## Literals
 
-KD supports 19 literal types, many of which have subtypes. They are:
+KD supports 19 literal types, some of which have subtypes. They are:
 
 | Type | Description | Examples | Notes |
 | ---- | ----------- | -------- | ----- |
@@ -135,7 +135,7 @@ KD supports 19 literal types, many of which have subtypes. They are:
 | Int | 32 bit signed integer | 123, 424_235_412 | Optional underscores for legibility |
 | Long | 64 bit signed integer | 123L, 424_235_412L | |
 | Float | 32 bit signed float | 123.43F, 123.43f | |
-| Double | 64 bit signed float | 123.43, 123.43D, 123d | |
+| Double | 64 bit signed float | 123.43, 123.43D, 123d, 5.421_523 | Optional underscores for legibility |
 | Decimal | 128+ bits signed | 123.44M, 123.44m | Highest precision for each platform<sup>*</sup> |
 | Boolean | boolean | true, false | |
 | URL | URL | https://www.nasa.gov, ldap://ds.example.com:389 | |
