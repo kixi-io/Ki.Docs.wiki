@@ -142,7 +142,7 @@ KD supports 19 literal types, some of which have subtypes. They are:
 | Date | simple date | 2005/12/05, 1592/4/8 | See [Date](#Date) |
 | LocalDateTime | local date & time | 2021/12/05@05:21:23.53 | See [LocalDateTime](#LocalDateTime) |
 | ZonedDateTime | date & time w/ zone | 2021/12/05@05:21:23.53+03 | See [ZonedDateTime](#ZonedDateTime) |
-| Duration | length of time |  12:74:42, 23day:05:21:23.53, 85ms | See [Duration](#Duration) |
+| Duration | length of time |  12:74:42, 23days:05:21:23.53, 85ms | See [Duration](#Duration) |
 | Version | Version descriptor | 4.2.5, 5.2-beta, 2.8.5-alpha-2 | See [Version](#Version) |
 | Range | Range for comparables | 2..5, 2.0..<3.5, 2.0<.._ | See [Range](#Range) |
 | Base64 | Base64 binary encoding | .base64(sdf789GSfsb2+3324sf2) | See [Base64](#Base64) |
@@ -272,7 +272,7 @@ duration of an event, intervals, or chronological distances from a reference poi
 
 #### Notes
 * Unless you are using a single number with units specified, hours, minutes, and seconds are required. Days and milliseconds are optional.
-* If the day component is included it must be suffixed with the unit `day`.
+* If the day component is included it must be suffixed with the unit `day` or `days`.
 
 <a name="Version"></a>
 ### Version
