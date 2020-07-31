@@ -83,7 +83,7 @@ We are trying to keep KD simple by including only very commonly needed literal t
 
 # Q: Have you heard of \<insert related language\>? Why wasn't it good enough?
 
-If it is listed in the references section of the [Language Guide](https://github.com/kixi-io/Ki.Docs/wiki/Ki-Data-(KD)), then yes, we have heard of it. Similar declarative languages like YAML met some but not all of our design goals. YAML code such as:
+If it is listed in the references section of the [Language Guide](https://github.com/kixi-io/Ki.Docs/wiki/Ki-Data-(KD)#References), then yes, we have heard of it. Similar declarative languages like YAML met some but not all of our design goals. YAML code such as:
 
 ```YAML
 !!map {
