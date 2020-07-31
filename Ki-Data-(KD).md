@@ -484,6 +484,7 @@ KD was designed to be language agnostic. Currently the JVM API is in beta. It is
 make it easy to access in Java and other JVM languages such as Scala and JRuby. The next supported language will be
 Swift followed by C#.
 
+<a name="References"></a>
 ## References
 
 #### The following languages were researched during the development of KD for the purpose of defining base types and literal formats:
