@@ -258,7 +258,7 @@ duration of an event, intervals, or chronological distances from a reference poi
 | 00:01:32.000_002_584      | 12 minutes, 32 seconds, 2,584 nanoseconds |
 | 30day:15:23:04.023 #      | 30 days, 15 hours, 23 mins, 4 secs, 23 milliseconds |
 | -00:02:30                 | 2 hours and 30 minutes ago |
-| -2d:00:04:00              | About 2 days ago |
+| -2day:00:04:00            | About 2 days ago |
 | 15day                     | 15 days |
 | hours 16h                 | 16 hours |
 | 23min                     | 23 minutes |
