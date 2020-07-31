@@ -7,7 +7,7 @@ Welcome to the Ki Wiki! This is the home for the Ki family of language, which sh
 3. Ki Script (KS): A simple portable scripting language, inspired by Swift and Kotlin, that utilizes the same types and structures as KD and KM.
 
 These languages are being developed for the following platforms:
-1. JVM via Kotlin
+1. JVM via Kotlin (with annotations to provide a clean Java-friendly API)
 2. .NET via C#
 3. iOS and MacOS via Swift
 4. Android via Kotlin
