@@ -75,7 +75,7 @@ The order of values and children is significant. Duplicates are allowed and the 
 
 # Q: Why doesn't KD use squiggly brackets like JSON for maps?
 
-Because squiggly brackets are used for tag bodies. KD's map literals use square brackets (à la Swift) with a list of key/value pairs separated by `=`.
+Because squiggly brackets are used for tag bodies. KD uses square brackets for lists and maps (à la Swift) with key/value pairs separated by `=`.
 
 # Q: Why don't you add \<insert suggested literal type\>?
 
@@ -83,7 +83,7 @@ We are trying to keep KD simple by including only very commonly needed literal t
 
 # Q: Have you heard of \<insert related language\>? Why wasn't it good enough?
 
-If it is listed in the references section of the [Language Guide](https://github.com/kixi-io/Docs/wiki/Ki-Data), then yes, we have heard of it. Similar declarative languages like YAML met some but not all of our design goals. YAML code such as:
+If it is listed in the references section of the [Language Guide](https://github.com/kixi-io/Ki.Docs/wiki/Ki-Data-(KD)), then yes, we have heard of it. Similar declarative languages like YAML met some but not all of our design goals. YAML code such as:
 
 ```YAML
 !!map {
