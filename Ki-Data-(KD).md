@@ -126,7 +126,7 @@ KD supports 19 literal types, some of which have subtypes. They are:
 
 | Type | Description | Examples | Notes |
 | ---- | ----------- | -------- | ----- |
-| String | Unicode text | "hello", "ท้องฟ้า", "대양" | See [Version](#String) |
+| String | Unicode text | "hello", "ท้องฟ้า", "대양" | See [String](#String) |
 | Char | Unicode character | 'A', 'Ж', '桜' | |
 | Int | 32 bit signed integer | 123, 424_235_412 | Optional underscores for legibility |
 | Long | 64 bit signed integer | 123L, 424_235_412L | |
