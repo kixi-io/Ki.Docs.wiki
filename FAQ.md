@@ -1,6 +1,6 @@
-# Q: Is KD trying to replace XML? What is the relationship?
+# Q: Is KD trying to replace XML?
 
-KD is not trying to replace XML. XML is an excellent format for marking up documents, describing metadata, mixing tags in free form text, and many other applications.
+No. XML is an excellent format for marking up documents, describing metadata, mixing tags in free form text, and many other applications.
 
 XML is also commonly used for properties files, configuration files, and object serialization. For these purposes, KD offers a terser and more perspicuous syntax. KD is type aware and allows data structures such as ranges, lists, maps, trees and grids to be easily represented.
 
@@ -22,8 +22,8 @@ Lets look at a snippet from a configuration file represented in both languages.
     </java>
 </target>
 ```
-
-An SDLang equivalent is shorter, more readable, and type aware:
+**KD**
+The KD equivalent is shorter, more readable, and type aware:
 
 ``` 
 paths "prog.src" {
@@ -34,6 +34,26 @@ target "prog.tests" depends="prog.build" echo=on {
     java "-d" "${basedir}/test" "org.ikayzo.sdl.PackageTests" failonerror=true \
         dir="${basedir}/test" fork=true
 }
+```
+
+# Q: Is KD trying to replace JSON?
+
+For some purposes, yes. JSON has many advantages. It's simple, easy to learn, widely adopted and available on every platform that has a JavaScript parser. In many cases it is good choice as a lingua franca data description language. That being said, KD has a number of advantages:
+
+1. It is terser, more expressive and easier to read. Let's look at the simple example of a version range:
+
+**JSON**
+```
+{ "name: "widget",
+  "versionLower"= { 
+    "lower": [2, 3, 1, "beta"],
+    "upper": [5, 2, 0, "beta"]
+  }
+}
+```
+**KD**
+```
+widget 2.3.1-beta .. 5.2.0-beta
 ```
 
 # Q: How mature is KD? Is it safe to use on my project?
