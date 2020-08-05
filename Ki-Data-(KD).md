@@ -1,7 +1,3 @@
-TODO:
-* Strings (sort out literal strings, multiline and escaping)
-* Reference standards used for literals
-
 ## Introduction
 
 Ki Data (KD) is a simple and concise declarative language used to describe typed values, ranges, lists, maps, trees and grids. Although XML is an excellent format for marking up documents and embedding tags in free form text, it can be a cumbersome for expressing basic data structures. KD is designed to be readable at a glance. 
@@ -156,41 +152,14 @@ KD supports 19 literal types, some of which have subtypes. They are:
 
 ### String
 
-There are two ways to write a string literal. Double quoted literals begin and end with a double quote ("). They cannot span lines unless the new line is escaped. If the new line is escaped, all white space to the left of the first non-whitespace character in the next line is ignored. For example, if we write
+There are four types of Strings in KD. They are:
 
-```
-test "john \
-    doe"
-```
-
-The test tag's value will be "john doe". The space before the escape is preserved, but the space before the "d" in "doe" is ignored. White space characters (\n\r\t ), backslashes () and double quotes (") must be escaped in double quote literals.
-
-**Examples: Double Quote String Literals**
-
-```
-name "hello"
-line "he said \"hello there\""
-whitespace "item1\titem2\nitem3\titem4"
-continued "this is a long line \
-    of text"
-```
-
-The second type of string literal is the backquote (`) literal. It functions much like D's backquote strings, Python's triple quote (""") or C#'s at quote (@""). All characters including whitespace between backquotes are preserved. It is not necessary (or possible) to escape any type of character in a backquote literal.
-
-**Examples: Backquote String Literals**
-
-```
-winfile `c:\directory\myfile.xls`
-talk `I said "something"`
-xml `
-<product>
-   <shoes color="blue"/>
-</product>
-`
-regex `\w+\.suite\(\)`
-```
-
-**Note**: KD interprets new lines in backquote String literals as a single new line character (\n) regardless of the platform.
+| Name | Description | Examples |
+| ---- | ------ | -------- |
+| Default | Single line with escapes | "Hello", "Line1\nLine2 |
+| Literal | Single line without escapes | @"\files\readme.md", "whitespace:\t\n" |
+| MultiDefault | Multi-line with no escapes | """<br/>One<br/>Two<br/>""" |
+| MultiLiteral | Multi-line with no escapes | @"""<br/>newline: \n<br/>slash: \""" |
 
 <a name="DateTime"></a>
 ### Date and DateTime Literals
