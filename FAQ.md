@@ -1,4 +1,27 @@
-# Q: Is KD trying to replace XML?
+# Q: Is KD a replacement for JSON?
+
+For some purposes. JSON has many advantages. It's simple, easy to learn, parses quickly, widely adopted and available on every platform that has a JavaScript parser. In many cases it is good choice as a lingua franca data description language. That being said, KD has a number of advantages for configuration, logs, temporal data, scientific apps, finance apps and rules engines:
+
+1. It is terser, more expressive and easier to read. Let's look at the simple example of a version range:
+
+**JSON**
+```
+{
+    "name: "widget",
+    "lowerVersion": [2, 3, 1, "beta", 2],
+    "upperVersion": [5, 2, 0, "RC"]
+}
+```
+**KD**
+```
+widget 2.3.1-beta-2 .. 5.2.0-RC
+```
+
+Not only is the KD version easier to read, but it produces a single tag "widget" with a Range<Version> type for the value. Range<Version> is a Ki (KD's base library) type ported by all compliant Ki implementations either by adding a new Range type or using a native Range object if the Range type is available.
+
+KD models types such as Version, Date, LocalDateTime, ZonedDateTime, Duration, Range, List and Map using portable Ki types.
+
+# Q: Is KD a replacement for XML?
 
 No. XML is an excellent format for marking up documents, describing metadata, mixing tags in free form text, and many other applications.
 
@@ -36,30 +59,6 @@ target "prog.tests" depends="prog.build" echo=on {
 }
 ```
 
-# Q: Is KD trying to replace JSON?
-
-For some purposes, yes. JSON has many advantages. It's simple, easy to learn, widely adopted and available on every platform that has a JavaScript parser. In many cases it is good choice as a lingua franca data description language. That being said, KD has a number of advantages:
-
-1. It is terser, more expressive and easier to read. Let's look at the simple example of a version range:
-
-**JSON**
-```
-{ "name: "widget",
-  "versionLower"= { 
-    "lower": [2, 3, 1, "beta"],
-    "upper": [5, 2, 0, "beta"]
-  }
-}
-```
-**KD**
-```
-widget 2.3.1-beta .. 5.2.0-beta
-```
-
-# Q: How mature is KD? Is it safe to use on my project?
-
-SDL, KD's predecessor, was released in 2005. It is in use on a number of large projects ranging from open source frameworks to systems developed for global investment banks. The project is actively maintained by multiple contributors. 
-
 # Q: Can I use KD with older versions of Java (pre Java 11)?
 
 KD-JVM uses new language features introduced in Java 11. The included binaries will only work with Java 11 JVM or later.
@@ -70,7 +69,7 @@ KD-.NET requires C# 5.0. There are currently no plans to provide support for ear
 
 # Q: I have a question about KD. Who can help me?
 
-TODO
+TODO: Provide a Ki / KD forum.
 
 # Q: Are the KD libraries thread-safe?
 
@@ -100,6 +99,10 @@ Because squiggly brackets are used for tag bodies. KD uses square brackets for l
 # Q: Why don't you add \<insert suggested literal type\>?
 
 We are trying to keep KD simple by including only very commonly needed literal types. Others may be added in future versions based on demand.
+
+# Q: How mature is KD? Is it safe to use on my project?
+
+SDL, KD's predecessor, was released in 2005. It is in use on a number of large projects ranging from open source frameworks to systems developed for global investment banks. The project is actively maintained by multiple contributors.
 
 # Q: Have you heard of \<insert related language\>? Why wasn't it good enough?
 
