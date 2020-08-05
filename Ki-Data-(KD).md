@@ -182,7 +182,7 @@ ABC
 123
 """
 ```
-Then leading quote marks location is disregarded, and may appear on the same line as the attribute or below.
+Then leading quote marks location is disregarded, and may appear on the same line as the attribute or below. This behavior is identicle to [Swift's multi-line String literals](https://docs.swift.org/swift-book/LanguageGuide/StringsAndCharacters.html).
 
 <a name="DateTime"></a>
 ### Date and DateTime Literals
