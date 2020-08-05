@@ -159,7 +159,7 @@ There are four types of Strings in KD. They are:
 | Default | Single line with escapes | "Hello", "Line1\nLine2 |
 | Literal | Single line without escapes | @"\files\readme.md", "whitespace:\t\n" |
 | MultiDefault | Multi-line with no escapes | """<br/>One<br/>Two<br/>""" |
-| MultiLiteral | Multi-line with no escapes | @"""<br/>newline: \n<br/>slash: \""" |
+| MultiLiteral | Multi-line with no escapes | @"""<br/>newline: \n<br/>slash: \\""" |
 
 <a name="DateTime"></a>
 ### Date and DateTime Literals
