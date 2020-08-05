@@ -163,7 +163,7 @@ There are four types of Strings in KD. They are:
 | MultiLiteral | Multi-line with no escapes | @"""<br/>newline: \n<br/>slash: \\<br/>""" | |
 
 Notes:
-1. For compatibility with SDL and JavaScript, KD provides an alternate form of MultiLiteralString that uses a backquote `...` rather than @"""...""".
+1. For compatibility with SDL and JavaScript, KD provides an alternate form of MultiLiteralString that uses a backquote \`...\` rather than @"""...""".
 2. The white space prefix of lines in MultiDefault and MultiLiteral strings is truncated if it matches the whitespace before the closing quotes ("""). Example:
 ```
 person says="""
