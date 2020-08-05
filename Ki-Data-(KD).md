@@ -147,7 +147,7 @@ KD supports 19 literal types, some of which have subtypes. They are:
 | Long | 64 bit signed integer | 123L, 424_235_412L | |
 | Float | 32 bit signed float | 123.43F, 123.43f | |
 | Double | 64 bit signed float | 123.43, 123.43D, 123d, 5.421_523 | Optional underscores for legibility |
-| Decimal | 128+ bits signed | 123.44M, 123.44m | Highest precision for each platform<sup>*</sup> |
+| Decimal | 128+ bits signed | 123.44M, 123.44m | See notes below<sup>*</sup> |
 | Boolean | boolean | true, false | |
 | URL | URL | https://www.nasa.gov, ldap://ds.example.com:389 | |
 | Date | simple date | 2005/12/05, 1592/4/8 | See [Date](#Date) |
