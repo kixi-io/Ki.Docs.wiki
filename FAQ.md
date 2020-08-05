@@ -81,11 +81,11 @@ Notes:
 | **ISO** | **KD** |
 | --- | --- |
 | PT5H | 5h|
-| PT29H30M15.412S | 1day:5:30:15.412 |
+| PT29H30M15.412S | 1day:5:30:15.412s |
 
 Note: 
 1. Ki Durations have nanosecond resolution.
-2. The time unit is required for durations including a `day` component. All others are optional (e.g. `1day:5h:30min:15.412s`)
+2. The time unit is required for durations including a `day` component. All others are optional (i.e. `1day:5:30:15.412` or `1day:5h:30min:15.412s`)
 
 # Q: Can I use KD with older versions of Java (pre Java 11)?
 
