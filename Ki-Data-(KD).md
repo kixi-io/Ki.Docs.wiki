@@ -75,7 +75,7 @@ myMatrix {
    4  2  1
 }
 ```
-7. A Tree of Nodes with Values and Attributes**
+7. A Tree of Nodes with Values and Attributes
 ```
 folder "myFiles" color="yellow" protection=on {
     folder "my images" {
@@ -88,7 +88,7 @@ folder "myFiles" color="yellow" protection=on {
 }
 ```
 
-Children are tags and may be nested to an arbitrary depth. They are indented by convention but tabs are not significant in the language.
+Children are tags and may be nested to an arbitrary depth. They are indented by convention but spaces and tabs are not significant in the KD language.
 
 Tags can be listed separated by semicolons on the same line:
 
