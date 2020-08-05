@@ -1,6 +1,6 @@
 # Q: Is KD a replacement for JSON?
 
-For some purposes. JSON has many advantages. It's simple, easy to learn, parses quickly, widely adopted and available on every platform that has a JavaScript parser. In many cases it is good choice as a lingua franca data description language. That being said, KD has a number of advantages for configuration, logs, temporal data, scientific apps, finance apps and rules engines:
+It is a better option for certain purposes. JSON has many advantages. It's simple, easy to learn, parses quickly, widely adopted and available on every platform that has a JavaScript parser. In many cases it is good choice as a lingua franca data description language. That being said, KD has a number of advantages for configuration, logs, temporal data, scientific apps, finance apps and rules engines:
 
 1. It is terser, more expressive and easier to read. Let's look at the simple example of a version range:
 
@@ -100,9 +100,9 @@ Because squiggly brackets are used for tag bodies. KD uses square brackets for l
 
 We are trying to keep KD simple by including only very commonly needed literal types. Others may be added in future versions based on demand.
 
-# Q: How mature is KD? Is it safe to use on my project?
+# Q: How mature is KD? 
 
-SDL, KD's predecessor, was released in 2005. It is in use on a number of large projects ranging from open source frameworks to systems developed for global investment banks. The project is actively maintained by multiple contributors.
+[KD for the JVM (Kotlin, Java, etc.)](../../Ki.KD-JVM) is in beta as of August, 2020. SDL, KD's predecessor, was released in 2005. It is in use on a number of large projects ranging from open source frameworks to systems developed for global investment banks. The project is actively maintained by multiple contributors.
 
 # Q: Have you heard of \<insert related language\>? Why wasn't it good enough?
 
