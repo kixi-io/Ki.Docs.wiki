@@ -1,6 +1,6 @@
 # Q: Is KD a replacement for JSON?
 
-It is a better option for certain purposes. JSON has many advantages. It's simple, easy to learn, parses quickly, widely adopted and available on every platform that has a JavaScript parser. In many cases it is good choice as a lingua franca data description language. That being said, KD has a number of advantages for configuration, logs, temporal data, scientific apps, finance apps and rules engines:
+It is a better option for certain purposes. JSON has many advantages. It's simple, easy to learn, easy to parse, widely adopted and available on every platform that has a JavaScript parser because it is a perfect subset of the language. In many cases it is good choice as a lingua franca data description language. That being said, KD has a number of advantages for configuration, logs, temporal data, scientific apps, finance apps and rules engines:
 
 1. It is terser, more expressive and easier to read. Let's look at the simple example of a version range:
 
