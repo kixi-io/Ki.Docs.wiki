@@ -1,11 +1,23 @@
 ## Introduction
 
-Ki Data (KD) is a simple and concise declarative language used to describe typed values, ranges, lists, maps, trees and grids. Although XML is an excellent format for marking up documents and embedding tags in free form text, it can be a cumbersome for expressing basic data structures. KD is designed to be readable at a glance. 
+Ki Data (KD) is a simple and concise declarative language used to describe typed values, ranges, lists, maps, trees and grids. Although XML is an excellent format for marking up documents and embedding tags in free-form text, it can be a cumbersome for expressing basic data structures. KD is designed to be readable at a glance. See the [FAQ](FAQ) for a comparison of KD to other declarative languages. 
 
-KD is ideal for uses ranging from build files and object serialization to UI layouts and automation scripts. Its rich types and high precision scalars make it well suited for apps in areas such as finance and STEM. In addition to data structures, KD provides portable higher order types for URLs, versions, dates, times, durations and ranges. See the [FAQ](FAQ) for a comparison of KD to other declarative languages.
+KD is ideal for uses ranging from build files and object serialization to UI layouts and automation scripts. Its rich types and high precision scalars make it well suited for apps in areas such as finance and STEM. In addition to data structures, KD provides portable higher order types for URLs, versions, dates, times, durations and ranges. 
 
 **Examples**
 ```
+browserBar layout="horizontal" border=[2,4,2,4] {
+  button icon="arrow.left" action="browser.back"
+  button icon="arrow.right" action="browser.forward"
+  spacer 10
+  textfield constraint="fill" action="browser.toURL"
+  spacer 10
+  menubutton {
+    "New Tab" action="browser.newTab"
+    "View Source" action="browser.viewSource"
+  }
+}
+
 favorite_books {
   book "The Hobbit" author="J. R. R. Tolkien" published=1937/9/21
   book "Dune" author="Frank Herbert" published=1965/8/1
