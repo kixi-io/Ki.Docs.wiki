@@ -6,18 +6,6 @@ KD is ideal for uses ranging from build files and object serialization to UI lay
 
 **Examples**
 ```
-browserBar layout="horizontal" border=[2,4,2,4] {
-  button icon="arrow.left" action="browser.back"
-  button icon="arrow.right" action="browser.forward"
-  spacer 10
-  textfield constraint="fill" action="browser.toURL"
-  spacer 10
-  menubutton {
-    "New Tab" action="browser.newTab"
-    "View Source" action="browser.viewSource"
-  }
-}
-
 favorite_books {
   book "The Hobbit" author="J. R. R. Tolkien" published=1937/9/21
   book "Dune" author="Frank Herbert" published=1965/8/1
@@ -26,6 +14,21 @@ favorite_books {
 requires {
   module http://kixi.io/packages/widgets version = 5.2.beta-2 .. 5.9
   module http://kixi.io/packages/kd version = 5.0.0 .. _
+}
+
+browserBar layout="horizontal" margin=[horizontal=4 vertical=2] {
+  button icon="arrow.left" action="browser.back"
+  button icon="arrow.right" action="browser.forward"
+  spacer 10
+  webkit:urlField constraint="fill" action="browser.toURL"
+  button "Go" style="simple"
+  spacer 10
+  menubutton {
+    "New Tab" action="browser.newTab"
+    "New Window" action="browser.newTab"
+    separator
+    "View Source" action="browser.viewSource"
+  }
 }
 ```
 
