@@ -2,7 +2,7 @@
 
 It is a better option for certain purposes. JSON has many advantages. It's simple, easy to learn, easy to parse, widely adopted and available on every platform that has a JavaScript parser because it is a perfect subset of the language. In many cases it is good choice as a lingua franca data description language. That being said, KD has a number of advantages for configuration, logs, temporal data, scientific apps, finance apps, rules engines and other domains that require intricate data structures, benefit from easy expression of higher level types, or need stronger type validation.
 
-1. It is terser, more expressive and easier to read. Let's look at the simple example of a version range:
+KD is terser, more expressive and, in most cases, easier to read than equivalent JSON. Let's look at a simple example of a version range:
 
 **JSON**
 ```
@@ -19,7 +19,11 @@ widget 2.3.1-beta-2 .. 5.2.0-RC
 
 Not only is the KD version easier to read, but it produces a single tag "widget" with a Range\<Version\> type for the value. Range\<Version\> is a Ki (KD's base library) type ported by all compliant Ki implementations. They either provide a Ki Range type or map to a suitable existing type if one is available. 
 
-KD models types such as Version, Date, LocalDateTime, ZonedDateTime, Duration, Range, List and Map using portable Ki types.
+Additional advantages include:
+1. XML-style namespaces
+2. Higher level types such as Range, Date, LocalDateTime, ZonedDateTime, Duration, Version, List and Map using portable Ki types
+3. Stronger validation: The parser maps literals to 19 types, each with their own validators.
+4. Higher precision numbers: Ki's Decimal type is 128 bits. This is often necessary in financial and scientific domains.
 
 # Q: Is KD a replacement for XML?
 
