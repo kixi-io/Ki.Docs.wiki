@@ -65,17 +65,27 @@ Because clarity and readability (by humans and computers) is a design goal. Here
 
 ## Zoned Date/Time
 
-**ISO-8601**
-2021-05-21T05:30:00-
+| **ISO-8601** | **KD** |
+| --- | --- |
+| 2021-05-21T05:30:15Z | 2021/5/21 @5:30:15-Z |
+| 2021-05-21T05:30:15-08:00 | 2021/5/21 @5:30-8 |
+| 2021-05-21T05:30:15-08:00[America/Los_Angeles] | 2021/5/21 @5:30-US/PST |
 
-**KD**
-2021/5/21 @5:30-US/PST
+Notes:
+1. Ki ZonedDateTime's can also optionally include zero padding.
+2. The space between date and time is optional.
+3. Ki DateTime types have nanosecond resolution.
 
 ## Duration
 
-**ISO**
+| **ISO** | **KD** |
+| --- | --- |
+| PT5H | 5h|
+| PT29H30M15.412S | 1day:5:30:15.412 |
 
-**KD**
+Note: 
+1. Ki Durations have nanosecond resolution.
+2. The time unit is required for durations including a `day` component. All others are optional (e.g. `1day:5h:30min:15.412s`)
 
 # Q: Can I use KD with older versions of Java (pre Java 11)?
 
