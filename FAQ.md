@@ -17,7 +17,7 @@ It is a better option for certain purposes. JSON has many advantages. It's simpl
 widget 2.3.1-beta-2 .. 5.2.0-RC
 ```
 
-Not only is the KD version easier to read, but it produces a single tag "widget" with a Range\<Version\> type for the value. Range\<Version\> is a Ki (KD's base library) type ported by all compliant Ki implementations either by adding a new Range type or using a native Range object if the Range type is available.
+Not only is the KD version easier to read, but it produces a single tag "widget" with a Range\<Version\> type for the value. Range\<Version\> is a Ki (KD's base library) type ported by all compliant Ki implementations. They either provide a Ki Range type or map to a suitable existing type if one is available. 
 
 KD models types such as Version, Date, LocalDateTime, ZonedDateTime, Duration, Range, List and Map using portable Ki types.
 
