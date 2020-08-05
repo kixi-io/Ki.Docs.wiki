@@ -310,12 +310,14 @@ image .base64(
     uikuikk2349GSfsb2edfS
     vFSDFR3df789GSfsb2edf
 )
-upload from="ikayzo.org" data=.base64[
+upload from="ikayzo.org" data=.base64(
     R3df789GSfsb2edfSFSDF
     uikuikk2349GSfsb2edfS
     vFSDFR3df789GSfsb2edf
-]
+)
 ```
+
+Note: When Base64 data is output from a KD tag or via `Ki.formatBase64(literal)`, it will chunk the date into 60 char lines terminated by new lines. This output is parsable by the KD parser and `Ki.parseBase64(literal)`.
 
 <a name="List"></a>
 ### List
