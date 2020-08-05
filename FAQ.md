@@ -59,6 +59,24 @@ target "prog.tests" depends="prog.build" echo=on {
 }
 ```
 
+# Q: Why doesn't KD use ISO standards for types such as date/time and duration?
+
+Because clarity and readability (by humans and computers) is a design goal. Here is a comparison:
+
+## Zoned Date/Time
+
+**ISO-8601**
+2021-05-21T05:30:00-
+
+**KD**
+2021/5/21 @5:30-US/PST
+
+## Duration
+
+**ISO**
+
+**KD**
+
 # Q: Can I use KD with older versions of Java (pre Java 11)?
 
 KD-JVM uses new language features introduced in Java 11. The included binaries will only work with Java 11 JVM or later.
