@@ -173,7 +173,7 @@ There are four types of Strings in KD. They are:
 | Name | Description | Examples | Notes |
 | ---- | ----------- | -------- | ----- |
 | Default | Single line with escapes | "Hello", "Line1\nLine2" | '\n' will be escaped |
-| Literal | Single line without escapes | @"\files\readme.md", "whitespace:\t\n" | '\\' and white space "as is" |
+| Literal | Single line without escapes | @"\files\readme.md", @"whitespace:\t\n" | '\\' and white space "as is" |
 | BlockDefault | Multi-line with no escapes | """<br/>One<br/>Two<br/>""" | |
 | BlockLiteral | Multi-line with no escapes | @"""<br/>newline: \n<br/>slash: \\<br/>""" | Alternative form: \`<br/>newline: \n<br/>slash: \\<br/>\` |
 
