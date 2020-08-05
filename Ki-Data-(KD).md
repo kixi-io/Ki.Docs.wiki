@@ -150,6 +150,7 @@ KD supports 19 literal types, some of which have subtypes. They are:
 #### Notes
 <sup>*</sup>For platforms that do not support this level of precision, decimal should resolve to the most accurate decimal representation possible and produce a warning.
 
+<a name="String"></a>
 ### String
 
 There are four types of Strings in KD. They are:
@@ -157,9 +158,31 @@ There are four types of Strings in KD. They are:
 | Name | Description | Examples | Notes |
 | ---- | ----------- | -------- | ----- |
 | Default | Single line with escapes | "Hello", "Line1\nLine2" | '\n' will be escaped |
-| Literal | Single line without escapes | @"\files\readme.md", "whitespace:\t\n" | '\\' and whitespace "as is" |
+| Literal | Single line without escapes | @"\files\readme.md", "whitespace:\t\n" | '\\' and white space "as is" |
 | MultiDefault | Multi-line with no escapes | """<br/>One<br/>Two<br/>""" | |
 | MultiLiteral | Multi-line with no escapes | @"""<br/>newline: \n<br/>slash: \\<br/>""" | |
+
+Notes:
+1. For compatibility with SDL and JavaScript, KD provides an alternate form of MultiLiteralString that uses a backquote `...` rather than @"""...""".
+2. The white space prefix of lines in MultiDefault and MultiLiteral strings is truncated if it matches the whitespace before the closing quotes ("""). Example:
+```
+person says="""
+    ABC
+        def
+    123
+    """
+}
+```
+
+The attribute "says" will remove two spaces from the beginning of each line and produce the string:
+```
+"""
+ABC
+    def
+123
+"""
+```
+Then leading quote marks location is disregarded, and may appear on the same line as the attribute or below.
 
 <a name="DateTime"></a>
 ### Date and DateTime Literals
