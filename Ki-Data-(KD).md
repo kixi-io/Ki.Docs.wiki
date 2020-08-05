@@ -485,9 +485,10 @@ Swift followed by C#.
 | Declarative Languages | General Purpose (for types) | 
 | --------------------- | --------------------------- |
 | [XML](http://www.w3.org/XML/) | [Swift](https://swift.org/documentation/) |
-| [YAML](http://www.yaml.org/) | [Kotlin](https://kotlinlang.org/) |
+| [JSON](http://www.json.org/) | [Kotlin](https://kotlinlang.org/) |
 | [RDF](http://www.w3.org/RDF/) | [Java](https://docs.oracle.com/javase/specs/jls/se14/html/index.html) |
 | [PYX](http://www.xml.com/pub/a/2000/03/15/feature/index.html) (link from Pat Niemeyer) | [C#](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/) | [Python](http://www.python.org/) |
-| [JSON](http://www.json.org/) | [Ruby](http://www.ruby-lang.org/en/) |
+| [YAML](http://www.yaml.org/) | [Ruby](http://www.ruby-lang.org/en/) |
 | [OGML](http://wwwhome.cs.utwente.nl/~laarman/ogml/) | [TypeScript](https://www.typescriptlang.org/) |
+| | [Dart](https://dart.dev/) |
 
