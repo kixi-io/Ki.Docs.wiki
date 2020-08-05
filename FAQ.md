@@ -75,7 +75,7 @@ Notes:
 1. Ki ZonedDateTime's can also optionally include zero padding.
 2. The space between date and time is optional.
 3. Ki DateTime types have nanosecond resolution.
-4. Ki ZoneIDs can be specified by offsets or short common names called [KiTZ](../Ki-Time-Zone-Specification), which are unambiguous thanks to the inclusion of a country code.
+4. Ki ZoneIDs can be specified by offsets or short common names called [KiTZ](Ki-Time-Zone-Specification), which are unambiguous thanks to the inclusion of a country code.
 
 ## Duration
 
