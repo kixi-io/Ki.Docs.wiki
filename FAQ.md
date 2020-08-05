@@ -69,12 +69,13 @@ Because clarity and readability (by humans and computers) is a design goal. Here
 | --- | --- |
 | 2021-05-21T05:30:15Z | 2021/5/21 @5:30:15-Z |
 | 2021-05-21T05:30:15-08:00 | 2021/5/21 @5:30-8 |
-| 2021-05-21T05:30:15-08:00[America/Los_Angeles] | 2021/5/21 @5:30-US/PST |
+| 2021-05-21T05:30:00-08:00[America/Los_Angeles] | 2021/5/21 @5:30-US/PST |
 
 Notes:
 1. Ki ZonedDateTime's can also optionally include zero padding.
 2. The space between date and time is optional.
 3. Ki DateTime types have nanosecond resolution.
+4. Ki ZoneIDs can be specified by offsets or short common names called [KiTZ|Ki-Time-Zone-Specification], which are unambiguous due to the inclusion of a two letter country code.
 
 ## Duration
 
