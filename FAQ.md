@@ -106,7 +106,7 @@ Please post bugs, questions and feature requests to the appropriate issues board
 | Library | Description | Issues |
 | ------- | ----------- | ------ |
 | KD | The KD language and library | coming soon |
-| [Core](../../../Ki.Core-JVM) | Ki.Types &amp; utilities | [Message Board](../../../Ki.Core-JVM/issues) |
+| [Core](../../Ki.Core-JVM) | Ki.Types &amp; utilities | [Message Board](../../Ki.Core-JVM/issues) |
 
 # Q: Are the KD libraries thread-safe?
 
