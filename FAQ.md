@@ -69,7 +69,7 @@ Because clarity and readability (by humans and computers) is a design goal. Here
 
 ## Zoned Date/Time
 
-| [**ISO-8601**](https://en.wikipedia.org/wiki/ISO_8601) | **KD** |
+| [**ISO-8601**](https://en.wikipedia.org/wiki/ISO_8601) | [**KD**](Ki-Data-(KD)#Duration) |
 | --- | --- |
 | 2021-05-21T05:30:15Z | 2021/5/21 @5:30:15-Z |
 | 2021-05-21T05:30:15-08:00 | 2021/5/21 @5:30-8 |
@@ -83,7 +83,7 @@ Notes:
 
 ## Duration
 
-| [**ISO-8601**](https://en.wikipedia.org/wiki/ISO_8601) | **KD** |
+| [**ISO-8601**](https://en.wikipedia.org/wiki/ISO_8601) | [**KD**]((../../Ki.Core-JVM/)) |
 | --- | --- |
 | PT5H | 5h|
 | PT29H30M15.412S | 1day:5:30:15.412s |
