@@ -86,7 +86,7 @@ Notes:
 | [**ISO-8601**](https://en.wikipedia.org/wiki/ISO_8601) | [**KD**]((../../Ki.Core-JVM/)) |
 | --- | --- |
 | PT5H | 5h|
-| PT29H30M15.412S | 1day:5:30:15.412s |
+| PT29H30M15.412S | 1day:5:30:15.412 |
 
 Note: 
 1. Ki Durations have nanosecond resolution.
