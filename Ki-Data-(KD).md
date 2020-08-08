@@ -327,7 +327,7 @@ finally the qualifier number, if present, is compared.
 3. 5.2-alpha
 4. 5.2.7-rc
 5. 5-beta-1
-6. 5-beta1 # same as above (dash is optional)
+6. 5-beta1
 7. 5.2-alpha-3
 8. 5.2.7-rc-5
 
