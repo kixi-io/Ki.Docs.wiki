@@ -522,5 +522,5 @@ Swift followed by C#.
 | [PYX](http://www.xml.com/pub/a/2000/03/15/feature/index.html) (link from Pat Niemeyer) | [C#](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/) | [Python](http://www.python.org/) |
 | [YAML](http://www.yaml.org/) | [Ruby](http://www.ruby-lang.org/en/) |
 | [OGML](http://wwwhome.cs.utwente.nl/~laarman/ogml/) | [TypeScript](https://www.typescriptlang.org/) |
-| | [Dart](https://dart.dev/) |
+| [SDL](https://sdlang.org/) The predecessor to KD | [Dart](https://dart.dev/) |
 
