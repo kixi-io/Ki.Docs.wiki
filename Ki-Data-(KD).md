@@ -69,7 +69,7 @@ tag "Some data"
 1. A name: `book`
 2. A name with a value: `book "Lord of the Rings"`
 3. A name with a list: `nums 3 5 7 11`
-4. A name with attributes: ```pets chihuahua="small" dalmation="hyper" mastiff="big"```
+4. A name with attributes:```pets chihuahua="small" dalmation="hyper" mastiff="big"```
 
 A tree of tags (i.e. tags with children)
 ``` 
@@ -122,6 +122,7 @@ Tags with no name are known as anonymous tags. They are automatically assigned t
 greetings {
    "hello" language="English"
 }
+```
 
 # If we have a handle on the "greetings" tag we can access the
 # anonymous child tag by calling
