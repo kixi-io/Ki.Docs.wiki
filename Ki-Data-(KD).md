@@ -203,7 +203,6 @@ myTag """
         def
     123
     """
-}
 ```
 
 The String block for "myTag" will remove two spaces from the beginning of each line and produce the string:
