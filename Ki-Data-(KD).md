@@ -17,7 +17,7 @@ requires {
   module http://kixi.io/packages/kd version = 5.0.0 .. _
 }
 
-@UI(framework="HTML5)
+@UI(framework="HTML5")
 @Test
 browserBar layout="horizontal" margin=[horizontal=4 vertical=2] {
   button icon="arrow.left" action="browser.back"
