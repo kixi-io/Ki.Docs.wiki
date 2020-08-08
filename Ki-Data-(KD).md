@@ -90,6 +90,7 @@ myMatrix {
    2  8  2
    4  2  1
 }
+```
 
 A Tree of Nodes with Values and Attributes
 ```
