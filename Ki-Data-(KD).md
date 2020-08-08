@@ -64,7 +64,7 @@ tag "Some data"
 tag "Some data"
 ```
 
-**Following are examples of tag definitions:**
+**Tag Definition Examples**
 
 1. A name: `book`
 2. A name with a value: `book "Lord of the Rings"`
