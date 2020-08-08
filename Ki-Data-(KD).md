@@ -6,6 +6,7 @@ KD is ideal for uses ranging from build files and object serialization to UI lay
 
 **Examples**
 ```
+@Personal // I'm an annotation
 favorite_books {
   book "The Hobbit" author="J. R. R. Tolkien" published=1937/9/21
   book "Dune" author="Frank Herbert" published=1965/8/1
@@ -16,6 +17,8 @@ requires {
   module http://kixi.io/packages/kd version = 5.0.0 .. _
 }
 
+@UI(framework="HTML5)
+@Test
 browserBar layout="horizontal" margin=[horizontal=4 vertical=2] {
   button icon="arrow.left" action="browser.back"
   button icon="arrow.right" action="browser.forward"
@@ -38,6 +41,7 @@ KD uses the portable Ki Type System, which it shares with Ki Markup and Ki Scrip
 
 The structure of a tag is:
 ```
+  annotation(s)
   namespace:name value(s) attribute(s) {
     children
   }
@@ -47,16 +51,27 @@ A tag must have either a name or, in the case of an anonymous tag, a value. All 
 
 For values and child tags, order is significant and duplicates are allowed. For attributes, order is not significant and duplicates are not allowed.
 
-Following are examples of tag definitions:
+Annotations appear before or above the rest of the tag. The can be a simple name such as `@Test` or parameterized with values and/or attributes like a tag.
+
+**Annotated Tag Examples**
+```
+@Test tag "Some data"
+
+@Test(true)
+tag "Some data"
+
+@Test(true log="output.txt")
+tag "Some data"
+```
+
+**Following are examples of tag definitions:**
 
 1. A name: `book`
 2. A name with a value: `book "Lord of the Rings"`
 3. A name with a list: `nums 3 5 7 11`
-4. A name with attributes:
-``` 
-pets chihuahua="small" dalmation="hyper" mastiff="big"
-```
-5. A tree of tags (i.e. tags with children)
+4. A name with attributes: ```pets chihuahua="small" dalmation="hyper" mastiff="big"```
+
+A tree of tags (i.e. tags with children)
 ``` 
 plants {
     trees {
@@ -67,15 +82,16 @@ plants {
     }
 }
 ```
-6. A matrix
+
+A matrix
 ``` 
 myMatrix {
    4  2  5
    2  8  2
    4  2  1
 }
-```
-7. A Tree of Nodes with Values and Attributes
+
+A Tree of Nodes with Values and Attributes
 ```
 folder "myFiles" color="yellow" protection=on {
     folder "my images" {
@@ -109,7 +125,7 @@ greetings {
 
 # If we have a handle on the "greetings" tag we can access the
 # anonymous child tag by calling
-#    Tag child1 = greetingTag.getChild(0)
+#    var greeting = greetingTag.getChild(0)
 ```
 
 **Note**: Anonymous tags must have at least one value
