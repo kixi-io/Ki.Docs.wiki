@@ -123,7 +123,6 @@ Tags with no name are known as anonymous tags. They are automatically assigned t
 greetings {
    "hello" language="English"
 }
-```
 
 # If we have a handle on the "greetings" tag we can access the
 # anonymous child tag by calling
