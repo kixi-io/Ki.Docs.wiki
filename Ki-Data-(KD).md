@@ -198,7 +198,7 @@ Notes:
 1. For compatibility with SDL and JavaScript, KD provides an alternate form of BlockLiteralString that uses a backquote \`...\` rather than @"""...""".
 2. The white space prefix of lines in BlockDefault and BlockLiteral is truncated if it matches the white space before the closing quotes ("""). Example:
 ```
-myTag """
+myTag text="""
     ABC
         def
     123
