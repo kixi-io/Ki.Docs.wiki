@@ -4,6 +4,10 @@ Ki Data (KD) is a simple and concise declarative language used to describe typed
 
 KD is ideal for uses ranging from build files and object serialization to UI layouts and automation scripts. Its rich types and high precision scalars make it well suited for apps in areas such as finance and STEM. In addition to data structures, KD provides portable higher order types for URLs, versions, dates, times, durations and ranges. 
 
+**Anatomy of a Tag**
+
+![Anatomy of a Tag](https://github.com/kixi-io/Ki.Docs/blob/master/KD_Diagram.png)
+
 **Examples**
 ```
 @Personal // I'm an annotation
