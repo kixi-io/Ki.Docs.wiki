@@ -352,7 +352,7 @@ side. They can also be open on either side. Here are some examples:
 | 8<.._                | Double Range > 8, (exclusive-left, open-right)            |
 | 'a'..'f'             | Char Range >= 'a', <='f' (inclusive)                      |
 | 7.2.5-beta-2.._      | Version Range, >= 7.2.5-beta-2 (inclusive, open-right)    |
-| 4h..<10h             | Duration Range >= 4 hours, <= 10 hours, (exclusive-right) |
+| 4h..<10h             | Duration Range >= 4 hours, < 10 hours, (exclusive-right) |
 
 ### Base64
 
