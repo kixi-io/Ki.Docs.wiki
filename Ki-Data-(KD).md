@@ -55,7 +55,7 @@ A tag must have either a name or, in the case of an anonymous tag, a value. All 
 
 For values and child tags, order is significant and duplicates are allowed. For attributes, order is not significant and duplicates are not allowed.
 
-Annotations appear before or above the rest of the tag. The can be a simple name such as `@Test` or parameterized with values and/or attributes like a tag.
+Annotations appear before or above the rest of the tag. The can be a simple name such as `@Test` or parameterized with values and/or attributes like a tag. Annotations provide metadata for a tag which can be used for post-processing, logging, testing, etc.
 
 <a name="Annotation"></a>
 **Annotated Tag Examples**
