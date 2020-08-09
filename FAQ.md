@@ -105,7 +105,7 @@ KD-.NET requires C# 5.0. There are currently no plans to provide support for ear
 Please post bugs, questions and feature requests to the appropriate issues board:
 | Library | Description | Issues |
 | ------- | ----------- | ------ |
-| [Core](../../Ki.KD-JVM) | The KD language and library | [Message Board](../../Ki.KD-JVM/issues) |
+| [KD](../../Ki.KD-JVM) | The KD language and library | [Message Board](../../Ki.KD-JVM/issues) |
 | [Core](../../Ki.Core-JVM) | Ki.Types &amp; utilities | [Message Board](../../Ki.Core-JVM/issues) |
 
 # Q: Are the KD libraries thread-safe?
