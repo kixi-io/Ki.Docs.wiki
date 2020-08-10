@@ -92,7 +92,7 @@ Note:
 1. Ki Durations have nanosecond resolution.
 2. The time unit is required for durations including a `day` component. All others are optional (i.e. `1day:5:30:15.412` or `1day:5h:30min:15.412s`)
 
-# Q: Why isn't there some kind of header that specifies the encoding of KD files?**
+# Q: Why isn't there some kind of header that specifies the encoding of KD files?
 
 Because this isn't 1990. Everything in KD is [UTF-8](https://en.wikipedia.org/wiki/UTF-8). It can encode every code point in Unicode and is used by 95+% of everything. If you aren't using UTF-8 and you aren't working on the internal representation of Strings in memory for some type of runtime system you are doing it wrong.
 
@@ -114,7 +114,7 @@ Please post bugs, questions and feature requests to the appropriate issues board
 
 # Q: Are the KD libraries thread-safe?
 
-The Tag data structure is not thread-safe. It is up to you to handle thread safety in a way most appropriate to your application. For Java and Kotlin, if multiple threads have access to a tree of Tags it's a good idea to synchronize on the root Tag.
+The Tag data structure is not thread-safe in any of the official implementations. In general, libraries should not make assumptions about how threads work in client apps. It is up to you to handle thread safety in a way most appropriate to your application. For Java, Kotlin and C#, if multiple threads have access to a tree of Tags it's a good idea to synchronize on the root Tag.
 
 # Q: If tags are nested to very deep levels, doesn't the lack of a closing name cause confusion?
 
