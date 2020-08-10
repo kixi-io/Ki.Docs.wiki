@@ -1,6 +1,6 @@
 # Q: Is KD a replacement for JSON?
 
-It is a better option for certain purposes. JSON has many advantages. It's simple, easy to learn, easy to parse, widely adopted and available on every platform that has a JavaScript parser because it is a perfect subset of the language. In many cases it is good choice as a lingua franca data description language. That being said, KD has a number of advantages for configuration, logs, temporal data, scientific apps, finance apps, rules engines and other domains that require intricate data structures, benefit from easy expression of higher level types, or need stronger type validation.
+It is a better option for certain purposes. JSON has many advantages. It's simple, easy to learn, easy to parse, widely adopted and available on every platform that has a JavaScript parser because it is a perfect subset of the language. In many cases it is good choice as a lingua franca data description language. That being said, KD has a number of advantages for configuration, logs, temporal / calendar data, scientific apps, finance apps, rules engines and other domains that require intricate data structures, benefit from easy expression of higher level types, or need stronger type validation.
 
 KD is terser, more expressive and, in most cases, easier to read than equivalent JSON. Let's look at a simple example of a version range:
 
@@ -91,6 +91,10 @@ Notes:
 Note: 
 1. Ki Durations have nanosecond resolution.
 2. The time unit is required for durations including a `day` component. All others are optional (i.e. `1day:5:30:15.412` or `1day:5h:30min:15.412s`)
+
+# Q: Why isn't there some kind of header that specifies the encoding of KD files?**
+
+Because this isn't 1990. Everything in KD is [UTF-8](https://en.wikipedia.org/wiki/UTF-8). It can encode every code point in Unicode and is used by 95+% of everything. If you aren't using UTF-8 and you aren't working on the internal representation of Strings in memory for some type of runtime system you are doing it wrong.
 
 # Q: Can I use KD with older versions of Java (pre Java 11)?
 
