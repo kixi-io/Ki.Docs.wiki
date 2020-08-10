@@ -102,7 +102,7 @@ KD-JVM uses new language features introduced in Java 11. The included binaries w
 
 # Q: Can I use KD with older versions of C#?
 
-KD-.NET requires C# 5.0. There are currently no plans to provide support for earlier versions, but if you would like to contribute a backport, by all means, feel free to fork the project.
+KD-.NET requires C# 5.0. There are currently no plans to provide support for earlier versions, but if you would like to contribute a backport, by all means, please contribute.
 
 # Q: I have a question about KD. Who can help me?
 
