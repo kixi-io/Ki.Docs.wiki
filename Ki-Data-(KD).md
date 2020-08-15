@@ -188,9 +188,10 @@ KD supports 19 literal types, some of which have subtypes. They are:
 | Map | Set of key=value pairs |  [name="Rufus" color="rust"], ['a'=1, 'c'=3] | Commas optional; See [Map](#Map) |
 | nil | Absence of a value | nil, null | |
 
+_<sup>*</sup>For platforms that do not support this level of precision, decimal should resolve to the most accurate
+decimal representation possible and produce a warning._
 
-#### Notes
-<sup>*</sup>For platforms that do not support this level of precision, decimal should resolve to the most accurate decimal representation possible and produce a warning.
+**Note:** See [Ki Types](Ki-Types) for more details on the type system.
 
 <a name="String"></a>
 ### String

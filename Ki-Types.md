@@ -34,11 +34,11 @@ resolve to the most accurate decimal representation possible and produce a warni
 <a name="String"></a>
 ## String
 
-A `String` represents [unicode](https://home.unicode.org/) text. KTS strings can contain
+A `String` represents [unicode](https://home.unicode.org/) text. KTS Strings can contain
 any unicode character. External representations should always use
 [UTF-8](https://en.wikipedia.org/wiki/UTF-8) encoding.
 
-KTS Strings support the following escape characters:
+Strings support the following escape characters:
 
 | Char | Description |
 | ---- | ----------- |
