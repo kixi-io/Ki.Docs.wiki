@@ -21,15 +21,14 @@ KTS currently supports 19 literal types including data structures with type para
 | ZonedDateTime | date & time w/ zone | 2021/12/05@05:21:23.53+03 | See [ZonedDateTime](#ZonedDateTime) |
 | Duration | length of time |  12:74:42, 23days:05:21:23.53, 85ms | See [Duration](#Duration) |
 | Version | Version descriptor | 4.2.5, 5.2-beta, 2.8.5-alpha-2 | See [Version](#Version) |
-| BinData | Binary Data | KD BinData: .base64(sdf789GSfsb2+3324sf2) | See [BinData](#BinData) |
+| BinData | Binary Data | .base64(sdf789GSfsb2+3324sf2) | See [BinData](#BinData) |
 | Range\<T\> | Range for comparables | 2..5, 2.0..<3.5, 2.0<.._ | See [Range](#Range) |
 | List\<T\> | Ordered list | [1 2 3], [4, 5, 6], ['a' 'b' 'c'] | Commas optional; See [List](#List) |
 | Map<K, V> | Set of key=value pairs |  [name="Rufus" color="rust"], ['a'=1, 'c'=3] | Commas optional; See [Map](#Map) |
 | nil | Absence of a value | nil, null | |
 
-#### Notes
-<sup>*</sup>For platforms that do not support this level of precision, decimal should
-resolve to the most accurate decimal representation possible and produce a warning.
+_<sup>*</sup>For platforms that do not support this level of precision, decimal should
+resolve to the most accurate decimal representation possible and produce a warning._
 
 <a name="String"></a>
 ## String
