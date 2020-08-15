@@ -1,1 +1,188 @@
-TODO
+## Introduction
+
+The Ki Type System (KTS) defines portable types used by Ki Declarative (KD) and other Ki
+libraries.
+
+KTS currently supports 19 literal types including data structures with type parameters:
+
+| Type | Description | Examples | Notes |
+| ---- | ----------- | -------- | ----- |
+| String | Unicode text | "hello", "ท้องฟ้า", "대양" | See [String](#String) |
+| Char | Unicode character | 'A', 'Ж', '桜' | |
+| Int | 32 bit signed integer | 123, 424_235_412 | Optional underscores for legibility |
+| Long | 64 bit signed integer | 123L, 424_235_412L | |
+| Float | 32 bit signed float | 123.43F, 123.43f | |
+| Double | 64 bit signed float | 123.43, 123.43D, 123d, 5.421_523 | Optional underscores for legibility |
+| Decimal | 128+ bits signed float | 123.44M, 123.44m | See notes below<sup>*</sup> |
+| Bool | boolean | true, false | |
+| URL | URL | https://www.nasa.gov, ldap://ds.example.com:389 | |
+| Date | simple date | 2005/12/05, 1592/4/8 | See [Date](#Date) |
+| LocalDateTime | local date & time | 2021/12/05@05:21:23.53 | See [LocalDateTime](#LocalDateTime) |
+| ZonedDateTime | date & time w/ zone | 2021/12/05@05:21:23.53+03 | See [ZonedDateTime](#ZonedDateTime) |
+| Duration | length of time |  12:74:42, 23days:05:21:23.53, 85ms | See [Duration](#Duration) |
+| Version | Version descriptor | 4.2.5, 5.2-beta, 2.8.5-alpha-2 | See [Version](#Version) |
+| BinData | Binary Data | KD BinData: .base64(sdf789GSfsb2+3324sf2) | See [BinData](#BinData) |
+| Range\<T\> | Range for comparables | 2..5, 2.0..<3.5, 2.0<.._ | See [Range](#Range) |
+| List\<T\> | Ordered list | [1 2 3], [4, 5, 6], ['a' 'b' 'c'] | Commas optional; See [List](#List) |
+| Map<K, V> | Set of key=value pairs |  [name="Rufus" color="rust"], ['a'=1, 'c'=3] | Commas optional; See [Map](#Map) |
+| nil | Absence of a value | nil, null | |
+
+#### Notes
+<sup>*</sup>For platforms that do not support this level of precision, decimal should
+resolve to the most accurate decimal representation possible and produce a warning.
+
+<a name="String"></a>
+### String
+
+A `String` represents [unicode](https://home.unicode.org/) text. KTS strings can contain
+any unicode character. External representations should always use
+[UTF-8](https://en.wikipedia.org/wiki/UTF-8) encoding.
+
+KTS Strings support the following escape characters:
+
+| Char | Description |
+| ---- | ----------- |
+| \t | Tab |
+| \b | Backspace |
+| \n | New Line |
+| \r | Carriage Return |
+| \' | Single Quote |
+| \" | Double Quote |
+| \\ | Backslash |
+
+<a name="DateTime"></a>
+### DateTime Literals
+KTS supports three DateTime types. `LocalDateTime` and `ZonedDateTime` provide nanosecond
+accuracy.
+
+| Type | Description |
+| ---- | ----------- |
+| Date | A simple date with year/month/day |
+| LocalDateTime | A local (relative) DateTime with year/month/day@hour:minute(:second(.fractional_secong)?)? |
+| ZonedDateTime | A DateTime with a time zone (see below)|
+
+_Note: A time-of-day that isn't attached to a date can be represented by using a
+[Duration](#Duration) treated as an offset from midnight._
+
+<a name="Date"></a>
+#### Date
+The canonical representation is year/month/day. Examples:
+* 2005/12/05
+* 2020/09/18
+* 2020/9/18
+
+<a name="LocalDateTime"></a>
+#### LocalDateTime
+`LocalDateTime` literals don't specify a time zone. They are to be interpreted as local
+(relative to the observer) time.
+
+    Canonical Form: yyyy/mm/dd @hh:mm(:ss(.fractional)?)?
+
+| Example  | Description |
+| ------------- | ------------- |
+| 2005/09/05 @05:08:03.532 | Date and time with all components zero padded |
+
+<a name="ZonedDateTime"></a>
+#### ZonedDateTime
+`ZonedDateTime` literals specify a date, time and zone. Zones can be specified with -Z,
+-UTC, [+/-]offset, or
+-[KiTZ](https://github.com/kixi-io/Ki.Docs/wiki/Ki-Time-Zone-Specification):
+
+    Canonical Form: yyyy/mm/dd @hh:mm(:ss(.fractional)?)?(-Z | [+/-]offset)
+
+| Example  | Description |
+| ------------- | ------------- |
+| 2005/12/05@05:21:23.532-Z | UTC (no offset) | |
+| 2005/12/05@05:21:23.532+2 | UTC+02 offset |
+| 2005/12/05@05:21:23.532-2 | UTC-02 offset |
+| 2005/12/05@05:21:23.532+2:30 | UTC+02:30 offset |
+
+<a name="Duration"></a>
+### Duration
+
+KTS Duration literals represent a length of time, which may be negative. Duration literals
+are useful for expressing the duration of an event, intervals, or chronological distances
+from a reference point.
+
+#### Canonical Form Examples
+| Example                   | Description                                               |
+| ------------------------- | --------------------------------------------------------- |
+| 03:00:00                  | 3 hours |
+| 00:12:00                  | 12 minutes |
+| 00:00:42                  | 42 seconds | 
+| 00:12:32.423              | 12 minutes, 32 seconds, 423 milliseconds |
+| 00:01:32.000002584        | 12 minutes, 32 seconds, 2,584 nanoseconds |
+| 30days:15:23:04.023       | 30 days, 15 hours, 23 mins, 4 secs, 23 milliseconds |
+
+<a name="Version"></a>
+### Version
+
+The KTS Version type uses a simple schema based on
+[Semantic Versioning 2](https://semver.org). All numeric components must be zero or
+positive integers. 
+
+    Format: `major('.'minor('.'micro)?)?('-'qualifier(('-')?qualiferNumber)?)?`
+
+#### Version Components
+| Component | Role | Description |
+| --------- | ---- |----------- |
+| major | Major feature release, possible breaking changes | positive integer |
+| minor | Minor feature release, no breaking changes | positive integer |
+| micro | Bug fixes and performance enhancement | positive integer |
+| qualifier | Text label, e.g. "alpha", "beta" or "RC" | Unicode string |
+| qualifierNumber | A positive integer (requires a qualifier) | positive integer |
+
+#### Comparing Versions
+For the purpose of comparison and inclusion in ranges, the sort order compares numeric
+components and qualifier, if present, ignoring case. Versions that have qualifiers are
+sorted below versions that are otherwise equal without a qualifier (e.g. 5.2-alpha is
+lower than 5.2). Qualifiers are sorted by alphabetical ordering (case insensitive), and
+finally the qualifier number, if present, is compared.
+
+#### Examples
+1. 5.2.7
+2. 5.0.0-beta-2
+3. 5.2.0-alpha
+4. 5.2.7-rc
+
+<a name="Range"></a>
+### Range
+
+Ranges can be created for all KTS base types (numbers, chars, Strings, etc.) They can be
+inclusive or exclusive on either side. They can also be open on either side. Here are some
+examples:
+
+| Example              | Description                                               |
+| -------------------- | --------------------------------------------------------- |
+| 1..5                 | Int Range 1 - 5 (inclusive)                               |
+| 5.0<..<15.0          | Double Range > 5, < 15 (exclusive)                        |
+| 2<..17               | Int Range > 2, <= 17 (exclusive-left)                     |
+| 6..<12               | Int Range >= 6, < 12, (exclusive-right)                   |
+| 6.._                 | Int Range >= 6  (open-right)                              |
+| _..100               | Int Range <= 100 or less (open-left)                      |
+| 8<.._                | Double Range > 8, (exclusive-left, open-right)            |
+| 'a'..'f'             | Char Range >= 'a', <='f' (inclusive)                      |
+| 7.2.5-beta-2.._      | Version Range, >= 7.2.5-beta-2 (inclusive, open-right)    |
+| 4h..<10h             | Duration Range >= 4 hours, < 10 hours, (exclusive-right) |
+
+### BinData
+
+BinData is binary data, normally stored as a byte array or encoded with 
+[Base64](https://en.wikipedia.org/wiki/Base64) encoding.
+
+    Canonical Form: .base64(encoding_chars)
+
+<a name="List"></a>
+### List
+
+A KTS `List` is an ordered list of KTS `Object`s. Lists can be typed (e.g. `List<Int>`).
+
+    Canonical Form: [obj1, obj2, obj3]
+
+<a name="Map"></a>
+### Map
+
+A KTS `Map` is an unordered dictionary of key-value pairs. Maps can by typed (e.g. 
+`Map<String, Int>`)
+
+    Canonical Form: [key1=val1, key2=val2, key3=val3]
