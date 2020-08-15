@@ -366,7 +366,7 @@ side. They can also be open on either side. Here are some examples:
 KTS `Blob` literals are base64 encodings of byte arrays. KD uses standard (canonical) Base64 encoding as specified in
 [RFC 4648](https://tools.ietf.org/html/rfc4648#section-4).
 
-    Format: .base64(encoding_chars)
+    Format: .blob(encoding_chars)
 
 #### Examples: Blob Literals
 ```
