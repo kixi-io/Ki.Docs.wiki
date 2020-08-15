@@ -32,7 +32,7 @@ KTS currently supports 19 literal types including data structures with type para
 resolve to the most accurate decimal representation possible and produce a warning.
 
 <a name="String"></a>
-### String
+## String
 
 A `String` represents [unicode](https://home.unicode.org/) text. KTS strings can contain
 any unicode character. External representations should always use
@@ -51,7 +51,7 @@ KTS Strings support the following escape characters:
 | \\ | Backslash |
 
 <a name="DateTime"></a>
-### DateTime Literals
+## DateTime Literals
 KTS supports three DateTime types. `LocalDateTime` and `ZonedDateTime` provide nanosecond
 accuracy.
 
@@ -65,14 +65,14 @@ _Note: A time-of-day that isn't attached to a date can be represented by using a
 [Duration](#Duration) treated as an offset from midnight._
 
 <a name="Date"></a>
-#### Date
+### Date
 The canonical representation is year/month/day. Examples:
 * 2005/12/05
 * 2020/09/18
 * 2020/9/18
 
 <a name="LocalDateTime"></a>
-#### LocalDateTime
+### LocalDateTime
 `LocalDateTime` literals don't specify a time zone. They are to be interpreted as local
 (relative to the observer) time.
 
@@ -83,7 +83,7 @@ The canonical representation is year/month/day. Examples:
 | 2005/09/05 @05:08:03.532 | Date and time with all components zero padded |
 
 <a name="ZonedDateTime"></a>
-#### ZonedDateTime
+### ZonedDateTime
 `ZonedDateTime` literals specify a date, time and zone. Zones can be specified with -Z,
 -UTC, [+/-]offset, or
 -[KiTZ](https://github.com/kixi-io/Ki.Docs/wiki/Ki-Time-Zone-Specification):
@@ -98,7 +98,7 @@ The canonical representation is year/month/day. Examples:
 | 2005/12/05@05:21:23.532+2:30 | UTC+02:30 offset |
 
 <a name="Duration"></a>
-### Duration
+## Duration
 
 KTS Duration literals represent a length of time, which may be negative. Duration literals
 are useful for expressing the duration of an event, intervals, or chronological distances
@@ -115,7 +115,7 @@ from a reference point.
 | 30days:15:23:04.023       | 30 days, 15 hours, 23 mins, 4 secs, 23 milliseconds |
 
 <a name="Version"></a>
-### Version
+## Version
 
 The KTS Version type uses a simple schema based on
 [Semantic Versioning 2](https://semver.org). All numeric components must be zero or
@@ -139,14 +139,14 @@ sorted below versions that are otherwise equal without a qualifier (e.g. 5.2-alp
 lower than 5.2). Qualifiers are sorted by alphabetical ordering (case insensitive), and
 finally the qualifier number, if present, is compared.
 
-#### Examples
+#### Canonical Form Examples
 1. 5.2.7
 2. 5.0.0-beta-2
 3. 5.2.0-alpha
 4. 5.2.7-rc
 
 <a name="Range"></a>
-### Range
+## Range
 
 Ranges can be created for all KTS base types (numbers, chars, Strings, etc.) They can be
 inclusive or exclusive on either side. They can also be open on either side. Here are some
@@ -165,7 +165,7 @@ examples:
 | 7.2.5-beta-2.._      | Version Range, >= 7.2.5-beta-2 (inclusive, open-right)    |
 | 4h..<10h             | Duration Range >= 4 hours, < 10 hours, (exclusive-right) |
 
-### BinData
+## BinData
 
 BinData is binary data, normally stored as a byte array or encoded with 
 [Base64](https://en.wikipedia.org/wiki/Base64) encoding.
@@ -186,3 +186,4 @@ A KTS `Map` is an unordered dictionary of key-value pairs. Maps can by typed (e.
 `Map<String, Int>`)
 
     Canonical Form: [key1=val1, key2=val2, key3=val3]
+    

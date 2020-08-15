@@ -283,11 +283,11 @@ duration of an event, intervals, or chronological distances from a reference poi
 | 00:12:00 or 12min         | 12 minutes |
 | 00:00:42 or 42s           | 42 seconds | 
 | 00:12:32.423              | 12 minutes, 32 seconds, 423 milliseconds |
-| 00:01:32.000_002_584      | 12 minutes, 32 seconds, 2,584 nanoseconds |
+| 00:12:32.000_002_584      | 12 minutes, 32 seconds, 2,584 nanoseconds |
 | 30day:15:23:04.023        | 30 days, 15 hours, 23 mins, 4 secs, 23 milliseconds |
 | -00:02:30                 | 2 hours and 30 minutes ago |
 | -2day:00:04:00            | About 2 days ago |
-| 15day                     | 15 days |
+| 15days                    | 15 days |
 | hours 16h                 | 16 hours |
 | 23min                     | 23 minutes |
 | 2.5min # =150s            | 2.5 minutes |
@@ -295,7 +295,7 @@ duration of an event, intervals, or chronological distances from a reference poi
 | 10.25s                    | 10.25 seconds |
 | 12ms                      | 12 milliseconds | 
 | 54664ns                   | 54,664 nanoseconds |
-| 3day..5day                | 3 to 5 days (inclusive) |
+| 3days..5days              | 3 to 5 days (inclusive) |
 | hourRange 1h..<10h        | Between 1 and 10 hours (exclusive-right) |
 
 #### Notes
