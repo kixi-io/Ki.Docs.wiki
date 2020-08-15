@@ -183,7 +183,7 @@ KD supports 19 literal types, some of which have subtypes. They are:
 | Duration | length of time |  12:74:42, 23days:05:21:23.53, 85ms | See [Duration](#Duration) |
 | Version | Version descriptor | 4.2.5, 5.2-beta, 2.8.5-alpha-2 | See [Version](#Version) |
 | Range | Range for comparables | 2..5, 2.0..<3.5, 2.0<.._ | See [Range](#Range) |
-| BinData | [BinData](Ki-Types#BinData) via Base64 | .base64(sdf789GSfsb2+3324sf2) | See [BinData](#BinData) |
+| Blob | Bytes encoded in base64 | .blob(sdf789GSfsb2+3324sf2) | See [Blob](#Blob) |
 | List | Ordered list | [1 2 3], [4, 5, 6], ['a' 'b' 'c'] | Commas optional; See [List](#List) |
 | Map | Set of key=value pairs |  [name="Rufus" color="rust"], ['a'=1, 'c'=3] | Commas optional; See [Map](#Map) |
 | nil | Absence of a value | nil, null | |
@@ -360,30 +360,30 @@ side. They can also be open on either side. Here are some examples:
 | 7.2.5-beta-2.._      | `Range<Version>` >= 7.2.5-beta-2 (inclusive, open-right)    |
 | 4h..<10h             | `Range<Duration>` >= 4 hours, < 10 hours, (exclusive-right) |
 
-<a name="BinData"></a>
-### BinData
+<a name="Blob"></a>
+### Blob
 
-BinData literals are base64 encodings of byte arrays. KD uses standard (canonical) Base64 encoding as specified in
+KTS `Blob` literals are base64 encodings of byte arrays. KD uses standard (canonical) Base64 encoding as specified in
 [RFC 4648](https://tools.ietf.org/html/rfc4648#section-4).
 
-Format: `.base64(encoding_chars)`
+    Format: .base64(encoding_chars)
 
-#### Examples: BinData Literals
+#### Examples: Blob Literals
 ```
-key .base64(sdf789GSfsb2+3324sf2) name="my key"
-image .base64(
+key .blob(sdf789GSfsb2+3324sf2) name="my key"
+image .blob(
     R3df789GSfsb2edfSFSDF
     uikuikk2349GSfsb2edfS
     vFSDFR3df789GSfsb2edf
 )
-upload from="ikayzo.org" data=.base64(
+upload from="ikayzo.org" data=.blob(
     R3df789GSfsb2edfSFSDF
     uikuikk2349GSfsb2edfS
     vFSDFR3df789GSfsb2edf
 )
 ```
 
-Note: When BinData is output from a KD tag or via `Ki.formatBase64(literal)`, it will chunk the date into 60 char lines
+Note: When `Blob` is output from a KD tag or via `Ki.formatBase64(literal)`, it will chunk the date into 60 char lines
 terminated by new lines. This output is parsable by the KD parser and `Ki.parseBase64(literal)`.
 
 <a name="List"></a>
