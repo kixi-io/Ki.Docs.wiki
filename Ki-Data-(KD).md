@@ -347,18 +347,18 @@ finally the qualifier number, if present, is compared.
 Ranges can be created for all KD types (numbers, chars, Strings, etc.) They can be inclusive or exclusive on either
 side. They can also be open on either side. Here are some examples:
 
-| Example              | Description                                               |
-| -------------------- | --------------------------------------------------------- |
-| 1..5                 | Int Range 1 - 5 (inclusive)                               |
-| 5.0<..<15.0          | Double Range > 5, < 15 (exclusive)                        |
-| 2<..17               | Int Range > 2, <= 17 (exclusive-left)                     |
-| 6..<12               | Int Range >= 6, < 12, (exclusive-right)                   |
-| 6.._                 | Int Range >= 6  (open-right)                              |
-| _..100               | Int Range <= 100 or less (open-left)                      |
-| 8<.._                | Double Range > 8, (exclusive-left, open-right)            |
-| 'a'..'f'             | Char Range >= 'a', <='f' (inclusive)                      |
-| 7.2.5-beta-2.._      | Version Range, >= 7.2.5-beta-2 (inclusive, open-right)    |
-| 4h..<10h             | Duration Range >= 4 hours, < 10 hours, (exclusive-right) |
+| Example              | Description                                                 |
+| -------------------- | ----------------------------------------------------------- |
+| 1..5                 | `Range<Int>` 1 - 5 (inclusive)                              |
+| 5.0<..<15.0          | `Range<Double>` > 5, < 15 (exclusive)                       |
+| 2<..17               | `Range<Int>` > 2, <= 17 (exclusive-left)                    |
+| 6..<12               | `Range<Int>` >= 6, < 12, (exclusive-right)                  |
+| 6.._                 | `Range<Int>` >= 6  (open-right)                             |
+| _..100               | `Range<Int>` <= 100 or less (open-left)                     |
+| 8<.._                | `Range<Int>` > 8, (exclusive-left, open-right)              |
+| 'a'..'f'             | `Range<Char>` >= 'a', <='f' (inclusive)                     |
+| 7.2.5-beta-2.._      | `Range<Version>` >= 7.2.5-beta-2 (inclusive, open-right)    |
+| 4h..<10h             | `Range<Duration>` >= 4 hours, < 10 hours, (exclusive-right) |
 
 <a name="BinData"></a>
 ### BinData
