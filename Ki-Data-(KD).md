@@ -1,8 +1,13 @@
 ## Introduction
 
-Ki Data (KD) is a simple and concise declarative language used to describe typed values, ranges, lists, maps, trees and grids. Although XML is an excellent format for marking up documents and embedding tags in free-form text, it can be a cumbersome for expressing basic data structures. KD is designed to be readable at a glance. See the [FAQ](FAQ) for a comparison of KD to other declarative languages. 
+Ki Data (KD) is a simple and concise declarative language used to describe typed values, ranges, lists, maps, trees and
+grids. Although XML is an excellent format for marking up documents and embedding tags in free-form text, it can be a
+cumbersome for expressing basic data structures. KD is designed to be readable at a glance. See the [FAQ](FAQ) for a
+comparison of KD to other declarative languages. 
 
-KD is ideal for uses ranging from build files and object serialization to UI layouts and automation scripts. Its rich types and high precision scalars make it well suited for apps in areas such as finance and STEM. In addition to data structures, KD provides portable higher order types for URLs, versions, dates, times, durations and ranges. 
+KD is ideal for uses ranging from build files and object serialization to UI layouts and automation scripts. Its [rich
+types](Ki-Types) and high precision scalars make it well suited for apps in areas such as finance and STEM. In addition to data
+structures, KD provides portable higher order types for URLs, versions, dates, times, durations and ranges. 
 
 **KD Tag**
 
@@ -39,7 +44,7 @@ browserBar layout="horizontal" margin=[horizontal=4 vertical=2] {
 }
 ```
 
-KD uses the portable Ki Type System, which it shares with Ki Markup and Ki Script. In the example above the value of the "published" attribute is a date object, not a string. Ki's intuitive API is available for supported platforms.
+KD uses the portable [Ki Type System](Ki-Types), which it shares with Ki Markup and Ki Script. In the example above the value of the "published" attribute is a date object, not a string. Ki's intuitive API is available for supported platforms.
 
 ## Structure of a Tag
 
@@ -178,7 +183,7 @@ KD supports 19 literal types, some of which have subtypes. They are:
 | Duration | length of time |  12:74:42, 23days:05:21:23.53, 85ms | See [Duration](#Duration) |
 | Version | Version descriptor | 4.2.5, 5.2-beta, 2.8.5-alpha-2 | See [Version](#Version) |
 | Range | Range for comparables | 2..5, 2.0..<3.5, 2.0<.._ | See [Range](#Range) |
-| Base64 | Base64 binary encoding | .base64(sdf789GSfsb2+3324sf2) | See [Base64](#Base64) |
+| Base64 | [BinData](Ki-Types#BinData) via Base64 | .base64(sdf789GSfsb2+3324sf2) | See [Base64](#Base64) |
 | List | Ordered list | [1 2 3], [4, 5, 6], ['a' 'b' 'c'] | Commas optional; See [List](#List) |
 | Map | Set of key=value pairs |  [name="Rufus" color="rust"], ['a'=1, 'c'=3] | Commas optional; See [Map](#Map) |
 | nil | Absence of a value | nil, null | |
@@ -354,6 +359,7 @@ side. They can also be open on either side. Here are some examples:
 | 7.2.5-beta-2.._      | Version Range, >= 7.2.5-beta-2 (inclusive, open-right)    |
 | 4h..<10h             | Duration Range >= 4 hours, < 10 hours, (exclusive-right) |
 
+<a name="Base64"></a>
 ### Base64
 
 Base64 literals are binary encodings of data. KD uses standard (canonical) Base64 encoding as specified in

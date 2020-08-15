@@ -1,6 +1,6 @@
 ## Introduction
 
-The Ki Type System (KTS) defines portable types used by Ki Declarative (KD) and other Ki
+The Ki Type System (KTS) defines portable types used by [Ki Declarative (KD)](Ki-Data-(KD)) and other Ki
 libraries.
 
 KTS currently supports 19 literal types including data structures with type parameters:
@@ -165,6 +165,7 @@ examples:
 | 7.2.5-beta-2.._      | Version Range, >= 7.2.5-beta-2 (inclusive, open-right)    |
 | 4h..<10h             | Duration Range >= 4 hours, < 10 hours, (exclusive-right) |
 
+<a name="BinData"></a>
 ## BinData
 
 BinData is binary data, normally stored as a byte array or encoded with 
