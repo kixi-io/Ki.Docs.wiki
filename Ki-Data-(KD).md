@@ -139,7 +139,7 @@ greetings {
 #    var greeting = greetingTag.getChild(0)
 ```
 
-> ✏️ Anonymous tags must have at least one value
+> :bulb: Anonymous tags must have at least one value
 
 Anonymous tags must have one or more values. They cannot contain only attributes. This design decision was taken to avoid confusion between a tag with a single value and an anonymous tag containing only one attribute.
 
@@ -191,7 +191,7 @@ KD supports 19 literal types, some of which have subtypes. They are:
 _<sup>*</sup>For platforms that do not support this level of precision, decimal should resolve to the most accurate
 decimal representation possible and produce a warning._
 
-**Note:** See [Ki Types](Ki-Types) for more details on the type system.
+> :bulb: See [Ki Types](Ki-Types) for more details on the type system.
 
 <a name="String"></a>
 ### String
@@ -205,7 +205,7 @@ There are four types of Strings in KD. They are:
 | BlockDefault | Multi-line with escapes | """<br/>One<br/>Two<br/>""" | |
 | BlockLiteral | Multi-line with no escapes | @"""<br/>newline: \n<br/>slash: \\<br/>""" | Alternative form: \`<br/>newline: \n<br/>slash: \\<br/>\` |
 
-Notes:
+:bulb: Notes
 1. For compatibility with SDL and JavaScript, KD provides an alternate form of BlockLiteralString that uses a backquote \`...\` rather than @"""...""".
 2. The white space prefix of lines in BlockDefault and BlockLiteral is truncated if it matches the white space before the closing quotes ("""). Example:
 ```
@@ -232,11 +232,11 @@ KD's date and time related types are:
 * **Date** A simple date with year/month/day.
 * **LocalDateTime** A local (relative) DateTime with year/month/day@hour:minute(:second(.fractional_secong)?)?
 * **ZonedDateTime** A DateTime with a time zone (see below)
-_Note: A time-of-day that isn't attached to a date can be represented by using a [Duration](#Duration) treated as an offset from midnight._
+> :bulb: A time-of-day that isn't attached to a date can be represented by using a [Duration](#Duration) treated as an offset from midnight._
 
 For LocalDateTime and ZonedDateTime single digit month of the year, day of the month, hour, second and fractional second do not require leading zero padding when parsed. Zeros will be used in the canonical representation of single digit months of the year, days of the month and hours of the day, but not seconds of the minute or fractional seconds. For example, and input of `2020/5/9@2:53:2.5` will be parsed correctly, and will output: `2020/05/09@02:53:2.5`.
 
-Note: Fractional second accuracy goes to 9 digits (i.e. nanoseconds). You can use underscores to improve legibility. Example: `8.352_432_632` for 8.352432632 seconds.
+Fractional second accuracy goes to 9 digits (i.e. nanoseconds). You can use underscores to improve legibility. Example: `8.352_432_632` for 8.352432632 seconds.
 
 <a name="Date"></a>
 #### Date
@@ -264,7 +264,7 @@ ZonedDateTime literals specify a date, time and zone. Zones can be specified wit
 
     Format: yyyy/mm/dd @hh:mm(:ss(.fractional)?)?(-Z | -UTC | [+/-]offset | -KiTZ)
 
-_Note: Z and UTF without an offset are equivalent to UTC-0. The canonical representation is Z._ 
+> :bulb: Z and UTF without an offset are equivalent to UTC-0. The canonical representation is Z._ 
 
 | Example  | Description |
 | ------------- | ------------- |
@@ -304,9 +304,9 @@ duration of an event, intervals, or chronological distances from a reference poi
 | 3days..5days              | 3 to 5 days (inclusive) |
 | hourRange 1h..<10h        | Between 1 and 10 hours (exclusive-right) |
 
-#### Notes
-* Unless you are using a single number with units specified, hours, minutes, and seconds are required. Days and milliseconds are optional.
-* If the day component is included it must be suffixed with the unit `day` or `days`.
+> :bulb: Notes
+> * Unless you are using a single number with units specified, hours, minutes, and seconds are required. Days and milliseconds are optional.
+> * If the day component is included it must be suffixed with the unit `day` or `days`.
 
 <a name="Version"></a>
 ### Version
@@ -383,8 +383,8 @@ upload from="ikayzo.org" data=.blob(
 )
 ```
 
-Note: When `Blob` is output from a KD tag or via `Ki.formatBase64(literal)`, it will chunk the date into 60 char lines
-terminated by new lines. This output is parsable by the KD parser and `Ki.parseBase64(literal)`.
+> :bulb: When `Blob` is output from a KD tag or via `Ki.formatBase64(literal)`, it will chunk the date into 60 char 
+> lines terminated by new lines. This output is parsable by the KD parser and `Ki.parseBase64(literal)`.
 
 <a name="List"></a>
 ### List
@@ -419,7 +419,7 @@ matrix {
 
 var rows = tag.getChild("matrix").childrenValues as List<List<Int>>
 ```
-*Note: In the future the Ki.Core library may introduce a generic grid type for use by KD.*
+> :bulb: In the future the Ki.Core library may introduce a generic grid type for use by KD.*
 
 ## Comments
 
@@ -440,10 +440,10 @@ tag4 "fum" // We are done!
 ## KD Files
 
 KD files (any file ending with the extension .kd) should always be encoded using UTF-8. The use of unicode escaping
-(such as the \uxxxx format used by Java and C#) is not supported or required. Non ASCII characters should be entered
+(such as the \uxxxx format used by Java and C#) is supported but not required. Non ASCII characters should be entered
 directly using a UTF-8 capable editor.
 
-**Note**: ASCII is transparently encoded in UTF8, so ASCII files can be used if only ASCII characters are required.
+> :bulb: ASCII is transparently encoded in UTF8, so ASCII files can be used if only ASCII characters are required.
 
 ## Example KD File
 
