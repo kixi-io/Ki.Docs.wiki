@@ -1,4 +1,4 @@
-**[Home](https://github.com/kixi-io/Ki.Docs/wiki)<br/>**
+**[Home](https://github.com/kixi-io/Ki.Docs/wiki)**
 -- -- --
 [KD Docs](https://github.com/kixi-io/Ki.Docs/wiki/Ki-Data-(KD))<br/>
 [FAQ](https://github.com/kixi-io/Ki.Docs/wiki/FAQ)<br/>
