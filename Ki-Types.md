@@ -45,6 +45,7 @@ Strings support the following escape characters:
 | \b | Backspace |
 | \n | New Line |
 | \r | Carriage Return |
+| \u | Unicode Escape |
 | \' | Single Quote |
 | \" | Double Quote |
 | \\ | Backslash |
