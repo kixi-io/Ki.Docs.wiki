@@ -6,6 +6,6 @@
 [KiTZ Time Zones](https://github.com/kixi-io/Ki.Docs/wiki/Ki-Time-Zone-Specification)<br/>
 [Roadmap](https://github.com/kixi-io/Ki.Docs/wiki/Roadmap)<br/>
 <br/>
-**Code** ⤵️ <br/>
+**[Code](https://github.com/kixi-io)** ⤵️ <br/>
 [KD-JVM Repo](https://github.com/kixi-io/Ki.KD-JVM)<br/>
 [Core-JVM Repo](https://github.com/kixi-io/Ki.Core-JVM)
