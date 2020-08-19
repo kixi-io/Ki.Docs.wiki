@@ -139,7 +139,7 @@ greetings {
 #    var greeting = greetingTag.getChild(0)
 ```
 
-**Note**: Anonymous tags must have at least one value
+> ✏️ Anonymous tags must have at least one value
 
 Anonymous tags must have one or more values. They cannot contain only attributes. This design decision was taken to avoid confusion between a tag with a single value and an anonymous tag containing only one attribute.
 
