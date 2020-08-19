@@ -232,7 +232,7 @@ KD's date and time related types are:
 * **Date** A simple date with year/month/day.
 * **LocalDateTime** A local (relative) DateTime with year/month/day@hour:minute(:second(.fractional_secong)?)?
 * **ZonedDateTime** A DateTime with a time zone (see below)
-> :bulb: A time-of-day that isn't attached to a date can be represented by using a [Duration](#Duration) treated as an offset from midnight._
+> :bulb: A time-of-day that isn't attached to a date can be represented by using a [Duration](#Duration) treated as an offset from midnight.
 
 For LocalDateTime and ZonedDateTime single digit month of the year, day of the month, hour, second and fractional second do not require leading zero padding when parsed. Zeros will be used in the canonical representation of single digit months of the year, days of the month and hours of the day, but not seconds of the minute or fractional seconds. For example, and input of `2020/5/9@2:53:2.5` will be parsed correctly, and will output: `2020/05/09@02:53:2.5`.
 
@@ -383,8 +383,8 @@ upload from="ikayzo.org" data=.blob(
 )
 ```
 
-> :bulb: When `Blob` is output from a KD tag or via `Ki.formatBase64(literal)`, it will chunk the date into 60 char 
-> lines terminated by new lines. This output is parsable by the KD parser and `Ki.parseBase64(literal)`.
+> :bulb: When `Blob` is output from a KD tag or via `Ki.formatBlob(literal)`, it will chunk the date into 60 char 
+> lines terminated by new lines. This output is parsable by the KD parser and `Ki.parseBlob(literal)`.
 
 <a name="List"></a>
 ### List
@@ -419,7 +419,7 @@ matrix {
 
 var rows = tag.getChild("matrix").childrenValues as List<List<Int>>
 ```
-> :bulb: In the future the Ki.Core library may introduce a generic grid type for use by KD.*
+> :bulb: In the future the Ki.Core library may introduce a generic grid type for use by KD.
 
 ## Comments
 
