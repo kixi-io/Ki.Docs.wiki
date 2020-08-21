@@ -14,6 +14,7 @@ structures, KD provides portable higher order types for URLs, versions, dates, t
 ![Anatomy of a Tag](https://github.com/kixi-io/Ki.Docs/blob/master/KD_Diagram.png)
 
 **Examples**
+
 ![Anatomy of a Tag](https://github.com/kixi-io/Ki.Docs/blob/master/KD_Intellij_Plugin.png)
 
 ```
