@@ -203,14 +203,14 @@ There are four types of Strings in KD. They are:
 
 | Name | Description | Examples | Notes |
 | ---- | ----------- | -------- | ----- |
-| Default | Single line with escapes | "Hello", "Line1\nLine2" | '\n' will be escaped |
-| Literal | Single line without escapes | @"\files\readme.md", @"whitespace:\t\n" | '\\' and white space "as is" |
-| BlockDefault | Multi-line with escapes | """<br/>One<br/>Two<br/>""" | |
-| BlockLiteral | Multi-line with no escapes | @"""<br/>newline: \n<br/>slash: \\<br/>""" | Alternative form: \`<br/>newline: \n<br/>slash: \\<br/>\` |
+| Simple | Single line with escapes | "Hello", "Line1\nLine2" | '\n' will be escaped |
+| SimpleRaw | Single line without escapes | @"\files\readme.md", @"whitespace:\t\n" | '\\' and white space "as is" |
+| Block | Multi-line with escapes | """<br/>One<br/>Two<br/>""" | |
+| BlockRaw | Multi-line with no escapes | @"""<br/>newline: \n<br/>slash: \\<br/>""" | Alternative form: \`<br/>newline: \n<br/>slash: \\<br/>\` |
 
 :bulb: Notes
-1. For compatibility with SDL and JavaScript, KD provides an alternate form of BlockLiteralString that uses a backquote \`...\` rather than @"""...""".
-2. The white space prefix of lines in BlockDefault and BlockLiteral is truncated if it matches the white space before the closing quotes ("""). Example:
+1. For compatibility with SDL and JavaScript, KD provides an alternate form of BlockRaw that uses a backquote \`...\` rather than @"""...""".
+2. The white space prefix of lines in Block and BlockRaw is truncated if it matches the white space before the closing quotes ("""). Example:
 ```
 myTag text="""
     ABC
