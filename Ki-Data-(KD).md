@@ -1,13 +1,15 @@
 ## Introduction
 
-<img align="right" src="https://avatars2.githubusercontent.com/u/60582888?s=88&v=4" alt="Ki Logo">Ki Data (KD) is a simple and concise declarative language used to describe typed values, ranges, lists, maps, trees and
+<img align="right" src="https://avatars2.githubusercontent.com/u/60582888?s=88&v=4" alt="Ki Logo">Ki Data (KD) is a
+simple and concise declarative language used to describe typed values, ranges, lists, maps, trees and
 grids. Although XML is an excellent format for marking up documents and embedding tags in free-form text, it can be a
 cumbersome for expressing basic data structures. KD is designed to be readable at a glance. See the [FAQ](FAQ) for a
 comparison of KD to other declarative languages. 
 
 KD is ideal for uses ranging from build files and object serialization to UI layouts and automation scripts. Its [rich
-types](Ki-Types) and high precision scalars make it well suited for apps in areas such as finance and STEM. In addition to data
-structures, KD provides portable higher order types for URLs, versions, dates, times, durations and ranges. 
+types](Ki-Types), support for quantities with SI units, and high precision scalars make it well suited for apps in areas
+such as finance and STEM. In addition to data structures, KD provides portable higher order types for URLs, versions,
+dates, times, durations, quantities with units, and ranges. 
 
 **KD Tag**
 
