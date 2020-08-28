@@ -17,13 +17,16 @@ KD is terser, more expressive and, in most cases, easier to read than equivalent
 widget 2.3.1-beta-2 .. 5.2.0-RC
 ```
 
-Not only is the KD version easier to read, but it produces a single tag "widget" with a Range\<Version\> type for the value. Range\<Version\> is a Ki (KD's base library) type ported by all compliant Ki implementations. They either provide a Ki Range type or map to a suitable existing type if one is available. 
+Not only is the KD version easier to read, but it produces a single tag "widget" with a Range\<Version\> type for the
+value. Range\<Version\> is a Ki (KD's base library) type ported by all compliant Ki implementations. They either provide
+a Ki Range type or map to a suitable existing type if one is available. 
 
 Additional advantages include:
 1. XML-style namespaces
 2. Higher level types such as Range, Date, LocalDateTime, ZonedDateTime, Duration, Version, List and Map using portable Ki types
-3. Stronger validation: The parser maps literals to 19 types, each with their own validators.
-4. Higher precision numbers: Ki's Decimal type is 128 bits. This is often necessary in financial and scientific domains.
+3. Support for Quantities with SI Units of Measure
+4. Stronger validation: The parser maps literals to 20 types, each with their own validators.
+5. Higher precision numbers: Ki's Decimal type is 128 bits. This is often necessary in financial and scientific domains.
 
 # Q: Is KD a replacement for XML?
 
