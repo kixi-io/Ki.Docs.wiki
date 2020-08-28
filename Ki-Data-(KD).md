@@ -369,7 +369,7 @@ Int. Decimal qualtities use the KTS high precision Decimal type.
 <a name="Range"></a>
 ### Range
 
-Ranges can be created for all KD types (numbers, chars, Strings, etc.) They can be inclusive or exclusive on either
+Ranges can be created for all KTS types (numbers, chars, Strings, etc.) They can be inclusive or exclusive on either
 side. They can also be open on either side. Here are some examples:
 
 | Example              | Description                                                 |
@@ -384,6 +384,7 @@ side. They can also be open on either side. Here are some examples:
 | 'a'..'f'             | `Range<Char>` >= 'a', <='f' (inclusive)                     |
 | 7.2.5-beta-2.._      | `Range<Version>` >= 7.2.5-beta-2 (inclusive, open-right)    |
 | 4h..<10h             | `Range<Duration>` >= 4 hours, < 10 hours, (exclusive-right) |
+| 7mm..12cm            | `Range<Quantity>` >= 7mm, <= 12cm, (inclusive)              |
 
 <a name="Blob"></a>
 ### Blob
