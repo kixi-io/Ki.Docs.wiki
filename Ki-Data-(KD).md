@@ -352,9 +352,9 @@ finally the qualifier number, if present, is compared.
 
 A Quantity is an amount of a Unit. The Ki type system currently includes default SI units 
 for length, area, volume, mass and time (via Duration). You specify them using standard
-[SI symbols](https://physics.nist.gov/cuu/Units/units.html). The one exception is "L" for
-liter. Due to a conflict with the "L" suffix for long literals liter much be written
-"LT" or "ℓ".
+[SI symbols](https://physics.nist.gov/cuu/Units/units.html). There is an exception for
+Liter (L). Due to a conflict with the "L" suffix for long literals liter is written with
+"LT" or "ℓ" (e.g. 5LT or 5ℓ).
 
 By default Quantities expressed as an integer (e.g. 12mm) are stored using the KTS type
 Int. Decimal qualtities use the KTS high precision Decimal type.
