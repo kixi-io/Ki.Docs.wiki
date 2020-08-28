@@ -3,7 +3,7 @@
 The Ki Type System (KTS) defines portable types used by [Ki Declarative (KD)](Ki-Data-(KD)) and other Ki
 libraries.
 
-KTS currently supports 19 literal types including data structures with type parameters:
+KTS currently supports 20 literal types including data structures with type parameters:
 
 | Type | Description | Examples | Notes |
 | ---- | ----------- | -------- | ----- |
@@ -22,6 +22,7 @@ KTS currently supports 19 literal types including data structures with type para
 | Duration | length of time |  12:74:42, 23days:05:21:23.53, 85ms | See [Duration](#Duration) |
 | Version | Version descriptor | 4.2.5, 5.2-beta, 2.8.5-alpha-2 | See [Version](#Version) |
 | Blob | Binary Data | .blob(sdf789GSfsb2+3324sf2) | Base64 encoded; See [Blob](#Blob) |
+| Quantity | An amount in Units | 23cm, 15mL, -2.5m2 | see [Quantity](#Quantity) |
 | Range\<T\> | Range for comparables | 2..5, 2.0..<3.5, 2.0<.._ | See [Range](#Range) |
 | List\<T\> | Ordered list | [1 2 3], [4, 5, 6], ['a' 'b' 'c'] | Commas optional; See [List](#List) |
 | Map<K, V> | Set of key=value pairs |  [name="Rufus" color="rust"], ['a'=1, 'c'=3] | Commas optional; See [Map](#Map) |
@@ -144,6 +145,25 @@ finally the qualifier number, if present, is compared.
 2. 5.0.0-beta-2
 3. 5.2.0-alpha
 4. 5.2.7-rc
+
+<a name="Quantity"></a>
+## Quantity
+
+A Quantity is an amount of a Unit. The Ki type system currently includes default SI units 
+for length, area, volume, mass and time (via Duration). You specify them using standard
+[SI symbols](https://physics.nist.gov/cuu/Units/units.html). The one exception is "L" for
+liter. Due to a conflict with the "L" suffix for long literals liter much be written
+"LT" or "ℓ".
+
+By default Quantities expressed as an integer (e.g. 12mm) are stored using the KTS type
+Int. Decimal qualtities use the KTS high precision Decimal type.
+
+#### Canonical Form Examples
+1. 23cm
+2. 51.4m3 or 51.4m³
+3. 97LT or 97ℓ
+4. 1000kg or 1_000kg
+5. 142.24km:d # This forces the value to be stored as a Double rather than a Decimal
 
 <a name="Range"></a>
 ## Range

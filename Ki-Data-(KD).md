@@ -185,6 +185,7 @@ KD supports 19 literal types, some of which have subtypes. They are:
 | ZonedDateTime | date & time w/ zone | 2021/12/05@05:21:23.53+03 | See [ZonedDateTime](#ZonedDateTime) |
 | Duration | length of time |  12:74:42, 23days:05:21:23.53, 85ms | See [Duration](#Duration) |
 | Version | Version descriptor | 4.2.5, 5.2-beta, 2.8.5-alpha-2 | See [Version](#Version) |
+| Quantity | An amount in Units | 23cm, 15mL, -2.5m2 | see [Quantity](#Quantity) |
 | Range | Range for comparables | 2..5, 2.0..<3.5, 2.0<.._ | See [Range](#Range) |
 | Blob | Bytes encoded in base64 | .blob(sdf789GSfsb2+3324sf2) | See [Blob](#Blob) |
 | List | Ordered list | [1 2 3], [4, 5, 6], ['a' 'b' 'c'] | Commas optional; See [List](#List) |
@@ -343,6 +344,25 @@ finally the qualifier number, if present, is compared.
 6. 5-beta1
 7. 5.2-alpha-3
 8. 5.2.7-rc-5
+
+<a name="Quantity"></a>
+## Quantity
+
+A Quantity is an amount of a Unit. The Ki type system currently includes default SI units 
+for length, area, volume, mass and time (via Duration). You specify them using standard
+[SI symbols](https://physics.nist.gov/cuu/Units/units.html). The one exception is "L" for
+liter. Due to a conflict with the "L" suffix for long literals liter much be written
+"LT" or "ℓ".
+
+By default Quantities expressed as an integer (e.g. 12mm) are stored using the KTS type
+Int. Decimal qualtities use the KTS high precision Decimal type.
+
+#### Canonical Form Examples
+1. 23cm
+2. 51.4m3 or 51.4m³
+3. 97LT or 97ℓ
+4. 1000kg or 1_000kg
+5. 142.24km:d # This forces the value to be stored as a Double rather than a Decimal
 
 <a name="Range"></a>
 ### Range
