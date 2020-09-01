@@ -169,7 +169,7 @@ An Ki identifier starts with a unicode letter, emoji or underscore (\_) followed
 
 ## Literal Types
 
-KD supports 19 literal types, some of which have subtypes. They are:
+KD supports 20 literal types, some of which have subtypes. They are:
 
 | Type | Description | Examples | Notes |
 | ---- | ----------- | -------- | ----- |

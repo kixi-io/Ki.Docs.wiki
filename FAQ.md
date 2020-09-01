@@ -101,7 +101,7 @@ Because this isn't 1990. Everything in KD is [UTF-8](https://en.wikipedia.org/wi
 
 # Q: Can I use KD with older versions of Java (pre Java 11)?
 
-KD-JVM uses new language features introduced in Java 11. The included binaries will only work with Java 11 JVM or later.
+KD-JVM uses new language features introduced in Java 11. The included binaries will only work with the Java 11 JVM or later.
 
 # Q: Can I use KD with older versions of C#?
 
@@ -109,11 +109,14 @@ KD-.NET requires C# 5.0. There are currently no plans to provide support for ear
 
 # Q: I have a question about KD. Who can help me?
 
-Please post bugs, questions and feature requests to the appropriate issues board:
+<span style="color:rgb(20,90,20)">We are happy to help! :smile:</span> Please post questions here:
+
 | Library | Description | Issues |
 | ------- | ----------- | ------ |
 | [KD](../../Ki.KD-JVM) | The KD language and library | [Message Board](../../Ki.KD-JVM/issues) |
 | [Core](../../Ki.Core-JVM) | Ki.Types &amp; utilities | [Message Board](../../Ki.Core-JVM/issues) |
+
+Bugs and feature requests can be posted directly to [Pivotal Tracker](https://www.pivotaltracker.com/n/projects/2462351).
 
 # Q: Are the KD libraries thread-safe?
 
@@ -165,7 +168,7 @@ If it is listed in the references section of the [Language Guide](https://github
 
 Additionally, KD was designed to cleanly map to and from XML. This is not true for all the languages in our references list.
 
+<a name="contribution"></a>
 # Q: I want to contribute to KD. Who do I talk to?
 
-Great! Feel free to fork KD and submit pull requests.
-
+<span style="color:rgb(20,90,20)">Great!</span> You can [start a discussion](../../Ki.Docs/issues) in the forum, post an issue or feature request to [Pivotal Tracker](https://www.pivotaltracker.com/n/projects/2462351), or submit a pull request to a [repo](https://github.com/kixi-io).
