@@ -72,7 +72,7 @@ accuracy.
 | Type | Description |
 | ---- | ----------- |
 | Date | A simple date with year/month/day |
-| LocalDateTime | A local (relative) DateTime with year/month/day@hour:minute(:second(.fractional_secong)?)? |
+| LocalDateTime | A local (relative) DateTime with year/month/day@hour:minute(:second(.fractional_second)?)? |
 | ZonedDateTime | A DateTime with a time zone (see below)|
 
 _Note: A time-of-day that isn't attached to a date can be represented by using a
@@ -99,8 +99,7 @@ The canonical representation is year/month/day. Examples:
 <a name="ZonedDateTime"></a>
 ### ZonedDateTime
 `ZonedDateTime` literals specify a date, time and zone. Zones can be specified with -Z,
--UTC, [+/-]offset, or
--[KiTZ](https://github.com/kixi-io/Ki.Docs/wiki/Ki-Time-Zone-Specification):
+-UTC, [+/-]offset, or -[KiTZ](https://github.com/kixi-io/Ki.Docs/wiki/Ki-Time-Zone-Specification):
 
     Canonical Form: yyyy/mm/dd @hh:mm(:ss(.fractional)?)?(-Z | [+/-]offset)
 
