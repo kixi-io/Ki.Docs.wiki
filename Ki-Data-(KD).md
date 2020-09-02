@@ -49,9 +49,16 @@ browserBar layout="horizontal" margin=[horizontal=4 vertical=2] {
 }
 ```
 
-KD uses the portable [Ki Type System](Ki-Types), which it shares with Ki Markup and Ki Script. In the example above the value of the "published" attribute is a date object, not a string. Ki's intuitive API is available for supported platforms.
+### Whitespace and Lines
+Newlines are significant in KD. Other whitespace is ignored. You can force a newline with a semicolon (;). You can 
+escape the end of a line with a backslash (\\) to continue the tag definition on the next line. 
 
-## Structure of a Tag
+### Ki Type System (KTS)
+KD uses the portable [Ki Type System](Ki-Types), which it shares with Ki Markup and Ki Script. In the example above the 
+value of the "published" attribute is a date object, not a string. Ki's intuitive API is available for supported 
+platforms.
+
+### Structure of a Tag
 
 The structure of a tag is:
 ```
@@ -436,13 +443,17 @@ Grids in KD are really just a list of lists made from the values of anonymous ch
 rather than a language feature.
 ```
 matrix {
-   1  2  3
-   4  5  6
-   7  8  9
+    1  2  3
+    4  5  6
+    7  8  9
 }
 
-// In Kotlin you would access the matrix as a list of rows:
+grid {
+    1  3  5
+    7  9  11
+}
 
+// In Kotlin you would access the matrix and grid as a list of rows:
 var rows = tag.getChild("matrix").childrenValues as List<List<Int>>
 ```
 > :bulb: In the future the Ki.Core library may introduce a generic grid type for use by KD.
