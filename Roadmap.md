@@ -1,4 +1,4 @@
-KD-JVM beta 1 was released on Aug 9, 2020. It is feature complete. The current plan is to release beta 2 with no known bugs by September 15, and follow with a v1 release by October 1. Beta 2 will have performance enhancements and reduce memory consumption.
+KD-JVM beta 1 was released on Aug 9, 2020. It is feature complete. The current plan is to release beta 2 with no known bugs by September 15, and follow with a v1 release by November 1.
 
 # TODO List
 _Rougly by Priority_
