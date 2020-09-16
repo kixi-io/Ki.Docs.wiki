@@ -182,11 +182,11 @@ KD supports 20 literal types, some of which have subtypes. They are:
 | ---- | ----------- | -------- | ----- |
 | String | Unicode text | "hello", "ท้องฟ้า", "대양" | See [String](#String) |
 | Char | Unicode character | 'A', 'Ж', '桜' | |
-| Int | 32 bit signed integer | 123, 424_235_412 | Optional underscores for legibility |
-| Long | 64 bit signed integer | 123L, 424_235_412L | |
-| Float | 32 bit signed float | 123.43F, 123.43f | |
-| Double | 64 bit signed float | 123.43, 123.43D, 123d, 5.421_523 | Optional underscores for legibility |
-| Decimal | 128+ bits signed float | 123.44BD, 123.44bd | See notes below<sup>*</sup> |
+| Int | 32b signed integer | 123, 424_235_412 | Optional underscores for legibility |
+| Long | 64b signed integer | 123L, 424_235_412L | |
+| Float | 32b signed float | 123.43F, 123.43f | |
+| Double | 64b signed float | 123.43, 123.43D, 123d, 5.421_523 | Optional underscores for legibility |
+| Decimal | 128b+ signed decimal | 123.44BD, 123.44bd | See notes below<sup>*</sup> |
 | Bool | boolean | true, false | |
 | URL | URL | https://www.nasa.gov, ldap://ds.example.com:389 | |
 | Date | simple date | 2005/12/05, 1592/4/8 | See [Date](#Date) |
