@@ -563,8 +563,9 @@ Swift followed by C#.
 <a name="References"></a>
 ## References
 
-#### The following languages were researched during the development of KD for the purpose of defining base types and literal formats:
-| Declarative Languages | General Purpose (for types) | 
+The following languages were researched during the development of KD for the purpose of defining base types and literal formats:
+
+| Declarative Languages | General Purpose | 
 | --------------------- | --------------------------- |
 | [XML](http://www.w3.org/XML/) | [Swift](https://swift.org/documentation/) |
 | [JSON](http://www.json.org/) | [Kotlin](https://kotlinlang.org/) |
@@ -573,4 +574,5 @@ Swift followed by C#.
 | [YAML](http://www.yaml.org/) | [Ruby](http://www.ruby-lang.org/en/) |
 | [OGML](http://wwwhome.cs.utwente.nl/~laarman/ogml/) | [TypeScript](https://www.typescriptlang.org/) |
 | [SDL](https://sdlang.org/) (KD's predecessor) | [Dart](https://dart.dev/) |
+| | [Go](https://golang.org/) |
 
