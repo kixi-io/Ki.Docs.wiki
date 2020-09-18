@@ -15,7 +15,7 @@ KTS currently supports 20 literal types including data structures with type para
 | Long | 64b signed integer | 123L, 424_235_412L | |
 | Float | 32b signed float | 123.43F, 123.43f | |
 | Double | 64b signed float | 123.43, 123.43D, 123d, 5.421_523 | Optional underscores for legibility |
-| Decimal | 128b+ signed decimal | 123.44BD, 123.44bd | See notes below<sup>*</sup> |
+| Dec | 128b+ signed decimal | 123.44BD, 123.44bd | See notes below<sup>*</sup> |
 | Bool | boolean | true, false | |
 | URL | URL | https://www.nasa.gov, ldap://ds.example.com:389 | |
 | Date | simple date | 2005/12/05, 1592/4/8 | See [Date](#Date) |
