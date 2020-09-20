@@ -1,5 +1,4 @@
 KD Schema allows you to validate the structure of a tag tree and inject default values. Here is a Customer tag with a name and a premium attribute. The premium attribute defaults to `true`.
-
 ```
 tag Customer name=String premium=true
 
@@ -9,8 +8,7 @@ Customers {
 }
 ```
 
-This is a Kotline example of how you can use this definition to validate a tag structure and inject values:
-
+This is a Kotlin example of how you can use this definition to validate a tag structure and inject values:
 ```
 var schemaTag = KD.read("""
     tag Customer name=String premium=true
