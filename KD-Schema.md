@@ -26,7 +26,7 @@ Customers {
     Customer name="Hajime" 
     Customer name="Jason" premium=false
 }
-"""
+""")
 
 schema.apply(doc)
 println(doc)
