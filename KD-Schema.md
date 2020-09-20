@@ -23,8 +23,8 @@ var schema = Schema.make(schemaTag)
 var doc = KD.read("""
 Customers {
     # The premium attribute is optional because its default value is specified.
-    Customer "Hajime" 
-    Customer "Jason" premium=false
+    Customer name="Hajime" 
+    Customer name="Jason" premium=false
 }
 """
 
