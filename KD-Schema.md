@@ -34,6 +34,9 @@ println(doc)
 
 ...the output is:
 ```
-
+Customers {
+    Customer premium=true name="Hajime"
+    Customer premium=false name="Jason"
+}
 ```
 
