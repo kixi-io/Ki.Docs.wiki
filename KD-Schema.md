@@ -14,7 +14,7 @@ var schemaTag = KD.read("""
     tag Customer name=String premium=true
 
     # A Customers tag has one or more Customer children
-    tag Customers {
+    @Root tag Customers {
         Customer 0.._
     }
 """)
