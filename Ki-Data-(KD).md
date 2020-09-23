@@ -13,11 +13,11 @@ dates, times, durations, quantities with units, and ranges.
 
 **KD Tag**
 
-![Anatomy of a Tag](https://github.com/kixi-io/Ki.Docs/blob/master/KD_Diagram.png)
+![Anatomy of a Tag](../blob/master/KD_Diagram.png)
 
 **Examples**
 
-![Anatomy of a Tag](https://github.com/kixi-io/Ki.Docs/blob/master/KD_Intellij_Plugin.png)
+![Anatomy of a Tag](../blob/master/KD_Intellij_Plugin.png)
 
 ```
 @Personal // I'm an annotation
