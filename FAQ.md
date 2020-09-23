@@ -22,15 +22,18 @@ value. Range\<Version\> is a Ki (KD's base library) type ported by all compliant
 a Ki Range type or map to a suitable existing type if one is available. 
 
 Additional advantages include:
-1. XML-style namespaces
-2. Higher level types such as Range, Date, LocalDateTime, ZonedDateTime, Duration, Version, List and Map using portable Ki types
-3. Support for Quantities with SI Units of Measure
-4. Stronger validation: The parser maps literals to 20 types, each with their own validators.
-5. Higher precision numbers: Ki's Decimal type is 128 bits. This is often necessary in financial and scientific domains.
+1. Higher order portable types such as Range, Date, LocalDateTime, ZonedDateTime, Duration, Version, List and Map
+2. A [modern type system](ki-types) with support for nullable and non-nullable types, generics and validators
+3. Sophisticated, easy to use [schema](kd-schema)
+4. Support for [Quantities](Ki-Data-(KD)) with SI Units of Measure
+5. Stronger validation: The parser maps literals to 20 types, each with their own validators.
+6. Higher precision numbers: Ki's Decimal type is 128 bits. This is often necessary in financial and scientific domains.
+7. XML-style namespaces
 
 # Q: Is KD a replacement for XML?
 
-No. XML is an excellent format for marking up documents, describing metadata, mixing tags in free form text, and many other applications.
+No. XML is an excellent format for marking up documents, describing metadata, mixing tags in free form text, and many
+other applications.
 
 XML is also commonly used for properties files, configuration files, and object serialization. For these purposes, KD offers a terser and more perspicuous syntax. KD is type aware and allows data structures such as ranges, lists, maps, trees and grids to be easily represented.
 
@@ -56,19 +59,18 @@ Lets look at a snippet from a configuration file represented in both languages.
 The KD equivalent is shorter, more readable, and type aware:
 
 ``` 
-paths "prog.src" {
-    "${src.dir}" "${res.dir}" "${external.src.dir}"  
-}
+path prog.src elements=["${src.dir}" "${res.dir}" "${external.src.dir}"]
 
-target "prog.tests" depends="prog.build" echo=on {
-    java "-d" "${basedir}/test" "org.ikayzo.sdl.PackageTests" failonerror=true \
-        dir="${basedir}/test" fork=true
+target prog.tests depends=prog.build echo=true {
+    java org.ikayzo.sdl.PackageTests failonerror=true dir="${basedir}/test" fork=true \
+        args=["-d" "${basedir}/test"]
 }
 ```
 
 # Q: Why doesn't KD use ISO standards for types such as date/time and duration?
 
-Because clarity and readability (by humans and computers) is a design goal. Here is a comparison:
+It does. Because clarity and readability (by humans and computers) is a design goal, KD
+has its own format, but it also supports ISO-8601 representations.
 
 ## Zoned Date/Time
 

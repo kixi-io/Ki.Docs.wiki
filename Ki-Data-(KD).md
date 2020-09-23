@@ -6,10 +6,10 @@ grids. Although XML is an excellent format for marking up documents and embeddin
 cumbersome for expressing basic data structures. KD is designed to be readable at a glance. See the [FAQ](FAQ) for a
 comparison of KD to other declarative languages. 
 
-KD is ideal for uses ranging from build files and object serialization to UI layouts and automation scripts. Its [rich
-types](Ki-Types), support for quantities with SI units, and high precision scalars make it well suited for apps in areas
-such as finance and STEM. In addition to data structures, KD provides portable higher order types for URLs, versions,
-dates, times, durations, quantities with units, and ranges. 
+KD is ideal for uses ranging from build files and object serialization to UI layouts and automation scripts. Its
+[modern type system](Ki-Types), [schema](kd-schema), support for [quantities with SI units](#Quantity), and high 
+precision decimal type make it well suited for apps in areas such as finance and STEM. In addition to data structures,  
+KD provides portable higher order types for URLs, versions, dates, times, durations, quantities with units, and ranges. 
 
 **KD Tag**
 
