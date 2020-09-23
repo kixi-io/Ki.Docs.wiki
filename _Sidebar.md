@@ -3,7 +3,7 @@
 [KD Docs](https://github.com/kixi-io/Ki.Docs/wiki/Ki-Data-(KD))<br/>
 [FAQ](https://github.com/kixi-io/Ki.Docs/wiki/FAQ)<br/>
 [Ki Types](https://github.com/kixi-io/Ki.Docs/wiki/Ki-Types)<br/>
-[KD Schema](https://github.com/kixi-io/Ki.Docs/wiki/Ki-Schema)<br/>
+[KD Schema](https://github.com/kixi-io/Ki.Docs/wiki/KD-Schema)<br/>
 [KiTZ Time Zones](https://github.com/kixi-io/Ki.Docs/wiki/Ki-Time-Zone-Specification)<br/>
 [Roadmap](https://github.com/kixi-io/Ki.Docs/wiki/Roadmap)<br/>
 <br/>
