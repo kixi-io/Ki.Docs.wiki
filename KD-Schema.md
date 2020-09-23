@@ -116,7 +116,7 @@ tag Potions collection="General" {
 ```
 
 ## Tag Behavior Attributes
-A tag may have any number of values (similar to varargs in many languages) by adding
+A tag's schema may allow any number of values (similar to varargs in many languages) by adding
 the attribute `kd:varVals=Type`
 
 **Example**
