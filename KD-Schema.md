@@ -1,6 +1,6 @@
 ![KD Schema Diagram](https://github.com/kixi-io/Ki.Docs/blob/master/KD_Schema_Diagram.png)
 
-##Introduction
+## Introduction
 KD Schema allows you to validate the structure of a tag tree and inject default values. This is a Customer `tag` with a
 `name` and `premium` attribute. The premium attribute defaults to `true`.
 ```
@@ -43,7 +43,7 @@ Customers {
     Customer premium=false name="Jason"
 }
 ```
-##Types & Unit Axes
+## Types & Unit Axes
 KD Schema allows you to constrain a type by providing a [KTS Type](Ki-Types), SI Unit Axis or default value. For default
 values the type is inferred.
 
@@ -79,7 +79,7 @@ board size=Range.Length
 board size=5cm..20cm
 ```
 
-##Matchers & Default Types
+## Matchers & Default Types
 Matchers allow you to put more specific constraints on a value or attribute. Matchers can be regular expressions,
 a list of options or a range of values (including SI units). They can also include a default value, which makes them
 optional.
@@ -100,7 +100,7 @@ tag Widget name=[regex=".* widget"] color=[options=[red, green, blue] default=re
                size=[range=5..10 default=7]
 ```
 
-##Child Tags
+## Child Tags
 KD schema allows you to easily specify which child types a tag can contain, and how
 many. Child tags need to be specified above the parent tag. The root of the tag hierarchy
 is marked with the @Root annotation.
