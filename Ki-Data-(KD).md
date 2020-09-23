@@ -388,7 +388,9 @@ Int, Long, Double or Float.
 2. 51.4m3 or 51.4m³
 3. 97LT or 97ℓ
 4. 1000kg or 1_000kg
-5. 142.24km:d # This forces the value to be stored as a Double rather than a Decimal
+5. 142.24km:d # This forces the value to be stored as a Double rather than a Dec
+
+*Other derived axes are likely to be added in future versions.*
 
 <a name="Range"></a>
 ### Range

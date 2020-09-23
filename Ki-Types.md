@@ -179,6 +179,8 @@ A Quantity is an amount of a Unit. KD supports all SI base axes and several popu
 3. Speed
 4. Density
 
+*Other derived axes are likely to be added in future versions.*
+
 You specify them using standard
 [SI symbols](https://physics.nist.gov/cuu/Units/units.html). There is an exception for
 Liter (L). Due to a conflict with the "L" suffix for long literals, liter is written with
