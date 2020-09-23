@@ -376,8 +376,9 @@ Int. Decimal qualtities use the KTS high precision Decimal type.
 <a name="Range"></a>
 ### Range
 
-Ranges can be created for all KTS types (numbers, chars, Strings, etc.) They can be inclusive or exclusive on either
-side. They can also be open on either side. Here are some examples:
+Ranges can be created for all comparable KTS types (numbers, chars, Strings, etc.) They
+can be inclusive or exclusive on either side. They can also be open on either side. Here
+are some examples:
 
 | Example              | Description                                                 |
 | -------------------- | ----------------------------------------------------------- |
