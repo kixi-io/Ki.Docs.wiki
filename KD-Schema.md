@@ -1,6 +1,8 @@
 ![KD Schema Diagram](https://github.com/kixi-io/Ki.Docs/blob/master/KD_Schema_Diagram.png)
 
-KD Schema allows you to validate the structure of a tag tree and inject default values. Here is a Customer tag with a name and premium attribute. The premium attribute defaults to `true`.
+##Introduction
+KD Schema allows you to validate the structure of a tag tree and inject default values. This is a Customer `tag` with a
+`name` and `premium` attribute. The premium attribute defaults to `true`.
 ```
 tag Customer name=String premium=true
 
@@ -10,7 +12,7 @@ Customers {
 }
 ```
 
-This is a Kotlin example of how you can use this definition to validate a tag structure and inject values:
+This is a Kotlin example demonstrating how to validate a tag structure and inject values:
 ```
 var schemaTag = KD.read("""
     tag Customer name=String premium=true
@@ -41,4 +43,76 @@ Customers {
     Customer premium=false name="Jason"
 }
 ```
+##Types & Unit Axes
+KD Schema allows you to constrain a type by providing a [KTS Type](Ki-Types), SI Unit Axis or default value. For default
+values the type is inferred.
+
+**Examples**
+```
+# The insect attribute is required, and must be a Bool
+tag Bug insect=Boolean
+
+# The insect attribute is required, and must be a Bool or nil
+tag Bug insect=Boolean_N
+
+# The insect attribute is optional, and defaults to true
+tag Bug insect=true
+```
+
+You can specify type parameters for Ranges, Lists and Maps.
+
+**Examples**
+```
+# The attribute names is a List<String>
+tag Group names=[String]
+
+# The attribute players is a Map<String, Int> (name, score)
+tag Game players=[String, Int]
+
+# The size is a range of Ints
+board size=Range.Int
+
+# The size is a range of SI unit axis Length
+board size=Range.Length
+
+# The size is a range of SI unit axis Length from 5cm to 20cm
+board size=5cm..20cm
+```
+
+##Matchers & Default Types
+Matchers allow you to put more specific constraints on a value or attribute. Matchers can be regular expressions,
+a list of options or a range of values (including SI units). They can also include a default value, which makes them
+optional.
+
+**Examples**
+```
+# name must end with "widget"
+tag Widget name=[regex=".* widget"]
+
+# color must be red, green or blue (default=red, String type is inferred)
+tag Widget color=[options=[red, green, blue] default=red]
+
+# size must be 5cm to 10cm (inclusive). There is no default, so the attribute is required.
+tag Widget size=[range=5cm..10cm]
+
+# Widget tag with a name Regex and options for color and size
+tag Widget name=[regex=".* widget"] color=[options=[red, green, blue] default=red] \
+               size=[range=5..10 default=7]
+```
+
+##Child Tags
+KD schema allows you to easily specify which child types a tag can contain, and how
+many. Child tags need to be specified above the parent tag. The root of the tag hierarchy
+is marked with the @Root annotation.
+
+**Example**
+```
+tag Potion color=String amount=Volume
+
+@Root
+tag Potions collection="General" {
+  Potion 1..0 # Must contain 1 or more Potion tags
+}
+```
+
 
