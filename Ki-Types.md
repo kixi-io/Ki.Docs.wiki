@@ -1,7 +1,8 @@
 ## Introduction
 
-The Ki Type System (KTS) defines portable types used by [Ki Declarative (KD)](Ki-Data-(KD)) and other Ki
-libraries.
+The Ki Type System (KTS) defines portable types used by [Ki Declarative (KD)](Ki-Data-(KD)), including
+[KD Schema](KD-Schema), and other Ki libraries. It is a modern type system with nullable and non-nullable types,
+generics and units of measure. KTS was modeled after type systems in languages such as Kotlin, Swift and C#.
 
 KTS currently supports 20 literal types including data structures with type parameters:
 
