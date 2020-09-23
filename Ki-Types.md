@@ -162,21 +162,38 @@ finally the qualifier number, if present, is compared.
 <a name="Quantity"></a>
 ## Quantity
 
-A Quantity is an amount of a Unit. The Ki type system currently includes default SI units 
-for length, area, volume, mass and time (via Duration). You specify them using standard
+A Quantity is an amount of a Unit. KD supports all SI base axes and several popular derived axes:
+
+**SI Base Axes**
+1. Time (via Duration)
+2. Length 
+3. Mass
+4. Temperature (Celsius &amp; Kelvin)
+5. SubstanceAmount
+6. Current
+7. Luminosity
+
+**SI Derived Axes**
+1. Area
+2. Volume
+3. Speed
+4. Density
+
+You specify them using standard
 [SI symbols](https://physics.nist.gov/cuu/Units/units.html). There is an exception for
-Liter (L). Due to a conflict with the "L" suffix for long literals liter is written with
+Liter (L). Due to a conflict with the "L" suffix for long literals, liter is written with
 "LT" or "ℓ" (e.g. 5LT or 5ℓ).
 
-By default Quantities expressed as an integer (e.g. 12mm) are stored using the KTS type
-Int. Decimal qualtities use the KTS high precision Decimal type.
+By default Quantities use the high precision Dec type for their value. You can override
+this behavior by adding a :i, :L, :d or :f suffix after the unit type for
+Int, Long, Double or Float.
 
 #### Canonical Form Examples
 1. 23cm
 2. 51.4m3 or 51.4m³
 3. 97LT or 97ℓ
 4. 1000kg or 1_000kg
-5. 142.24km:d # This forces the value to be stored as a Double rather than a Decimal
+5. 142.24km:d # This forces the value to be stored as a Double rather than a Dec
 
 <a name="Range"></a>
 ## Range
