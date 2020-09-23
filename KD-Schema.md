@@ -1,3 +1,5 @@
+![KD Schema Diagram](https://github.com/kixi-io/Ki.Docs/blob/master/KD_Schema_Diagram.png)
+
 KD Schema allows you to validate the structure of a tag tree and inject default values. Here is a Customer tag with a name and premium attribute. The premium attribute defaults to `true`.
 ```
 tag Customer name=String premium=true
