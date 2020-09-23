@@ -374,6 +374,8 @@ A Quantity is an amount of a Unit. KD supports all SI base axes and several popu
 3. Speed
 4. Density
 
+*Other derived axes are likely to be added in future versions.*
+
 You specify them using standard
 [SI symbols](https://physics.nist.gov/cuu/Units/units.html). There is an exception for
 Liter (L). Due to a conflict with the "L" suffix for long literals, liter is written with
@@ -389,8 +391,6 @@ Int, Long, Double or Float.
 3. 97LT or 97ℓ
 4. 1000kg or 1_000kg
 5. 142.24km:d # This forces the value to be stored as a Double rather than a Dec
-
-*Other derived axes are likely to be added in future versions.*
 
 <a name="Range"></a>
 ### Range
