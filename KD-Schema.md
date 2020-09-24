@@ -1,8 +1,9 @@
 ![KD Schema Diagram](https://github.com/kixi-io/Ki.Docs/blob/master/KD_Schema_Diagram.png)
 
 ## Introduction
-KD Schema (KDS) is simple to express and easy to use. Here is a Kotlin example of defining a schema and applying it to a
-document in three lines:
+KD Schema (KDS) defines KD document structures. It is simple to express and easy to
+use. Here is a Kotlin example of defining a schema and applying it to a document in three
+lines:
 ```
 val schema = Schema.make(KD.read("tag Insect name=String flying=Bool"))
 val document = KD.read("""Insect name="ant" flying=false""")
@@ -13,8 +14,9 @@ KDS is expressive. This is schema for a tag with a list of SI length
 measurements: `tag Lengths [Length]`, which matches `Lengths [8mm 12cm 1m]` but not 
 `Lengths [2mg 4mg]`
 
-KDS allows you to validate the structure of a tag tree and inject default values. This is a Customer `tag` with a
-`name` and `premium` attribute. The premium attribute defaults to `true`.
+KDS allows you to validate the structure of a tag tree and inject default values. This is
+a Customer `tag` with a `name` and `premium` attribute. The premium attribute defaults
+to `true`.
 ```
 tag Customer name=String premium=true
 
@@ -56,8 +58,8 @@ Customers {
 }
 ```
 ## Types & Unit Axes
-KD Schema allows you to constrain a type by providing a [KTS Type](Ki-Types), SI Unit Axis or default value. For default
-values the type is inferred.
+KD Schema allows you to constrain a type by providing a [KTS Type](Ki-Types), SI Unit Axis
+or default value. For default values the type is inferred.
 
 **Examples**
 ```
@@ -92,9 +94,9 @@ board size=5cm..20cm
 ```
 
 ## Matchers & Default Types
-Matchers allow you to put more specific constraints on a value or attribute. Matchers can be regular expressions,
-a list of options or a range of values (including SI units). They can also include a default value, which makes them
-optional.
+Matchers allow you to put more specific constraints on a value or attribute. Matchers can
+be regular expressions, a list of options or a range of values (including SI units). They
+can also include a default value, which makes them optional.
 
 **Examples**
 ```
@@ -128,8 +130,8 @@ tag Potions collection="General" {
 ```
 
 ## Tag Behavior Attributes
-A tag's schema may allow any number of values (similar to varargs in many languages) by adding
-the attribute `kd:varVals=Type`
+A tag's schema may allow any number of values (similar to varargs in many languages) by
+adding the attribute `kd:varVals=Type`
 
 **Example**
 
