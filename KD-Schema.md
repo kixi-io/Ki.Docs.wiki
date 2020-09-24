@@ -1,7 +1,19 @@
 ![KD Schema Diagram](https://github.com/kixi-io/Ki.Docs/blob/master/KD_Schema_Diagram.png)
 
 ## Introduction
-KD Schema allows you to validate the structure of a tag tree and inject default values. This is a Customer `tag` with a
+KD Schema (KDS) is simple to express and easy to use. Here is a Kotlin example of defining a schema and applying it to a
+document in three lines:
+```
+val schema = Schema.make(KD.read("tag Insect name=String flying=Bool"))
+val document = KD.read("""Insect name="ant" flying=false""")
+schema.apply(document) // Throws an error if attributes are missing or types are wrong
+```
+
+KDS is expressive. This is schema for a tag with a list of SI length
+measurements: `tag Lengths [Length]`, which matches `Lengths [8mm 12cm 1m]` but not 
+`Lengths [2mg 4mg]`
+
+KDS allows you to validate the structure of a tag tree and inject default values. This is a Customer `tag` with a
 `name` and `premium` attribute. The premium attribute defaults to `true`.
 ```
 tag Customer name=String premium=true
