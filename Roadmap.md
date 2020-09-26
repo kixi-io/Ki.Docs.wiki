@@ -4,7 +4,7 @@ shortly.
 # TODO List
 _Rougly by Priority_
 1. KD-Python (started)
-2. IDE support for IntelliJ IDEA
+2. IDE support for IntelliJ IDEA (started)
 3. IDE support for Visual Sudio Code
 4. KD-Swift
 5. IDE support for Xcode
