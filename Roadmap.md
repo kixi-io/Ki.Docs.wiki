@@ -3,9 +3,11 @@ shortly.
 
 # TODO List
 _Rougly by Priority_
-1. IDE support for IntelliJ IDEA
-2. IDE support for Visual Sudio Code
-3. KD-Swift
-4. IDE support for Xcode
-5. KD-.NET
-6. IDE support for Visual Studio
+1. KD-Python (started)
+2. IDE support for IntelliJ IDEA
+3. IDE support for Visual Sudio Code
+4. KD-Swift
+5. IDE support for Xcode
+6. KD-.NET
+7. IDE support for Visual Studio
+8. KD-TypeScript
