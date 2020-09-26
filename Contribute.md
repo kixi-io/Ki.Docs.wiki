@@ -2,7 +2,7 @@ There are many ways to contribute to the KD project, ranging from working on doc
 and writing unit tests to implementing KD for a new language / platform:
 
 * File issues and feature requests in our [issue and feature tracker](https://www.pivotaltracker.com/n/projects/2462351)
-* Fix issues in our [issue and feature tracker](https://www.pivotaltracker.com/n/projects/2462351)
+* [Fix issues](https://www.pivotaltracker.com/n/projects/2462351)
 * Write or edit documentation
 * Contribute [unit tests](https://github.com/kixi-io/Ki.KD-JVM/tree/master/src/test/kotlin/io/kixi/kd)
 * Submit a pull request
