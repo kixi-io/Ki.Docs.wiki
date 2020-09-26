@@ -1,3 +1,1 @@
-## Contributing to KD
-
 TODO
