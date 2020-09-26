@@ -56,7 +56,7 @@ Lets look at a snippet from a configuration file represented in both languages.
 </target>
 ```
 **KD**
-The KD equivalent is shorter, more readable, and type aware:
+The KD equivalent is shorter, more readable, and type-aware:
 
 ``` 
 path prog.src elements=["${src.dir}" "${res.dir}" "${external.src.dir}"]

@@ -1,4 +1,5 @@
-KD-JVM beta 1 was released on Aug 9, 2020. It is feature complete. The current plan is to release beta 2 with no known bugs by September 15, and follow with a v1 release by November 1.
+KD-JVM beta 1 was released on Aug 9, 2020. It is feature complete. Beta 2, which includes KD Schema, will be released
+shortly.
 
 # TODO List
 _Rougly by Priority_
@@ -8,4 +9,3 @@ _Rougly by Priority_
 4. IDE support for Xcode
 5. KD-.NET
 6. IDE support for Visual Studio
-7. KD Schema
