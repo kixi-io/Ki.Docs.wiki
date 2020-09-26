@@ -6,7 +6,7 @@ and writing unit tests to implementing KD for a new language / platform:
 * Write or edit documentation
 * Contribute [unit tests](https://github.com/kixi-io/Ki.KD-JVM/tree/master/src/test/kotlin/io/kixi/kd)
 * Submit a pull request
-* Port KD to a new language / platform.
+* Port KD to a new language / platform
 
 ## Implementations
 [KD-JVM](https://github.com/kixi-io/Ki.KD-JVM) (Kotlin, Java, Scala, etc.) is feature
