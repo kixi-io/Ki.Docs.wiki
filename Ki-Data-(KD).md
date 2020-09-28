@@ -50,8 +50,8 @@ browserBar layout="horizontal" margin=[horizontal=4 vertical=2] {
 ```
 
 ### Whitespace and Lines
-Newlines are significant in KD. Other whitespace is ignored. You can force a newline with a semicolon (;). You can 
-escape the end of a line with a backslash (\\) to continue the tag definition on the next line. 
+Newlines are significant in KD. Other whitespace is ignored. You can force a newline with a semicolon (;) and 
+escape the end of a line with a backslash (\\) to continue the tag definition on the next line.
 
 ### Ki Type System (KTS)
 KD uses the portable [Ki Type System](Ki-Types), which it shares with Ki Markup and Ki Script. In the example above the 
