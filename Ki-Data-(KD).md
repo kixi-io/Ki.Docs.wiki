@@ -134,7 +134,7 @@ Tags can be listed separated by semicolons on the same line:
 ```
     tag1; tag2 "a value"; tag3 name="foo"
 ```
-
+<a name="Anon"></a>
 ## Anonymous Tags
 
 Tags with no name are known as anonymous tags. They are automatically assigned the empty string ("") as their name.
