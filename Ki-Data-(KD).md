@@ -576,9 +576,9 @@ Because of its terse syntax and type inference capabilities, KD is ideally suite
 * UI Layouts (forms, etc.)
 * Log files (formatting and parsing)
 
-KD was designed to be language agnostic. Currently the [JVM implementation](Ki.KD-JVM) is in beta 2. It is written in Kotlin with
+KD was designed to be language agnostic. Currently the [JVM implementation](../../Ki.KD-JVM) is in beta 2. It is written in Kotlin with
 annotations that make it easy to access in Java and other JVM languages such as Scala and JRuby. The [Swift
-implementation](Ki.KD-Swift) is in alpha and
+implementation](../../Ki.KD-Swift) is in alpha and
 preliminary work has begun on Python and Javascript.
 
 <a name="References"></a>
