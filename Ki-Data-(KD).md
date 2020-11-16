@@ -176,7 +176,7 @@ An Ki identifier starts with a unicode letter, emoji or underscore (\_) followed
 
 ## Literal Types
 
-KD supports 20 literal types, some of which have subtypes. They are:
+KD supports 21 literal types, some of which have subtypes. They are:
 
 | Type | Description | Examples | Notes |
 | ---- | ----------- | -------- | ----- |
@@ -199,6 +199,7 @@ KD supports 20 literal types, some of which have subtypes. They are:
 | Range\<T\> | Range for comparables | 2..5, 2.0..<3.5, 2.0<.._ | See [Range](#Range) |
 | List\<T\> | Ordered list | [1 2 3], [4, 5, 6], ['a' 'b' 'c'] | Commas optional; See [List](#List) |
 | Map\<K, V\>  | Set of key=value pairs |  [name="Rufus" color="rust"], ['a'=1, 'c'=3] | Commas optional; See [Map](#Map) |
+| Call | Function call | rgb(120, 140, 20, alpha=.5) | Commas optional; See [Call](#Call) | 
 | nil | Absence of a value | nil, null | |
 
 _<sup>*</sup>For platforms that do not support this level of precision, decimal should resolve to the most precise
@@ -456,6 +457,14 @@ KD maps are written in square brackets with entry pairs separated by `=`. Exampl
 * `[Spanish="hola", Fijian="Bula"] # Keys using naked (quoteless) strings`
 * `[Spanish="hola" Fijian="Bula"] # Commas are optional.`
 * `['a'="Ant", 'b'="Bird"] # Keys and values can be any KD type, including Lists and Maps.`
+
+<a name="Call"></a>
+### Call
+
+KD `Call`s are data representations of a function invocation. Examples:
+* `rgb(200, 100, 120)`
+* `rgb(200 100 120) # Commas are optional.`
+* `rgb(200, 100, 120, alpha=.5) # positional and named parameters`
 
 <a name="Grid"></a>
 ### Grid

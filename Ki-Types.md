@@ -4,7 +4,7 @@ The Ki Type System (KTS) defines portable types used by [Ki Declarative (KD)](Ki
 [KD Schema](KD-Schema), and other Ki libraries. It is a modern type system with nullable and non-nullable types,
 generics and units of measure. KTS was modeled after type systems in languages such as Kotlin, Swift and C#.
 
-KTS currently supports 20 literal types including data structures with type parameters:
+KTS currently supports 21 literal types including data structures with type parameters:
 
 ### Base Types
 
@@ -29,6 +29,7 @@ KTS currently supports 20 literal types including data structures with type para
 | Range\<T\> | Range for comparables | 2..5, 2.0..<3.5, 2.0<.._ | See [Range](#Range) |
 | List\<T\> | Ordered list | [1 2 3], [4, 5, 6], ['a' 'b' 'c'] | Commas optional; See [List](#List) |
 | Map\<K, V\> | Set of key=value pairs |  [name="Rufus" color="rust"], ['a'=1, 'c'=3] | Commas optional; See [Map](#Map) |
+| Call | Function call | rgb(120, 140, 20, alpha=.5) | Commas optional; See [Call](#Call) | 
 | nil | Absence of a value | nil, null | |
 
 _<sup>*</sup>For platforms that do not support this level of precision, decimal should
@@ -238,4 +239,11 @@ A KTS `Map` is an unordered dictionary of key-value pairs. Maps can by typed (e.
 `Map<String, Int>`)
 
     Canonical Form: [key1=val1, key2=val2, key3=val3]
+    
+<a name="Call"></a>
+### Call
+
+A KTS `Call` is a data representation of a function call (invocation). Calls have positional and named parameters.
+
+    Canonical Form: rgb(200, 120, 100, alpha=.5)
     
