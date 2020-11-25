@@ -182,7 +182,7 @@ KD supports 21 literal types, some of which have subtypes. They are:
 | ---- | ----------- | -------- | ----- |
 | String | Unicode text | "hello", "ท้องฟ้า", "대양" | See [String](#String) |
 | Char | Unicode character | 'A', 'Ж', '桜' | |
-| Int | 32b signed integer | 123, 424_235_412 | Optional underscores for legibility |
+| Int | 32b signed integer | 123, 424_235_412, 0xFF | Optional underscores for legibility |
 | Long | 64b signed integer | 123L, 424_235_412L | |
 | Float | 32b signed float | 123.43F, 123.43f | |
 | Double | 64b signed float | 123.43, 123.43D, 123d, 5.421_523 | Optional underscores for legibility |
