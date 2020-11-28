@@ -461,7 +461,7 @@ KD maps are written in square brackets with entry pairs separated by `=`. Exampl
 <a name="Call"></a>
 ### Call
 
-KD `Call`s are data representations of a function invocation. Examples:
+A KD `Call` is a data representations of a function invocation. Examples:
 * `rgb(200, 100, 120)`
 * `rgb(200 100 120) # Commas are optional.`
 * `rgb(200, 100, 120, alpha=.5) # positional and named parameters`
