@@ -82,6 +82,8 @@ _Note: A time-of-day that isn't attached to a date can be represented by using a
 
 <a name="Date"></a>
 ### Date
+A Ki `Date` type is a calendar date with a year, month and day (no time component).
+
 The canonical representation is year/month/day. Examples:
 * 2005/12/05
 * 2020/09/18
