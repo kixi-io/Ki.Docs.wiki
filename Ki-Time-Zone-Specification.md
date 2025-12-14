@@ -97,6 +97,7 @@ The KiTZ spec does not capture historical time zones existing before January 1, 
 | SE/CEST | Sweden | +2 |
 | CH/CET  | Switzerland | +1 |
 | CH/CEST | Switzerland | +2 |
+| TH/ICT  | Thailand | +7 |
 | TR/FET  | Turkey | +3 |
 | UA/EET  | Ukraine | +2 |
 | UA/EEST | Ukraine | +3 |
