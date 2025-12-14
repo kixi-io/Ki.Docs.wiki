@@ -116,6 +116,8 @@ The KiTZ spec does not capture historical time zones existing before January 1, 
 | US/PST  | United States | -8 |
 | US/PDT  | United States | -7 |
 | US/SST  | United States | -11 |
+| UY/UYT  | Uruguay | -3 |
+| VN/ICT  | Vietnam | +7 |
 
 
 
