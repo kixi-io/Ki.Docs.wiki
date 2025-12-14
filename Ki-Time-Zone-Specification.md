@@ -60,6 +60,7 @@ The KiTZ spec does not capture historical time zones existing before January 1, 
 | IT/CEST | Italy | +2 |
 | JP/JST  | Japan | +9 |
 | KE/EAT  | Kenya | +3 |
+| LU/CET | Luxembourg | +1 |
 | MX/CST  | Mexico | -6 |
 | MX/CDT  | Mexico | -5 |
 | MX/EST  | Mexico | -5 |
