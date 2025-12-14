@@ -228,14 +228,14 @@ A KTS `Blob` is a byte array, normally represented as a byte array or encoded wi
     Canonical Form: .blob(base64_chars)
 
 <a name="List"></a>
-### List
+## List
 
 A KTS `List` is an ordered list of KTS `Object`s. Lists can be typed (e.g. `List<Int>`).
 
     Canonical Form: [obj1, obj2, obj3]
 
 <a name="Map"></a>
-### Map
+## Map
 
 A KTS `Map` is an unordered dictionary of key-value pairs. Maps can by typed (e.g. 
 `Map<String, Int>`)
@@ -243,7 +243,7 @@ A KTS `Map` is an unordered dictionary of key-value pairs. Maps can by typed (e.
     Canonical Form: [key1=val1, key2=val2, key3=val3]
     
 <a name="Call"></a>
-### Call
+##  Call
 
 A KTS `Call` is a data representation of a function call (invocation). Calls have positional and named parameters.
 
