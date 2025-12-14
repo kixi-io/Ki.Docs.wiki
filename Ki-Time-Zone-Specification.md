@@ -120,7 +120,7 @@ The KiTZ spec does not capture historical time zones existing before January 1, 
 | US/PDT  | United States | -7 |
 | US/SST  | United States | -11 |
 | UY/UYT  | Uruguay | -3 |
-| VE/VEN  | Venezuela | -4 |
+| VE/VET  | Venezuela | -4 |
 | VN/ICT  | Vietnam | +7 |
 
 
