@@ -54,6 +54,8 @@ The KiTZ spec does not capture historical time zones existing before January 1, 
 | IR/IRDT | Iran | +4:30 |
 | IQ/AST  | Iraq | +3 |
 | IE/IST  | Ireland | +1 |
+| IL/IST  | Israel | +2 |
+| IL/IDT  | Israel | +3 |
 | IT/CET  | Italy | +1 |
 | IT/CEST | Italy | +2 |
 | JP/JST  | Japan | +9 |
