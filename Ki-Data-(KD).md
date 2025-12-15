@@ -192,7 +192,8 @@ KD supports 22 literal types, some of which have subtypes. They are:
 | URL | URL | https://www.nasa.gov, ldap://ds.example.com:389 | |
 | Date | simple date | 2005/12/05, 1592/4/8 | See [Date](#Date) |
 | LocalDateTime | local date & time | 2021/12/05@05:21:23.53 | See [LocalDateTime](#LocalDateTime) |
-| ZonedDateTime | date & time w/ zone | 2021/12/05@05:21:23.53+03 | See [ZonedDateTime](#ZonedDateTime) |
+| ZonedDateTime | DateTime w/ zone | 2021/12/05@05:21:23.53+03 | See [ZonedDateTime](#ZonedDateTime) |
+| KiTZDateTime | DateTime w/ zone name | 2021/12/05@05:21:23.53-US/PST | See [KiTZDateTime](#KiTZDateTime) |
 | Duration | length of time |  12:74:42, 23days:05:21:23.53, 85ms | See [Duration](#Duration) |
 | Version | Version descriptor | 4.2.5, 5.2-beta, 2.8.5-alpha-2 | See [Version](#Version) |
 | Blob | Bytes encoded in base64 | .blob(sdf789GSfsb2+3324sf2) | See [Blob](#Blob) |
@@ -293,6 +294,19 @@ ZonedDateTime literals specify a date, time and zone. Zones can be specified wit
 | 2005/12/05@05:21:23.532+2 | UTC+02 offset |
 | 2005/12/05@05:21:23.532-2 | UTC-02 offset |
 | 2005/12/5@05:21:23.532+2:30 | UTC+02:30 offset |
+
+<a name="KiTZDateTime"></a>
+#### KiTZDateTime
+KiTZDateTime literals specify a date, time and KiTZ (named time zone). Zones can be specified with -[KiTZ](https://github.com/kixi-io/Ki.Docs/wiki/Ki-Time-Zone-Specification):
+
+    Format: yyyy/mm/dd @hh:mm(:ss(.fractional)?)-KiTZ
+
+| Example  | Description |
+| ------------- | ------------- |
+| 2005/12/05@05:21:23.532-JP/JST | Ki Time Zone (KiTZ) `JP/JST`: Japan Standard Time  |
+| 2005/12/05@05:21:23.532-US/PST | Ki Time Zone (KiTZ) `US/PST`: US Pacific Standard Time  |
+| 2005/12/05@05:21:23.532-DE/CET | Ki Time Zone (KiTZ) `DE/CET`: Germany Central European Time |
+
 
 ##### Ki Time Zone (KiTZ)
 
