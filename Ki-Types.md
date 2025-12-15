@@ -69,14 +69,15 @@ Strings support the following escape characters:
 
 <a name="DateTime"></a>
 ## DateTime Literals
-KTS supports three DateTime types. `LocalDateTime` and `ZonedDateTime` provide nanosecond
+KTS supports three DateTime types. `LocalDateTime`, `ZonedDateTime` and `KiTZDateTime` provide nanosecond
 accuracy.
 
 | Type | Description |
 | ---- | ----------- |
 | Date | A simple date with year/month/day |
 | LocalDateTime | A local (relative) DateTime with year/month/day@hour:minute(:second(.fractional_second)?)? |
-| ZonedDateTime | A DateTime with a time zone (see below)|
+| ZonedDateTime | A DateTime with a time zone offset (see below)|
+| KiTZDateTime | A DateTime with a named time zone (see below)|
 
 _Note: A time-of-day that isn't attached to a date can be represented by using a
 [Duration](#Duration) treated as an offset from midnight._
