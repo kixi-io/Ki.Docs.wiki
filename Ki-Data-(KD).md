@@ -9,7 +9,8 @@ comparison of KD to other declarative languages.
 KD is ideal for uses ranging from build files and object serialization to UI layouts and automation scripts. Its
 [modern type system](Ki-Types), [schema](kd-schema), support for [quantities with SI units](#Quantity), and high 
 precision decimal type make it well suited for apps in areas such as finance and STEM. In addition to data structures, KD
-provides portable higher order types for URLs, versions, dates, times, durations, quantities with units, and ranges. 
+provides portable higher order types for URLs, versions, dates, times, durations, quantities with units, ranges, 
+geographic coordinates, and binary data.
 
 **KD Tag**
 
@@ -176,7 +177,7 @@ An Ki identifier starts with a unicode letter, emoji or underscore (\_) followed
 
 ## Literal Types
 
-KD supports 21 literal types, some of which have subtypes. They are:
+KD supports 22 literal types, some of which have subtypes. They are:
 
 | Type | Description | Examples | Notes |
 | ---- | ----------- | -------- | ----- |
@@ -195,7 +196,8 @@ KD supports 21 literal types, some of which have subtypes. They are:
 | Duration | length of time |  12:74:42, 23days:05:21:23.53, 85ms | See [Duration](#Duration) |
 | Version | Version descriptor | 4.2.5, 5.2-beta, 2.8.5-alpha-2 | See [Version](#Version) |
 | Blob | Bytes encoded in base64 | .blob(sdf789GSfsb2+3324sf2) | See [Blob](#Blob) |
-| Quantity\<U\> | An amount in Units | 23cm, -15mL, 2.5m3, 2.5m³ | see [Quantity](#Quantity) |
+| GeoPoint | GPS coordinates | .geo(37.7749, -122.4194) | See [GeoPoint](#GeoPoint) |
+| Quantity\<U\> | An amount in Units | 23cm, -15mL, 2.5m³, 5.5e(-7)m | see [Quantity](#Quantity) |
 | Range\<T\> | Range for comparables | 2..5, 2.0..<3.5, 2.0<.._ | See [Range](#Range) |
 | List\<T\> | Ordered list | [1 2 3], [4, 5, 6], ['a' 'b' 'c'] | Commas optional; See [List](#List) |
 | Map\<K, V\>  | Set of key=value pairs |  [name="Rufus" color="rust"], ['a'=1, 'c'=3] | Commas optional; See [Map](#Map) |
@@ -278,17 +280,76 @@ ZonedDateTime literals specify a date, time and zone. Zones can be specified wit
 
     Format: yyyy/mm/dd @hh:mm(:ss(.fractional)?)?(-Z | -UTC | [+/-]offset | -KiTZ)
 
-> :bulb: Z and UTF without an offset are equivalent to UTC-0. The canonical representation is Z._ 
+> :bulb: Z and UTC without an offset are equivalent to UTC-0. The canonical representation is Z.
 
 | Example  | Description |
 | ------------- | ------------- |
 | 2005/12/05@05:21:23.532-Z | UTC (no offset) |
 | 2005/12/05@05:21:23.532-UTC | UTC (no offset) |
+| 2005/12/05@05:21:23.532-GMT | UTC (no offset) |
 | 2005/12/05@05:21:23.532-JP/JST | Ki Time Zone (KiTZ) `JP/JST`: Japan Standard Time  |
 | 2005/12/05@05:21:23.532-US/PST | Ki Time Zone (KiTZ) `US/PST`: US Pacific Standard Time  |
+| 2005/12/05@05:21:23.532-DE/CET | Ki Time Zone (KiTZ) `DE/CET`: Germany Central European Time |
 | 2005/12/05@05:21:23.532+2 | UTC+02 offset |
 | 2005/12/05@05:21:23.532-2 | UTC-02 offset |
 | 2005/12/5@05:21:23.532+2:30 | UTC+02:30 offset |
+
+##### Ki Time Zone (KiTZ)
+
+KiTZ provides a standardized set of timezone identifiers using the format `CC/TZ` where `CC` is the ISO 3166-1 alpha-2 country code and `TZ` is the standard timezone abbreviation for that region.
+
+**Common KiTZ Examples:**
+
+| KiTZ ID | Country | Offset | Description |
+| ------- | ------- | ------ | ----------- |
+| US/PST | United States | -08:00 | Pacific Standard Time |
+| US/PDT | United States | -07:00 | Pacific Daylight Time |
+| US/EST | United States | -05:00 | Eastern Standard Time |
+| US/EDT | United States | -04:00 | Eastern Daylight Time |
+| US/CST | United States | -06:00 | Central Standard Time |
+| US/MST | United States | -07:00 | Mountain Standard Time |
+| US/HST | United States | -10:00 | Hawaii Standard Time |
+| US/AKST | United States | -09:00 | Alaska Standard Time |
+| JP/JST | Japan | +09:00 | Japan Standard Time |
+| GB/GMT | United Kingdom | +00:00 | Greenwich Mean Time |
+| GB/BST | United Kingdom | +01:00 | British Summer Time |
+| DE/CET | Germany | +01:00 | Central European Time |
+| DE/CEST | Germany | +02:00 | Central European Summer Time |
+| FR/CET | France | +01:00 | Central European Time |
+| AU/AEST | Australia | +10:00 | Australian Eastern Standard Time |
+| AU/AEDT | Australia | +11:00 | Australian Eastern Daylight Time |
+| AU/AWST | Australia | +08:00 | Australian Western Standard Time |
+| CN/CST | China | +08:00 | China Standard Time |
+| IN/IST | India | +05:30 | India Standard Time |
+| KR/KST | South Korea | +09:00 | Korea Standard Time |
+| BR/BRT | Brazil | -03:00 | Brasília Time |
+| RU/MSK | Russia | +03:00 | Moscow Standard Time |
+| SG/SGT | Singapore | +08:00 | Singapore Time |
+| NZ/NZST | New Zealand | +12:00 | New Zealand Standard Time |
+| NZ/NZDT | New Zealand | +13:00 | New Zealand Daylight Time |
+
+KiTZ supports over 200 timezone identifiers covering all major countries and their regional time zones. See the [Ki Time Zone Specification](https://github.com/kixi-io/Ki.Docs/wiki/Ki-Time-Zone-Specification) for the complete list.
+
+##### KiTZDateTime
+
+Ki also provides a `KiTZDateTime` type that preserves the full timezone identity (not just the offset). This is useful when you need to maintain the semantic meaning of the timezone.
+
+```kotlin
+// Create with KiTZ
+val dt = KiTZDateTime(2024, 3, 15, 14, 30, 0, KiTZ.US_PST)
+
+// Access timezone information
+dt.kiTZ.country      // "United States"
+dt.kiTZ.countryCode  // "US"
+dt.kiTZ.abbreviation // "PST"
+dt.offset            // -08:00
+
+// Convert between timezones (same instant)
+val tokyo = dt.withKiTZ(KiTZ.JP_JST)  // 2024/3/16@7:30:00-JP/JST
+
+// Format as Ki literal
+dt.toString()  // "2024/3/15@14:30:00-US/PST"
+```
 
 <a name="Duration"></a>
 ### Duration
@@ -345,7 +406,7 @@ present, ignoring case. Versions that have qualifiers are sorted below versions 
 qualifier (e.g. 5.2-alpha is lower than 5.2). Qualifiers are sorted by alphabetical ordering (case insensitive), and
 finally the qualifier number, if present, is compared.
 
-#### Examples
+#### Version Examples
 1. 5.2.7
 2. 5-beta
 3. 5.2-alpha
@@ -354,6 +415,105 @@ finally the qualifier number, if present, is compared.
 6. 5-beta1
 7. 5.2-alpha-3
 8. 5.2.7-rc-5
+
+#### Version Convenience Methods
+The Ki API provides several convenience methods for working with versions:
+
+```kotlin
+val v = Version.parse("5.2.3-beta-2")
+
+v.isStable          // false (has qualifier)
+v.isPreRelease      // true
+v.hasQualifier      // true
+v.toShortString()   // "5.2.3-beta-2"
+v.toStable()        // Version(5, 2, 3)
+v.incrementMajor()  // Version(6, 0, 0)
+v.incrementMinor()  // Version(5, 3, 0)
+v.incrementMicro()  // Version(5, 2, 4)
+v.isCompatibleWith(Version.parse("5.0.0"))  // true (same major)
+```
+
+<a name="GeoPoint"></a>
+### GeoPoint
+
+GeoPoint represents geographic coordinates (GPS location) on Earth. It stores latitude, longitude, and an optional altitude with high precision using Dec (BigDecimal).
+
+    Format: .geo(latitude, longitude(, altitude)?)
+
+#### Coordinate System
+- **Latitude**: -90.0 to +90.0 degrees (south to north)
+- **Longitude**: -180.0 to +180.0 degrees (west to east)  
+- **Altitude**: Optional, in meters above WGS84 ellipsoid
+
+#### GeoPoint Examples
+| Example | Description |
+| ------- | ----------- |
+| .geo(37.7749, -122.4194) | San Francisco (latitude, longitude) |
+| .geo(35.6762, 139.6503, 40.0) | Tokyo with altitude (40 meters) |
+| .geo(-33.8688, 151.2093) | Sydney |
+| .geo(0.0, 0.0) | Null Island (origin) |
+| .geo(51.5074, -0.1278) | London |
+| .geo(48.8566, 2.3522) | Paris |
+
+#### GeoPoint Precision
+Coordinates are stored as Dec (BigDecimal) for maximum precision. The default formatting uses 6 decimal places, which provides approximately 0.1 meter accuracy.
+
+#### GeoPoint in KD Tags
+```
+# Location-based data
+office "Headquarters" location=.geo(37.7749, -122.4194)
+
+# Route with waypoints
+route name="City Tour" {
+    waypoint "Start" coords=.geo(37.7749, -122.4194)
+    waypoint "Golden Gate" coords=.geo(37.8199, -122.4783)
+    waypoint "Alcatraz View" coords=.geo(37.8267, -122.4233, 15.0)
+}
+
+# Geo-fenced regions
+regions {
+    region "Downtown" center=.geo(37.7849, -122.4094) radius=2.5km
+    region "Airport" center=.geo(37.6213, -122.3790) radius=5km
+}
+```
+
+#### GeoPoint API Methods
+The Ki API provides several utility methods for GeoPoint:
+
+```kotlin
+val sf = GeoPoint.of(37.7749, -122.4194)
+val tokyo = GeoPoint.of(35.6762, 139.6503, 40.0)
+
+// Distance calculation (Haversine formula)
+val distance = sf.distanceTo(tokyo)  // Returns distance in kilometers
+
+// Bearing calculation
+val bearing = sf.bearingTo(tokyo)    // Returns bearing in degrees (0-360)
+
+// Destination from point
+val dest = sf.destination(100.0, 45.0)  // 100km at 45° bearing
+
+// Hemisphere checks
+sf.isNorthern   // true
+sf.isWestern    // true
+tokyo.isEastern // true
+
+// Altitude handling
+val withAlt = sf.withAltitude(100.0)
+val noAlt = tokyo.withoutAltitude()
+
+// Geographic center of multiple points
+val center = GeoPoint.center(listOf(sf, tokyo))
+
+// Bounding box
+val (sw, ne) = GeoPoint.boundingBox(listOf(sf, tokyo))
+
+// Formatting options
+sf.toString()           // .geo(37.774900, -122.419400)
+sf.toCompactString()    // .geo(37.7749, -122.4194)
+sf.toDecimalDegrees()   // 37.774900°N, 122.419400°W
+sf.toDMS()              // 37°46'29.6"N, 122°25'9.8"W
+```
 
 <a name="Quantity"></a>
 ## Quantity
@@ -380,18 +540,148 @@ A Quantity is an amount of a Unit. KD supports all SI base axes and several popu
 You specify them using standard
 [SI symbols](https://physics.nist.gov/cuu/Units/units.html). There is an exception for
 Liter (L). Due to a conflict with the "L" suffix for long literals, liter is written with
-"LT" or "ℓ" (e.g. 5LT or 5ℓ).
+"LT", "ℓ", or "mL"/"mℓ" for milliliters (e.g. 5LT, 5ℓ, 500mL).
 
 By default Quantities use the high precision Dec type for their value. You can override
 this behavior by adding a :i, :L, :d or :f suffix after the unit type for
 Int, Long, Double or Float.
 
-#### Canonical Form Examples
-1. 23cm
-2. 51.4m3 or 51.4m³
-3. 97LT or 97ℓ
-4. 1000kg or 1_000kg
-5. 142.24km:d # This forces the value to be stored as a Double rather than a Dec
+#### Basic Quantity Examples
+| Example | Description |
+| ------- | ----------- |
+| 23cm | 23 centimeters (Dec) |
+| 51.4m³ or 51.4m3 | 51.4 cubic meters |
+| 97ℓ or 97LT | 97 liters |
+| 1000kg or 1_000kg | 1000 kilograms |
+| 142.24km:d | 142.24 kilometers as Double |
+| 500mℓ or 500mL | 500 milliliters |
+| 25°C or 25dC | 25 degrees Celsius |
+| 300K | 300 Kelvin |
+
+#### Scientific Notation for Quantities
+
+Ki supports two forms of scientific notation for quantities. Standard `+` and `-` operators cannot be used in exponents because they conflict with arithmetic operators in Ki Script (KS) and other expression contexts.
+
+##### Option 1: Parentheses Style
+Use parentheses around the exponent to include a sign:
+
+| Example | Value | Description |
+| ------- | ----- | ----------- |
+| 5.5e(8)km | 5.5 × 10⁸ km | 550 million kilometers |
+| 5.5e(-7)m | 5.5 × 10⁻⁷ m | 550 nanometers |
+| 9.109e(-31)kg | 9.109 × 10⁻³¹ kg | Electron mass |
+| 6.022e(23)mol | 6.022 × 10²³ mol | Avogadro's number |
+| 1.496e(8)km | 1.496 × 10⁸ km | Earth to Sun distance |
+
+##### Option 2: Letter Style (n/p)
+Use `n` for negative exponent, `p` for positive (p is optional for positive):
+
+| Example | Value | Description |
+| ------- | ----- | ----------- |
+| 5.5e8km | 5.5 × 10⁸ km | Positive (no letter needed) |
+| 5.5ep8km | 5.5 × 10⁸ km | Explicit positive with 'p' |
+| 5.5en7m | 5.5 × 10⁻⁷ m | Negative with 'n' |
+| 9.109en31kg | 9.109 × 10⁻³¹ kg | Electron mass |
+
+##### Scientific Notation with Type Specifiers
+Both styles can be combined with type specifiers:
+
+```
+1.5e(8)km:d     # Double
+5.5en7m:f       # Float
+6.022e(23)mol:L # Long (will be converted)
+```
+
+#### Supported Units
+
+**Length Units**
+| Symbol | Name | Factor |
+| ------ | ---- | ------ |
+| nm | nanometer | 10⁻⁹ m |
+| µm | micrometer | 10⁻⁶ m |
+| mm | millimeter | 10⁻³ m |
+| cm | centimeter | 10⁻² m |
+| dm | decimeter | 10⁻¹ m |
+| m | meter | 1 (base) |
+| km | kilometer | 10³ m |
+
+**Area Units**
+| Symbol | Name | Factor |
+| ------ | ---- | ------ |
+| nm², nm2 | square nanometer | 10⁻¹⁸ m² |
+| mm², mm2 | square millimeter | 10⁻⁶ m² |
+| cm², cm2 | square centimeter | 10⁻⁴ m² |
+| m², m2 | square meter | 1 (base) |
+| km², km2 | square kilometer | 10⁶ m² |
+
+**Volume Units**
+| Symbol | Name | Factor |
+| ------ | ---- | ------ |
+| nm³, nm3 | cubic nanometer | 10⁻²⁷ m³ |
+| mm³, mm3 | cubic millimeter | 10⁻⁹ m³ |
+| cm³, cm3 | cubic centimeter | 10⁻⁶ m³ |
+| m³, m3 | cubic meter | 1 (base) |
+| km³, km3 | cubic kilometer | 10⁹ m³ |
+| mℓ, mL | milliliter | 10⁻⁶ m³ |
+| ℓ, LT | liter | 10⁻³ m³ |
+
+**Mass Units**
+| Symbol | Name | Factor |
+| ------ | ---- | ------ |
+| ng | nanogram | 10⁻⁹ g |
+| mg | milligram | 10⁻³ g |
+| cg | centigram | 10⁻² g |
+| g | gram | 1 |
+| kg | kilogram | 10³ g (base for SI) |
+
+**Temperature Units**
+| Symbol | Name | Offset |
+| ------ | ---- | ------ |
+| K | Kelvin | 0 (base) |
+| °C, dC | Celsius | 273.15 |
+
+**Time Units**
+| Symbol | Name | Factor |
+| ------ | ---- | ------ |
+| s | second | 1 (base) |
+| min | minute | 60 s |
+| h | hour | 3600 s |
+| day | day | 86400 s |
+
+**Speed Units**
+| Symbol | Name | Factor |
+| ------ | ---- | ------ |
+| kph | kilometers per hour | 1 (base) |
+| mps | meters per second | 0.277778 kph |
+
+**Density Units**
+| Symbol | Name | Factor |
+| ------ | ---- | ------ |
+| kgpm³, kgpm3 | kg per cubic meter | 1 (base) |
+
+**Other Units**
+| Symbol | Name | Description |
+| ------ | ---- | ----------- |
+| mol | mole | Substance amount |
+| A | ampere | Electric current |
+| cd | candela | Luminous intensity |
+| pH | pH | Dimensionless (acidity) |
+
+#### Quantity Conversion
+Quantities can be converted between compatible units:
+
+```kotlin
+val distance = Quantity.parse("1.496e(8)km")  // Earth to Sun
+val inMeters = distance convertTo Unit.m      // Convert to meters
+
+val temp = Quantity.parse("25°C")
+val inKelvin = temp convertTo Unit.K          // 298.15K
+
+// Arithmetic operations
+val length1 = Quantity(2, Unit.cm)
+val length2 = Quantity(5, Unit.mm)
+println(length1 - length2)  // 15mm (uses smaller unit)
+```
 
 <a name="Range"></a>
 ### Range
@@ -414,31 +704,94 @@ are some examples:
 | 4h..<10h             | `Range<Duration>` >= 4 hours, < 10 hours, (exclusive-right) |
 | 7mm..12cm            | `Range<Quantity>` >= 7mm, <= 12cm, (inclusive)              |
 
+#### Range API Methods
+The Ki API provides utility methods for working with ranges:
+
+```kotlin
+val range = Range.inclusive(1, 10)
+
+5 in range              // true (containment check)
+range.min               // 1
+range.max               // 10
+range.reversed          // false
+range.isOpen            // false
+range.isClosed          // true
+
+// Range operations
+val other = Range.inclusive(5, 15)
+range.overlaps(other)   // true
+range.intersect(other)  // Range(5, 10)
+range.clamp(20)         // 10 (clamps value to range)
+
+// Factory methods
+Range.inclusive(1, 10)  // 1..10
+Range.exclusive(1, 10)  // 1<..<10
+Range.openRight(5)      // 5.._
+Range.openLeft(5)       // _..5
+```
+
 <a name="Blob"></a>
 ### Blob
 
-KTS `Blob` literals are base64 encodings of byte arrays. KD uses standard (canonical) Base64 encoding as specified in
-[RFC 4648](https://tools.ietf.org/html/rfc4648#section-4).
+KTS `Blob` literals are base64 encodings of byte arrays. KD supports both standard (canonical) Base64 encoding as specified in [RFC 4648 §4](https://tools.ietf.org/html/rfc4648#section-4) and URL-safe Base64 as specified in [RFC 4648 §5](https://tools.ietf.org/html/rfc4648#section-5).
 
     Format: .blob(encoding_chars)
 
-#### Examples: Blob Literals
+#### Base64 Variants
+| Variant | Characters | Usage |
+| ------- | ---------- | ----- |
+| Standard | A-Z, a-z, 0-9, +, / | Default output format |
+| URL-safe | A-Z, a-z, 0-9, -, _ | Safe for URLs and filenames |
+
+When parsing, Ki auto-detects which variant is being used. When outputting, standard Base64 is used by default.
+
+#### Blob Examples
 ```
 key .blob(sdf789GSfsb2+3324sf2) name="my key"
+
+# URL-safe Base64 (auto-detected when parsing)
+token .blob(sdf789GSfsb2-3324sf2_abc)
+
 image .blob(
     R3df789GSfsb2edfSFSDF
     uikuikk2349GSfsb2edfS
     vFSDFR3df789GSfsb2edf
 )
+
 upload from="ikayzo.org" data=.blob(
     R3df789GSfsb2edfSFSDF
     uikuikk2349GSfsb2edfS
     vFSDFR3df789GSfsb2edf
 )
+
+# Empty blob
+empty .blob()
 ```
 
-> :bulb: When `Blob` is output from a KD tag or via `Ki.formatBlob(literal)`, it will chunk the date into 60 char 
-> lines terminated by new lines. This output is parsable by the KD parser and `Ki.parseBlob(literal)`.
+> :bulb: When `Blob` is output from a KD tag or via `Ki.formatBlob(literal)`, it will chunk the data into lines for readability when the encoded string exceeds 30 characters. This output is parsable by the KD parser and `Ki.parseBlob(literal)`.
+
+#### Blob API Methods
+```kotlin
+// Create from bytes
+val blob = Blob.of(byteArrayOf(0x48, 0x65, 0x6C, 0x6C, 0x6F))
+
+// Create from string (UTF-8)
+val blob = Blob.of("Hello World!")
+
+// Parse Ki literal
+val blob = Blob.parse(".blob(SGVsbG8gV29ybGQh)")
+
+// Access data
+val bytes = blob.toByteArray()
+val size = blob.size
+val text = blob.decodeToString()
+
+// Output formats
+blob.toBase64()         // Standard Base64
+blob.toBase64UrlSafe()  // URL-safe Base64
+blob.toString()         // Ki literal with standard Base64
+blob.toStringUrlSafe()  // Ki literal with URL-safe Base64
+```
 
 <a name="List"></a>
 ### List
@@ -556,6 +909,15 @@ entry 2005/11/23@10:14:23.253-GMT "Something bad happened" error=true
 # a long line
 mylist "something" "another" true "shoe" 2002/12/13 "rock" \
     "morestuff" "sink" "penny" 12:15:23.425
+
+# GPS location example
+office "San Francisco HQ" location=.geo(37.7749, -122.4194)
+
+# Scientific notation quantity
+star_distance 4.24e(13)km name="Proxima Centauri"
+
+# Electron mass in scientific notation
+particle mass=9.109en31kg name="electron"
    
 # anonymous tag examples
 
@@ -584,8 +946,10 @@ Because of its terse syntax and type inference capabilities, KD is ideally suite
 * Automation scripts
 * UI Layouts (forms, etc.)
 * Log files (formatting and parsing)
+* Geographic/Location Data
+* Scientific Data with Units
 
-KD was designed to be language agnostic. Currently the [JVM implementation](../../Ki.KD-JVM) is in beta 2. It is written in Kotlin with
+KD was designed to be language agnostic. Currently the [JVM implementation](../../Ki.KD-JVM) is in beta. It is written in Kotlin with
 annotations that make it easy to access in Java and other JVM languages such as Scala and JRuby. The [Swift
 implementation](../../Ki.KD-Swift) is in alpha and
 preliminary work has begun on Python and Javascript.
@@ -605,4 +969,3 @@ The following languages were researched during the development of KD for the pur
 | [OGML](http://wwwhome.cs.utwente.nl/~laarman/ogml/) | [TypeScript](https://www.typescriptlang.org/) |
 | [SDL](https://sdlang.org/) (KD's predecessor) | [Dart](https://dart.dev/) |
 | | [Go](https://golang.org/) |
-
