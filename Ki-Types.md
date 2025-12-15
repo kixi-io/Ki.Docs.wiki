@@ -22,6 +22,7 @@ KTS currently supports 21 literal types including data structures with type para
 | Date | simple date | 2005/12/05, 1592/4/8 | See [Date](#Date) |
 | LocalDateTime | local date & time | 2021/12/05@05:21:23.53 | See [LocalDateTime](#LocalDateTime) |
 | ZonedDateTime | date & time w/ zone | 2021/12/05@05:21:23.53+03 | See [ZonedDateTime](#ZonedDateTime) |
+| KiTZDateTime | DateTime w/ named zone | 2021/12/05@05:21:23.53-US/PST | See [KiTZDateTime](#KiTZDateTime) |
 | Duration | length of time |  12:74:42, 23days:05:21:23.53, 85ms | See [Duration](#Duration) |
 | Version | Version descriptor | 4.2.5, 5.2-beta, 2.8.5-alpha-2 | See [Version](#Version) |
 | Blob | Binary Data | .blob(sdf789GSfsb2+3324sf2) | Base64 encoded; See [Blob](#Blob) |
