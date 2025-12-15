@@ -26,6 +26,7 @@ KTS currently supports 21 literal types including data structures with type para
 | Duration | length of time |  12:74:42, 23days:05:21:23.53, 85ms | See [Duration](#Duration) |
 | Version | Version descriptor | 4.2.5, 5.2-beta, 2.8.5-alpha-2 | See [Version](#Version) |
 | Blob | Binary Data | .blob(sdf789GSfsb2+3324sf2) | Base64 encoded; See [Blob](#Blob) |
+| GeoPoint | GPS coordinates | .geo(37.7749, -122.4194) | See [GeoPoint](#GeoPoint) |
 | Quantity\<U\> | An amount in Units | 23cm, -15mL, 2.5m3, 2.5m³ | see [Quantity](#Quantity) |
 | Range\<T\> | Range for comparables | 2..5, 2.0..<3.5, 2.0<.._ | See [Range](#Range) |
 | List\<T\> | Ordered list | [1 2 3], [4, 5, 6], ['a' 'b' 'c'] | Commas optional; See [List](#List) |
@@ -175,6 +176,88 @@ finally the qualifier number, if present, is compared.
 2. 5.0.0-beta-2
 3. 5.2.0-alpha
 4. 5.2.7-rc
+
+<a name="GeoPoint"></a>
+### GeoPoint
+
+GeoPoint represents geographic coordinates (GPS location) on Earth. It stores latitude, longitude, and an optional altitude with high precision using Dec (BigDecimal).
+
+    Format: .geo(latitude, longitude(, altitude)?)
+
+#### Coordinate System
+- **Latitude**: -90.0 to +90.0 degrees (south to north)
+- **Longitude**: -180.0 to +180.0 degrees (west to east)  
+- **Altitude**: Optional, in meters above WGS84 ellipsoid
+
+#### GeoPoint Examples
+| Example | Description |
+| ------- | ----------- |
+| .geo(37.7749, -122.4194) | San Francisco (latitude, longitude) |
+| .geo(35.6762, 139.6503, 40.0) | Tokyo with altitude (40 meters) |
+| .geo(-33.8688, 151.2093) | Sydney |
+| .geo(0.0, 0.0) | Null Island (origin) |
+| .geo(51.5074, -0.1278) | London |
+| .geo(48.8566, 2.3522) | Paris |
+
+#### GeoPoint Precision
+Coordinates are stored as Dec (BigDecimal) for maximum precision. The default formatting uses 6 decimal places, which provides approximately 0.1 meter accuracy.
+
+#### GeoPoint in KD Tags
+```
+# Location-based data
+office "Headquarters" location=.geo(37.7749, -122.4194)
+
+# Route with waypoints
+route name="City Tour" {
+    waypoint "Start" coords=.geo(37.7749, -122.4194)
+    waypoint "Golden Gate" coords=.geo(37.8199, -122.4783)
+    waypoint "Alcatraz View" coords=.geo(37.8267, -122.4233, 15.0)
+}
+
+# Geo-fenced regions
+regions {
+    region "Downtown" center=.geo(37.7849, -122.4094) radius=2.5km
+    region "Airport" center=.geo(37.6213, -122.3790) radius=5km
+}
+```
+
+#### GeoPoint API Methods
+The Ki API provides several utility methods for GeoPoint:
+
+```kotlin
+val sf = GeoPoint.of(37.7749, -122.4194)
+val tokyo = GeoPoint.of(35.6762, 139.6503, 40.0)
+
+// Distance calculation (Haversine formula)
+val distance = sf.distanceTo(tokyo)  // Returns distance in kilometers
+
+// Bearing calculation
+val bearing = sf.bearingTo(tokyo)    // Returns bearing in degrees (0-360)
+
+// Destination from point
+val dest = sf.destination(100.0, 45.0)  // 100km at 45° bearing
+
+// Hemisphere checks
+sf.isNorthern   // true
+sf.isWestern    // true
+tokyo.isEastern // true
+
+// Altitude handling
+val withAlt = sf.withAltitude(100.0)
+val noAlt = tokyo.withoutAltitude()
+
+// Geographic center of multiple points
+val center = GeoPoint.center(listOf(sf, tokyo))
+
+// Bounding box
+val (sw, ne) = GeoPoint.boundingBox(listOf(sf, tokyo))
+
+// Formatting options
+sf.toString()           // .geo(37.774900, -122.419400)
+sf.toCompactString()    // .geo(37.7749, -122.4194)
+sf.toDecimalDegrees()   // 37.774900°N, 122.419400°W
+sf.toDMS()              // 37°46'29.6"N, 122°25'9.8"W
+```
 
 <a name="Quantity"></a>
 ## Quantity
