@@ -316,7 +316,7 @@ duration of an event, intervals, or chronological distances from a reference poi
 | 12ms                      | 12 milliseconds | 
 | 54664ns                   | 54,664 nanoseconds |
 | 3days..5days              | 3 to 5 days (inclusive) |
-| hourRange 1h..<10h        | Between 1 and 10 hours (exclusive-right) |
+| 1h..<10h                  | Between 1 and 10 hours (exclusive-right) |
 
 > :bulb: Notes
 > * Unless you are using a single number with units specified, hours, minutes, and seconds are required. Days and milliseconds are optional.
