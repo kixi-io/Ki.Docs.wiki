@@ -220,7 +220,7 @@ There are four types of Strings in KD. They are:
 | Simple | Single line with escapes | "Hello", "Line1\nLine2" | '\n' will be escaped |
 | Raw | Single line without escapes | @"\files\readme.md", @"whitespace:\t\n" | '\\' and white space "as is" |
 | Block | Multi-line with escapes | """<br/>One<br/>Two<br/>""" | |
-| BlockRaw | Multi-line with no escapes | @"""<br/>newline: \n<br/>slash: \\<br/>""" | Alternative form: \`<br/>newline: \n<br/>slash: \\<br/>\` |
+| BlockRaw | Multi-line with no escapes | @"""<br/>newline: \n<br/>slash: \\<br/>""" |  |
 
 :bulb: Notes
 1. For compatibility with SDL and JavaScript, KD provides an alternate form of BlockRaw that uses a backquote \`...\` rather than @"""...""".
