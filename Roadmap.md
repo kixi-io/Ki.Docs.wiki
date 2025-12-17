@@ -11,3 +11,5 @@ _Rougly by Priority_
 6. KD-.NET
 7. IDE support for Visual Studio
 8. KD-TypeScript
+9. Currency
+10. User defined type extensions
