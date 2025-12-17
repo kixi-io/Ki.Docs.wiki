@@ -13,3 +13,4 @@ _Rougly by Priority_
 8. KD-TypeScript
 9. Currency
 10. User defined type extensions
+11. Regex literal with unified RE standard
