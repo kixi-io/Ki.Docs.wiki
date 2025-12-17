@@ -7,7 +7,7 @@ KD is terser, more expressive and easier to read than equivalent JSON. Let's loo
 **JSON**
 ```
 {
-    "name: "widget",
+    "name": "widget",
     "lowerVersion": [2, 3, 1, "beta", 2],
     "upperVersion": [5, 2, 0, "RC"]
 }
