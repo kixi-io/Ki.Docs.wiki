@@ -223,8 +223,8 @@ There are four types of Strings in KD. They are:
 | BlockRaw | Multi-line with no escapes | @"""<br/>newline: \n<br/>slash: \\<br/>""" |  |
 
 :bulb: Notes
-1. For compatibility with SDL and JavaScript, KD provides an alternate form of BlockRaw that uses a backquote \`...\` rather than @"""...""".
-2. The white space prefix of lines in Block and BlockRaw is truncated if it matches the white space before the closing quotes ("""). Example:
+1. The white space prefix of lines in Block and BlockRaw is truncated if it matches the white space before the closing quotes ("""). Example:
+2. Backquotes were previously allowed as literal strings. That is no longer the case. As of KD v2, backquotes will be used for regular expressions.  
 ```
 myTag text="""
     ABC
