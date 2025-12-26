@@ -198,6 +198,9 @@ KD supports 22 literal types, some of which have subtypes. They are:
 | Version | Version descriptor | 4.2.5, 5.2-beta, 2.8.5-alpha-2 | See [Version](#Version) |
 | Blob | Bytes encoded in base64 | .blob(sdf789GSfsb2+3324sf2) | See [Blob](#Blob) |
 | GeoPoint | GPS coordinates | .geo(37.7749, -122.4194) | See [GeoPoint](#GeoPoint) |
+| Email | Email address | kai@rockets.com, foo.noa@reptilezoo.org | |
+| Grid<T\> | 2D Grid | .coordinate(x=2, y=5), .coordinate(c="A", r=10) | |
+| Coordinate | Grid location | .coordinate(x=2, y=5), .coordinate(c="A", r=10) | |
 | Quantity\<U\> | An amount in Units | 23cm, -15mL, 2.5m³, 5.5e(-7)m | see [Quantity](#Quantity) |
 | Range\<T\> | Range for comparables | 2..5, 2.0..<3.5, 2.0<.._ | See [Range](#Range) |
 | List\<T\> | Ordered list | [1 2 3], [4, 5, 6], ['a' 'b' 'c'] | Commas optional; See [List](#List) |
