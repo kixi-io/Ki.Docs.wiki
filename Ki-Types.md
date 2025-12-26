@@ -27,6 +27,9 @@ KTS currently supports 21 literal types including data structures with type para
 | Version | Version descriptor | 4.2.5, 5.2-beta, 2.8.5-alpha-2 | See [Version](#Version) |
 | Blob | Binary Data | .blob(sdf789GSfsb2+3324sf2) | Base64 encoded; See [Blob](#Blob) |
 | GeoPoint | GPS coordinates | .geo(37.7749, -122.4194) | See [GeoPoint](#GeoPoint) |
+| Email | Email address | kai@rockets.com, foo.noa@reptilezoo.org | |
+| Grid<T\> | 2D Grid | See [Grid](Ki-Data-(KD)#Grid) | See [Grid](#Grid) |
+| Coordinate | Grid location | .coordinate(x=2, y=5), .coordinate(c="A", r=10) | See [Grid & Coordinate](#Grid) |
 | Quantity\<U\> | An amount in Units | 23cm, -15mL, 2.5m3, 2.5m³ | see [Quantity](#Quantity) |
 | Range\<T\> | Range for comparables | 2..5, 2.0..<3.5, 2.0<.._ | See [Range](#Range) |
 | List\<T\> | Ordered list | [1 2 3], [4, 5, 6], ['a' 'b' 'c'] | Commas optional; See [List](#List) |
