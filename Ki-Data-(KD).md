@@ -188,7 +188,7 @@ KD supports 22 literal types, some of which have subtypes. They are:
 | Float | 32b signed float | 123.43F, 123.43f | |
 | Double | 64b signed float | 123.43, 123.43D, 123d, 5.421_523 | Optional underscores for legibility |
 | Dec | 128b+ signed decimal | 123.44BD, 123.44bd | See notes below<sup>*</sup> |
-| Bool | boolean | true, false | |
+| Bool | boolean | true, false, on, off | |
 | URL | URL | https://www.nasa.gov, ldap://ds.example.com:389 | |
 | Date | simple date | 2005/12/05, 1592/4/8 | See [Date](#Date) |
 | LocalDateTime | local date & time | 2021/12/05@05:21:23.53 | See [LocalDateTime](#LocalDateTime) |
@@ -531,6 +531,34 @@ sf.toString()           // .geo(37.774900, -122.419400)
 sf.toCompactString()    // .geo(37.7749, -122.4194)
 sf.toDecimalDegrees()   // 37.774900°N, 122.419400°W
 sf.toDMS()              // 37°46'29.6"N, 122°25'9.8"W
+```
+
+<a name="Grid"></a>
+### Grid &amp; Coordinate
+
+```
+.grid(
+    2   4   6
+    8   10  12
+    14  16  18
+)
+```
+
+Empty cells can be represented with `nil` or `-`:
+```
+.grid(
+    1    2    nil
+    -    5    6
+    7    8    9
+)
+```
+
+Typed grids (optional - type is inferred if not specified):
+```
+.grid<Int>(
+    1  2  3
+    4  5  6
+)
 ```
 
 <a name="Quantity"></a>
