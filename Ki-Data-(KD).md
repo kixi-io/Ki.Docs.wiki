@@ -200,7 +200,7 @@ KD supports 22 literal types, some of which have subtypes. They are:
 | GeoPoint | GPS coordinates | .geo(37.7749, -122.4194) | See [GeoPoint](#GeoPoint) |
 | Email | Email address | kai@rockets.com, foo.noa@reptilezoo.org | |
 | Grid<T\> | 2D Grid | See [Grid](#Grid) | See [Grid](#Grid) |
-| Coordinate | Grid location | .coordinate(x=2, y=5), .coordinate(c="A", r=10) | |
+| Coordinate | Grid location | .coordinate(x=2, y=5), .coordinate(c="A", r=10) | See [Grid & Coordinate](#Grid) |
 | Quantity\<U\> | An amount in Units | 23cm, -15mL, 2.5m³, 5.5e(-7)m | see [Quantity](#Quantity) |
 | Range\<T\> | Range for comparables | 2..5, 2.0..<3.5, 2.0<.._ | See [Range](#Range) |
 | List\<T\> | Ordered list | [1 2 3], [4, 5, 6], ['a' 'b' 'c'] | Commas optional; See [List](#List) |
@@ -534,32 +534,474 @@ sf.toDMS()              // 37°46'29.6"N, 122°25'9.8"W
 ```
 
 <a name="Grid"></a>
-### Grid &amp; Coordinate
+
+### Grids and Coordinates in Ki
+
+Grids and Coordinates are two complementary types in the Ki Type System (KTS) that provide powerful two-dimensional data structures with spreadsheet-style addressing.
+
+#### Overview
+
+**Grid** is a two-dimensional array of values with efficient flat array storage and O(1) access for all operations. Grids support typed and untyped variants, change listeners, and both zero-based (x, y) and spreadsheet-style (A1, B2) addressing.
+
+**Coordinate** represents a position in a grid, supporting two equivalent addressing styles:
+- **Standard notation**: Zero-based `(x, y)` coordinates (programmer-friendly)
+- **Sheet notation**: Letter columns and one-based rows like `A1`, `E8`, `AA100` (spreadsheet-friendly)
+
+---
+
+#### Coordinates
+
+##### Creating Coordinates
+
+Coordinates can be created using either notation style:
+
+```kotlin
+// Standard notation (zero-based)
+val coord1 = Coordinate.standard(x = 0, y = 0)   // Top-left cell
+val coord2 = Coordinate.standard(x = 4, y = 7)   // Fifth column, eighth row
+
+// Sheet notation (letter column, one-based row)
+val coord3 = Coordinate.sheet(c = "A", r = 1)    // Same as (0, 0)
+val coord4 = Coordinate.sheet(c = "E", r = 8)    // Same as (4, 7)
+
+// Both notations refer to the same positions
+coord1 == coord3  // true
+coord2 == coord4  // true
+```
+
+##### Parsing Coordinates
+
+Coordinates can be parsed from strings in multiple formats:
+
+```kotlin
+// Sheet notation parsing
+val a1 = Coordinate.parse("A1")        // (0, 0)
+val e8 = Coordinate.parse("E8")        // (4, 7)
+val aa100 = Coordinate.parse("AA100")  // (26, 99)
+
+// Standard notation parsing
+val origin = Coordinate.parse("0,0")   // (0, 0)
+val cell = Coordinate.parse("4, 7")    // With spaces
+```
+
+##### Ki Literal Format
+
+In KD files, coordinates use a structured literal format:
 
 ```
-.grid(
-    2   4   6
-    8   10  12
-    14  16  18
+// Standard notation
+.coordinate(x=0, y=0)
+.coordinate(x=4, y=7)
+.coordinate(x=0, y=0, z=5)    // With optional z for 3D
+
+// Sheet notation
+.coordinate(c="A", r=1)
+.coordinate(c="E", r=8)
+.coordinate(c="AA", r=100, z=5)
+```
+
+##### Coordinate Properties and Methods
+
+```kotlin
+val coord = Coordinate.parse("E8")
+
+// Access both representations
+coord.x          // 4 (zero-based column)
+coord.y          // 7 (zero-based row)
+coord.column     // "E" (letter column)
+coord.row        // 8 (one-based row number)
+
+// Navigation methods
+coord.right(2)   // Move 2 columns right -> G8
+coord.down(3)    // Move 3 rows down -> E11
+coord.left(1)    // Move 1 column left -> D8
+coord.up(1)      // Move 1 row up -> E7
+
+// String representations
+coord.toSheetNotation()      // "E8"
+coord.toStandardNotation()   // "4,7"
+```
+
+##### Coordinate Ranges
+
+Coordinates can form ranges for iterating over rectangular regions:
+
+```kotlin
+val range = Coordinate.parse("A1")..Coordinate.parse("C3")
+
+// Iterate in reading order (left-to-right, top-to-bottom)
+for (coord in range) {
+    println(coord.toSheetNotation())  // A1, B1, C1, A2, B2, C2, A3, B3, C3
+}
+
+// Range properties
+range.width    // 3
+range.height   // 3
+range.size     // 9
+range.topLeft  // A1
+range.bottomRight  // C3
+```
+
+---
+
+#### Coordinate Examples
+
+##### Example 1: Basic Coordinate Creation
+```
+// KD literal
+cell .coordinate(x=2, y=3)
+```
+```kotlin
+// Kotlin usage
+val cell = Coordinate.standard(2, 3)
+println(cell.toSheetNotation())  // "C4"
+```
+
+##### Example 2: Spreadsheet Reference
+```
+// KD literal
+targetCell .coordinate(c="AA", r=50)
+```
+```kotlin
+// Kotlin usage - multi-letter columns
+val target = Coordinate.sheet("AA", 50)
+println("x=${target.x}, y=${target.y}")  // x=26, y=49
+```
+
+##### Example 3: Coordinate with Z-axis (3D)
+```
+// KD literal for 3D position
+point3d .coordinate(x=10, y=20, z=5)
+```
+```kotlin
+// Kotlin usage
+val point = Coordinate.standard(10, 20, 5)
+println(point.hasZ)  // true
+println(point.z)     // 5
+```
+
+##### Example 4: Coordinate Navigation
+```kotlin
+// Starting from E8, navigate the grid
+val start = Coordinate.parse("E8")
+val cells = listOf(
+    start,
+    start.right(2),     // G8
+    start.down(1),      // E9
+    start.offset(2, 1)  // G9
 )
 ```
 
-Empty cells can be represented with `nil` or `-`:
+---
+
+#### Grids
+
+##### Creating Grids
+
+Grids can be created in several ways:
+
+```kotlin
+// Create with default value (typed grid)
+val intGrid = Grid.of<Int>(10, 10, 0)       // 10x10 grid of zeros
+val strGrid = Grid.of<String>(5, 5, "")     // 5x5 grid of empty strings
+
+// Create with nulls (untyped)
+val nullGrid = Grid.ofNulls<Any>(8, 8)      // 8x8 grid with nulls
+
+// Create from rows
+val dataGrid = Grid.fromRows(
+    listOf(1, 2, 3),
+    listOf(4, 5, 6),
+    listOf(7, 8, 9)
+)
+
+// Create using a builder function
+val computed = Grid.build<Int>(5, 5) { x, y -> x + y }
 ```
+
+##### Ki Literal Format
+
+In KD files, grids use a tabular format:
+
+```
+// Basic untyped grid
+.grid(
+    1    2    3
+    4    5    6
+    7    8    9
+)
+
+// Typed grid
+.grid<Int>(
+    10   20   30
+    40   50   60
+)
+
+// Grid with nil (null) values
 .grid(
     1    2    nil
     -    5    6
     7    8    9
 )
+
+// Note: '-' is shorthand for nil in grids
 ```
 
-Typed grids (optional - type is inferred if not specified):
+##### Accessing Grid Cells
+
+Grids support multiple access styles:
+
+```kotlin
+val grid = Grid.of<Int>(10, 10, 0)
+
+// Standard zero-based (x, y)
+grid[2, 3] = 42
+val value = grid[2, 3]
+
+// Sheet column and one-based row
+grid["C", 4] = 42       // Same cell as (2, 3)
+val same = grid["C", 4]
+
+// Sheet notation string
+grid["C4"] = 42         // Same cell
+val alsoSame = grid["C4"]
+
+// Using Coordinate objects
+val coord = Coordinate.parse("C4")
+grid[coord] = 42
+val stillSame = grid[coord]
 ```
-.grid<Int>(
-    1  2  3
-    4  5  6
+
+##### Row and Column Access
+
+```kotlin
+val grid = Grid.of<Int>(5, 10, 0)
+
+// Row views (lightweight, O(1) creation)
+val row = grid.rows[3]           // Get row 3 as a view
+row[2] = 99                      // Modify through the view
+
+// Column views
+val col = grid.columns["B"]      // Get column B as a view
+val colData = col.toCopy()       // Get a copy of column data
+
+// Set entire rows/columns
+grid.setRow(0, listOf(1, 2, 3, 4, 5))
+grid.setColumn(0, (0 until 10).map { it * 10 })
+```
+
+##### Grid Operations
+
+```kotlin
+val grid = Grid.of<Int>(5, 5, 0)
+
+// Transpose (rows become columns)
+val transposed = grid.transpose()
+
+// Extract a subgrid
+val subgrid = grid.subgrid(startX = 1, startY = 1, subWidth = 3, subHeight = 3)
+
+// Map to transform all values
+val doubled = grid.map { it?.times(2) }
+
+// Find cells matching a condition
+val found = grid.find { it != null && it > 100 }  // Returns Pair<Coordinate, Int?>?
+val allMatches = grid.findAll { it != null && it > 50 }
+
+// Fill operations
+grid.fill(0)           // Fill entire grid
+grid.fillRow(2, 99)    // Fill a specific row
+grid.fillColumn(3, 77) // Fill a specific column
+
+// Iterate with coordinates
+grid.forEachIndexed { x, y, value ->
+    println("($x, $y) = $value")
+}
+```
+
+##### Change Listeners
+
+Grids support change listeners for reactive programming:
+
+```kotlin
+val grid = Grid.of<Int>(10, 10, 0)
+
+grid.addChangeListener(object : GridChangeListener<Int> {
+    override fun onCellChanged(event: CellChangeEvent<Int>) {
+        println("Cell ${event.coordinate.toSheetNotation()} changed: ${event.oldValue} -> ${event.newValue}")
+    }
+
+    override fun onRowChanged(event: RowChangeEvent<Int>) {
+        println("Row ${event.rowIndex} ${event.type}")
+    }
+
+    override fun onBulkChange(event: BulkChangeEvent<Int>) {
+        println("Bulk operation: ${event.type}")
+    }
+})
+```
+
+---
+
+#### Grid Examples
+
+##### Example 1: Typed Integer Grid
+```
+// KD file - explicitly typed grid
+temperatures .grid<Int>(
+    72   75   78   80
+    70   73   76   79
+    68   71   74   77
 )
 ```
+```kotlin
+// Kotlin usage
+val temps = Grid.fromRows(
+    listOf(72, 75, 78, 80),
+    listOf(70, 73, 76, 79),
+    listOf(68, 71, 74, 77)
+)
+val maxTemp = temps.find { it != null && it > 78 }  // Returns (3, 0) -> 80
+```
+
+##### Example 2: Untyped Mixed Grid
+```
+// KD file - untyped grid with mixed values
+data .grid(
+    "Name"     "Age"    "Active"
+    "Alice"    30       true
+    "Bob"      25       false
+    "Carol"    35       true
+)
+```
+```kotlin
+// Kotlin usage - untyped allows any values
+val data = Grid.ofNulls<Any>(3, 4)
+data[0, 0] = "Name"; data[1, 0] = "Age"; data[2, 0] = "Active"
+data[0, 1] = "Alice"; data[1, 1] = 30; data[2, 1] = true
+// ...
+```
+
+##### Example 3: Typed Grid with Nulls (can use `nil` or hyphen "-")
+```
+// KD file - typed grid with null values
+scores .grid<Double>(
+    98.5    87.3    nil
+    92.0    -       88.5
+    -       95.2    91.0
+)
+```
+```kotlin
+// Kotlin usage
+val scores = Grid.ofNulls<Double>(3, 3)
+scores["A1"] = 98.5
+scores["B1"] = 87.3
+// C1 remains null
+scores["A2"] = 92.0
+// B2 remains null
+scores["C2"] = 88.5
+// etc.
+```
+
+##### Example 4: Grid with Quantity Values (Typed)
+```
+// KD file - grid of measurements
+measurements .grid<Quantity>(
+    5.2cm    3.1cm    4.8cm
+    6.0cm    2.5cm    5.5cm
+)
+```
+```kotlin
+// Kotlin usage with quantities
+val measurements = Grid.of<Quantity<*>>(3, 2, Quantity("0cm"))
+measurements[0, 0] = Quantity.parse("5.2cm")
+measurements[1, 0] = Quantity.parse("3.1cm")
+// ...
+```
+
+##### Example 5: Building a Multiplication Table
+```kotlin
+// Programmatic grid creation
+val multiplicationTable = Grid.build<Int>(10, 10) { x, y ->
+    (x + 1) * (y + 1)
+}
+
+// Access: grid[3, 4] returns 20 (4 × 5)
+println(multiplicationTable["D5"])  // 20
+
+// As KD output:
+// .grid<Int>(
+//     1    2    3    4    5    6    7    8    9    10
+//     2    4    6    8    10   12   14   16   18   20
+//     3    6    9    12   15   18   21   24   27   30
+//     ...
+// )
+```
+
+---
+
+#### Using Grids and Coordinates Together
+
+##### Spreadsheet-Style Operations
+
+```kotlin
+// Create a budget grid
+val budget = Grid.of<Double>(4, 12, 0.0)
+
+// Set column headers conceptually (row 0)
+// A=Category, B=Budget, C=Actual, D=Difference
+
+// Set values using sheet notation
+budget["B", 1] = 1000.0   // January budget
+budget["C", 1] = 950.0    // January actual
+budget["D", 1] = budget["B", 1]!! - budget["C", 1]!!  // Calculate difference
+
+// Iterate over a range
+val q1Range = Coordinate.parse("B1")..Coordinate.parse("D3")
+var q1Total = 0.0
+for (coord in q1Range) {
+    budget[coord]?.let { q1Total += it }
+}
+```
+
+#### Data Processing Pipeline
+
+```kotlin
+// Load data grid
+val salesData = Grid.fromRows(
+    listOf(100, 150, 200, 175),
+    listOf(120, 180, 210, 190),
+    listOf(90, 140, 180, 160)
+)
+
+// Find all high-performing cells
+val highSales = salesData.findAll { it != null && it >= 180 }
+for ((coord, value) in highSales) {
+    println("High sales at ${coord.toSheetNotation()}: $value")
+}
+
+// Create a percentage grid
+val maxSale = salesData.data.filterNotNull().maxOfOrNull { it as Int } ?: 1
+val percentages = salesData.map { value ->
+    value?.let { (it.toDouble() / maxSale * 100).toInt() }
+}
+```
+
+---
+
+#### Summary
+
+| Feature | Coordinate | Grid |
+|---------|-----------|------|
+| Purpose | Position reference | 2D data container |
+| Addressing | Both (x,y) and sheet style | Uses Coordinates for access |
+| Typing | N/A | Supports typed (`Grid<Int>`) and untyped |
+| KD Prefix | `.coordinate(...)` | `.grid(...)` or `.grid<Type>(...)` |
+| Nulls | Has `z` as optional | Cells can be null (`nil`) |
+| Iteration | Via ranges | `forEach`, `forEachIndexed`, `map` |
+| Events | N/A | Change listeners |
+
+Together, Grids and Coordinates provide a complete solution for working with two-dimensional data in Ki, whether you're building spreadsheet applications, game boards, data tables, or any other grid-based structure.
 
 <a name="Quantity"></a>
 ## Quantity
@@ -864,27 +1306,6 @@ A KD `Call` is a data representations of a function invocation. It supports posi
 * `rgb(200, 100, 120)`
 * `rgb(200 100 120) # Commas are optional.`
 * `rgb(200, 100, 120, alpha=.5) # positional and named parameters`
-
-<a name="Grid"></a>
-### Grid
-Grids in KD are really just a list of lists made from the values of anonymous children tags. They are an API feature
-rather than a language feature.
-```
-matrix {
-    1  2  3
-    4  5  6
-    7  8  9
-}
-
-grid {
-    1  3  5
-    7  9  11
-}
-
-// In Kotlin you would access the matrix and grid as a list of rows:
-var rows = tag.getChild("matrix").childrenValues as List<List<Int>>
-```
-> :bulb: In the future the Ki.Core library may introduce a generic grid type for use by KD.
 
 ## Comments
 
