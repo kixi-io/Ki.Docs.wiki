@@ -9,8 +9,8 @@ comparison of KD to other declarative languages.
 KD is ideal for uses ranging from build files and object serialization to UI layouts and automation scripts. Its
 [modern type system](Ki-Types), [schema](kd-schema), support for [quantities with SI units](#Quantity), and high 
 precision decimal type make it well suited for apps in areas such as finance and STEM. In addition to data structures, KD
-provides portable higher order types for URLs, versions, dates, times, durations, quantities with units, ranges, 
-geographic coordinates, and binary data.
+provides portable higher order types for URLs, versions, dates, times, email addresses, durations, quantities with units, ranges, 
+optionally typed grids, coordinates, geographic coordinates, and binary data.
 
 **KD Tag**
 
