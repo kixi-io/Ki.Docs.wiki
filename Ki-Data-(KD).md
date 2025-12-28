@@ -69,7 +69,7 @@ The structure of a tag is:
   }
 ```
 
-A tag must have either a name or, in the case of an anonymous tag, a value. All other components are optional. If the name portion is omitted the tag name defaults to the empty string (""). Names and namespaces are identifiers.
+A tag must have either a name or, in the case of an anonymous tag, value(s) and / or attribute(s). All other components are optional. If the name portion is omitted the tag name defaults to the empty string (""). Names and namespaces are identifiers.
 
 For values and child tags, order is significant and duplicates are allowed. For attributes, order is not significant and duplicates are not allowed.
 
@@ -154,14 +154,33 @@ greetings {
 
 > :bulb: Anonymous tags must have at least one value
 
-Anonymous tags must have one or more values. They cannot contain only attributes. This design decision was taken to avoid confusion between a tag with a single value and an anonymous tag containing only one attribute.
+Anonymous tags must be prefixed with a value or attribute. The addition of anonymous tags as a prefix was an addition to KD 2.0. It also allow KD to work well as a simple properties file:
 
+Property file meeting.kd:
 ```
-# Not allowed: An anonymous tag with a single attribute (and no values)...
-size=5
+docname = "End of Year Meeting"
+date = 2005/11/05
+attendies = ["Yuki" "Bill" "Manuel"]
+```
+Output:
+```
+root {
+   docname = "End of Year Meeting"
+   date = 2005/11/05
+   attendies = ["Yuki" "Bill" "Manuel"]
+}
+```
+Access:
+```
+    // Read a KD String, File, URL or Resource 
+    val root = KD.read("""
+        name = jose;
+        age = 25
+    """)
 
-# ...because it could easily be confused with a tag having a single value
-size 5
+    println(root)
+    println(root.getProperty("name")) // "jose"
+    println(root.getProperty("age")) // 25
 ```
 
 ## Identifiers
