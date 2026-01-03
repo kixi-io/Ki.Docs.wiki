@@ -301,7 +301,7 @@ Int, Long, Double or Float.
 5. 142.24km:d # This forces the value to be stored as a Double rather than a Dec
 
 <a name="Range"></a>
-## Range
+### Range
 
 Ranges can be created for all KTS base types (numbers, chars, Strings, etc.) They can be
 inclusive or exclusive on either side. They can also be open on either side. Here are some
@@ -320,7 +320,7 @@ examples:
 | 7.2.5-beta-2.._      | `Range<Version>` >= 7.2.5-beta-2 (inclusive, open-right)    |
 
 <a name="Blob"></a>
-## Blob
+###  Blob
 
 A KTS `Blob` is a byte array, normally represented as a byte array or encoded with 
 [Base64](https://en.wikipedia.org/wiki/Base64) encoding.
@@ -417,25 +417,3 @@ We also improved the exception handling and classes. Finally, we ensured there a
  }
  ```
 
-<a name="List"></a>
-## List
-
-A KTS `List` is an ordered list of KTS `Object`s. Lists can be typed (e.g. `List<Int>`).
-
-    Canonical Form: [obj1, obj2, obj3]
-
-<a name="Map"></a>
-## Map
-
-A KTS `Map` is an unordered dictionary of key-value pairs. Maps can by typed (e.g. 
-`Map<String, Int>`)
-
-    Canonical Form: [key1=val1, key2=val2, key3=val3]
-    
-<a name="Call"></a>
-##  Call
-
-A KTS `Call` is a data representation of a function call (invocation). Calls have positional and named parameters.
-
-    Canonical Form: rgb(200, 120, 100, alpha=.5)
-    
