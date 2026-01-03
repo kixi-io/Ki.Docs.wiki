@@ -121,7 +121,7 @@ The canonical representation is year/month/day. Examples:
 | 2005/12/05@05:21:23.532+2:30 | UTC+02:30 offset |
 
 <a name="KiTZDateTime"></a>
-#### KiTZDateTime
+### KiTZDateTime
 KiTZDateTime literals specify a date, time and KiTZ (named time zone). Zones can be specified with -[KiTZ](https://github.com/kixi-io/Ki.Docs/wiki/Ki-Time-Zone-Specification):
 
     Format: yyyy/mm/dd @hh:mm(:ss(.fractional)?)-KiTZ
@@ -133,7 +133,7 @@ KiTZDateTime literals specify a date, time and KiTZ (named time zone). Zones can
 | 2005/12/05@05:21:23.532-DE/CET | Ki Time Zone (KiTZ) `DE/CET`: Germany Central European Time |
 
 <a name="Duration"></a>
-## Duration
+### Duration
 
 KTS Duration literals represent a length of time, which may be negative. Duration literals
 are useful for expressing the duration of an event, intervals, or chronological distances
