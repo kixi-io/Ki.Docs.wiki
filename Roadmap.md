@@ -3,14 +3,13 @@ shortly.
 
 # TODO List
 _Rougly by Priority_
-1. KD-Python (started)
-2. IDE support for IntelliJ IDEA (started)
+1. KD-Python
+2. IDE support for IntelliJ IDEA (done)
 3. IDE support for Visual Sudio Code
 4. KD-Swift
 5. IDE support for Xcode
 6. KD-.NET
 7. IDE support for Visual Studio
 8. KD-TypeScript
-9. Currency
-10. User defined type extensions
-11. Regex literal with unified RE standard
+9. User defined type extensions
+10. Regex literal with unified RE standard
