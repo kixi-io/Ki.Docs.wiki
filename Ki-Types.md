@@ -319,6 +319,24 @@ examples:
 | 'a'..'f'             | `Range<Char>` >= 'a', <='f' (inclusive)                     |
 | 7.2.5-beta-2.._      | `Range<Version>` >= 7.2.5-beta-2 (inclusive, open-right)    |
 
+<a name="List"></a>
+### List
+
+KD Lists are written in square brackets with space and/or comma separated values. Examples:
+* `[1, 2, 3, 4] # List of Ints`
+* `[5 6 7 8] # Commas are optional`
+* `['a' 'b' 'c'] # List of Chars`
+* `[[1 2] [3 4]] # List of Lists`
+* `friends ["Pedro", "Rika", "Naisha"] type="closest" # Tag with a List value and an attribute`
+
+<a name="Map"></a>
+### Map
+
+KD maps are written in square brackets with entry pairs separated by `=`. Examples:
+* `[Spanish="hola", Fijian="Bula"] # Keys using naked (quoteless) strings`
+* `[Spanish="hola" Fijian="Bula"] # Commas are optional.`
+* `['a'="Ant", 'b'="Bird"] # Keys and values can be any KD type, including Lists and Maps.`
+
 <a name="Blob"></a>
 ###  Blob
 
