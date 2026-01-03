@@ -17,28 +17,28 @@ KTS currently supports 21 literal types including data structures with type para
 | Float | 32b signed float | 123.43F, 123.43f | |
 | Double | 64b signed float | 123.43, 123.43D, 123d, 5.421_523 | Optional underscores for legibility |
 | Dec | 128b+ signed decimal | 123.44BD, 123.44bd | See notes below<sup>*</sup> |
-| Bool | boolean | true, false | |
+| Bool | boolean | true, false, on, off | |
 | URL | URL | https://www.nasa.gov, ldap://ds.example.com:389 | |
 | Date | simple date | 2005/12/05, 1592/4/8 | See [Date](#Date) |
 | LocalDateTime | local date & time | 2021/12/05@05:21:23.53 | See [LocalDateTime](#LocalDateTime) |
-| ZonedDateTime | date & time w/ zone | 2021/12/05@05:21:23.53+03 | See [ZonedDateTime](#ZonedDateTime) |
+| ZonedDateTime | DateTime w/ zone | 2021/12/05@05:21:23.53+03 | See [ZonedDateTime](#ZonedDateTime) |
 | KiTZDateTime | DateTime w/ named zone | 2021/12/05@05:21:23.53-US/PST | See [KiTZDateTime](#KiTZDateTime) |
 | Duration | length of time |  12:74:42, 23days:05:21:23.53, 85ms | See [Duration](#Duration) |
 | Version | Version descriptor | 4.2.5, 5.2-beta, 2.8.5-alpha-2 | See [Version](#Version) |
-| Blob | Binary Data | .blob(sdf789GSfsb2+3324sf2) | Base64 encoded; See [Blob](#Blob) |
+| Blob | Bytes encoded in base64 | .blob(sdf789GSfsb2+3324sf2) | See [Blob](#Blob) |
 | GeoPoint | GPS coordinates | .geo(37.7749, -122.4194) | See [GeoPoint](#GeoPoint) |
 | Email | Email address | kai@rockets.com, foo.noa@reptilezoo.org | |
 | Grid<T\> | 2D Grid | .grid(1 2 3; 40 50 60), .grid\<Int\>(3 6 9) | See [Grid](#Grid) |
-| Coordinate | Grid location | .coordinate(x=2, y=5), .coordinate(c="A", r=10) | See [Grid & Coordinate](Ki-Data-(KD)#Grid) |
-| Quantity\<U\> | An amount in Units | 23cm, -15mL, 2.5m3, 2.5m³ | see [Quantity](#Quantity) |
+| Coordinate | Grid location | .coordinate(x=2, y=5), .coordinate(c="A", r=10) | See [Grid & Coordinate](#Grid) |
+| Quantity\<U\> | An amount in Units | 23cm, -15mL, 2.5m³, 5.5e(-7)m | see [Quantity](#Quantity) |
 | Range\<T\> | Range for comparables | 2..5, 2.0..<3.5, 2.0<.._ | See [Range](#Range) |
 | List\<T\> | Ordered list | [1 2 3], [4, 5, 6], ['a' 'b' 'c'] | Commas optional; See [List](#List) |
-| Map\<K, V\> | Set of key=value pairs |  [name="Rufus" color="rust"], ['a'=1, 'c'=3] | Commas optional; See [Map](#Map) |
+| Map\<K, V\>  | Set of key=value pairs |  [name="Rufus" color="rust"], ['a'=1, 'c'=3] | Commas optional; See [Map](#Map) |
 | Call | Function call | rgb(120, 140, 20, alpha=.5) | Commas optional; See [Call](#Call) | 
+| Snip | Embed content | .snip(../myFile.kd), .snip("https:/kixi.io/KDExample.kd") | See [Snip](#Snip) |
 | nil | Absence of a value | nil, null | |
 
-_<sup>*</sup>For platforms that do not support this level of precision, decimal should
-resolve to the most precise decimal representation possible and produce a warning._
+_<sup>*</sup>For platforms that do not support this level of precision, the implementation should provide a conformant number type.
 
 ### Super Types
 
