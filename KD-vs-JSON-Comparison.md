@@ -249,7 +249,7 @@ This means:
 
 ## References
 
-- [KD Specification](https://kixi.io)
+- [KD Specification](https://github.com/kixi-io/Ki.Docs/wiki/Ki-Data-%28KD%29))
 - [KD Repos](https://github.com/kixi-io)
 - [JSON Specification (RFC 8259)](https://tools.ietf.org/html/rfc8259)
 - [JSON Schema](https://json-schema.org/)
