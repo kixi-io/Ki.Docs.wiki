@@ -196,7 +196,7 @@ An Ki identifier starts with a unicode letter, emoji or underscore (\_) followed
 
 ## Literal Types
 
-KD supports 22 literal types, some of which have subtypes. They are:
+KD supports 26 literal types, some of which have variants. They are:
 
 | Type | Description | Examples | Notes |
 | ---- | ----------- | -------- | ----- |
@@ -225,6 +225,7 @@ KD supports 22 literal types, some of which have subtypes. They are:
 | List\<T\> | Ordered list | [1 2 3], [4, 5, 6], ['a' 'b' 'c'] | Commas optional; See [List](#List) |
 | Map\<K, V\>  | Set of key=value pairs |  [name="Rufus" color="rust"], ['a'=1, 'c'=3] | Commas optional; See [Map](#Map) |
 | Call | Function call | rgb(120, 140, 20, alpha=.5) | Commas optional; See [Call](#Call) | 
+| Snip | Embed content | .snip(../myFile.kd), .snip("https:/kixi.io/KDExample.kd") | See [Snip](#Snip) |
 | nil | Absence of a value | nil, null | |
 
 _<sup>*</sup>For platforms that do not support this level of precision, decimal should resolve to the most precise
@@ -1317,6 +1318,88 @@ KD maps are written in square brackets with entry pairs separated by `=`. Exampl
 * `[Spanish="hola", Fijian="Bula"] # Keys using naked (quoteless) strings`
 * `[Spanish="hola" Fijian="Bula"] # Commas are optional.`
 * `['a'="Ant", 'b'="Bird"] # Keys and values can be any KD type, including Lists and Maps.`
+
+<a name="Snip">
+### Snip
+
+This update adds new types and literals. Most notably, the `.snip(path)` literal. Snip allows KD files to import content from local files or URLs (with security precautions). The imported file's root will replace the `.snip(path)` with the imported content.
+
+We also improved the exception handling and classes. Finally, we ensured there are no known bugs. Between Ki.Core-JVM and Ki.KD-JVM, which are the reference libraries for all compliant implementations, **we have over 1,400 unit and integration tests**.
+
+---
+
+ A Snip is a reference to an external KD document that gets expanded inline during parsing.
+ 
+ Snips enable modular KD documents by allowing one document to include content from another.
+ When a KD document containing a snip is parsed, the referenced file is loaded and its
+ root tag is inserted in place of the snip.
+ 
+ ## Ki Literal Format
+ ```
+ .snip(path/to/file)              # Relative path (auto-appends .kd)
+ .snip(../components/button)      # Parent directory reference
+ .snip("path with spaces/file")   # Quoted for special characters
+ .snip(config.yaml)               # Explicit extension (no .kd added)
+ .snip(https://example.com/comp)  # URL reference
+ .snip(../toggles, expand=true)   # Insert only children of root tag
+ ```
+ 
+ ## Path Resolution
+ - Paths are always relative to the containing KD file
+ - Use forward slashes (`/`) regardless of platform
+ - The `.kd` extension is auto-appended if no extension is present
+ - Absolute paths are supported but may pose security risks
+ 
+ ## Unquoted Path Characters
+ Unquoted paths may only contain:
+ - Alphanumeric characters (a-z, A-Z, 0-9)
+ - Forward slash (`/`)
+ - Hyphen (`-`)
+ - Underscore (`_`)
+ - Period (`.`)
+ - Colon (`:`) - for URL schemes like `https://`
+ 
+ Paths containing spaces, parentheses, or other special characters must be quoted.
+ 
+ ## Expand Mode
+ By default, the entire root tag from the snipped file is inserted. With `expand=true`,
+ only the children of the root tag are inserted (the root tag itself is discarded).
+ 
+ ## Example
+ **File: main.kd**
+ ```
+ app {
+     header {
+         .snip(components/navbar)
+     }
+     content {
+         .snip(pages/home, expand=true)
+     }
+ }
+ ```
+ 
+ **File: components/navbar.kd**
+ ```
+ navbar {
+     logo "MyApp"
+     menu { item "Home"; item "About" }
+ }
+ ```
+ 
+ **Result after expansion:**
+ ```
+ app {
+     header {
+         navbar {
+             logo "MyApp"
+             menu { item "Home"; item "About" }
+         }
+     }
+     content {
+         # Children of pages/home.kd root inserted here
+     }
+ }
+ ```
 
 <a name="Call"></a>
 ### Call
