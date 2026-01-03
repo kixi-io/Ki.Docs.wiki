@@ -230,10 +230,11 @@ This means:
 - 📅 Working with dates, times, durations extensively
 - 📏 Scientific/engineering data with units
 - 💰 Financial data with currencies
+- ◽️ Space efficiency without sacrificing readability is important
 - 🧩 Modular document composition needed
 - 🏷️ Semantic markup with annotations/namespaces
 - 📊 Grid/tabular data is common
-- 🎼 Composing documents to manage document size and complexity
+- 🎼 Composing documents to manage document size and complexity is important
 
 ### Favor JSON When:
 - 🌐 Web APIs and browser interop required
