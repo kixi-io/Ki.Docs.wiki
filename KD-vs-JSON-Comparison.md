@@ -171,6 +171,8 @@ This means:
 - ✅ Minimal learning curve
 - ✅ Easy to implement parsers
 
+Note: KD.Light is underway. It will address the issues mentioned above when a lean version of KD is required (e.g. embedded code).
+
 ### 3. Standardization
 
 | Standard | Description |
@@ -239,8 +241,8 @@ This means:
 ### Favor JSON When:
 - 🌐 Web APIs and browser interop required
 - 🔌 Integrating with existing JSON-based systems
-- 📚 Team familiarity is important. KD is emerging.
-- ⚡ Maximum parsing performance needed
+- 📚 Team familiarity is important. KD is stable but emerging.
+- ⚡ Maximum parsing performance needed. Note: KD.Light is underway. It has a faster parser.
 - 🔧 Rich tooling ecosystem required
 - 📋 JSON Schema validation needed - Note: KD Schema is underway
 - 🗄️ Storing in JSON-native databases
