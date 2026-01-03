@@ -238,7 +238,7 @@ This means:
 ### Favor JSON When:
 - 🌐 Web APIs and browser interop required
 - 🔌 Integrating with existing JSON-based systems
-- 📚 Team familiarity is important
+- 📚 Team familiarity is important. KD is emerging.
 - ⚡ Maximum parsing performance needed
 - 🔧 Rich tooling ecosystem required
 - 📋 JSON Schema validation needed - Note: KD Schema is underway
