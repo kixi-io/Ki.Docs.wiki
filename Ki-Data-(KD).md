@@ -1319,7 +1319,7 @@ KD maps are written in square brackets with entry pairs separated by `=`. Exampl
 * `[Spanish="hola" Fijian="Bula"] # Commas are optional.`
 * `['a'="Ant", 'b'="Bird"] # Keys and values can be any KD type, including Lists and Maps.`
 
-<a name="Snip">
+<a name="Snip"></a>
 ### Snip
 
 This update adds new types and literals. Most notably, the `.snip(path)` literal. Snip allows KD files to import content from local files or URLs (with security precautions). The imported file's root will replace the `.snip(path)` with the imported content.
