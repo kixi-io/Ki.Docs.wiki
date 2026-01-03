@@ -30,6 +30,8 @@ Additional advantages include:
 6. Higher precision numbers: Ki's Decimal type is 128 bits. This is often necessary in financial and scientific domains.
 7. XML-style namespaces
 
+For more details and advice on when to use KD or JSON: [KD vs JSON](KD-vs-JSON-Comparison)
+
 # Q: Is KD a replacement for XML?
 
 No. XML is an excellent format for marking up documents, describing metadata, mixing tags in free form text, and many
