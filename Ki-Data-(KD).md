@@ -196,7 +196,7 @@ An Ki identifier starts with a unicode letter, emoji or underscore (\_) followed
 
 ## Literal Types
 
-KD supports 26 literal types, some of which have variants. They are:
+KD supports 27 literal types, some of which have variants. They are:
 
 | Type | Description | Examples | Notes |
 | ---- | ----------- | -------- | ----- |
@@ -228,8 +228,7 @@ KD supports 26 literal types, some of which have variants. They are:
 | Snip | Embed content | .snip(../myFile.kd), .snip("https:/kixi.io/KDExample.kd") | See [Snip](#Snip) |
 | nil | Absence of a value | nil, null | |
 
-_<sup>*</sup>For platforms that do not support this level of precision, decimal should resolve to the most precise
-decimal representation possible and produce a warning._
+_<sup>*</sup>For platforms that do not support this level of precision the implementation should provide a conformant number type._
 
 > :bulb: See [Ki Types](Ki-Types) for more details on the type system including super types
 
