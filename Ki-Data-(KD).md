@@ -1318,6 +1318,14 @@ KD maps are written in square brackets with entry pairs separated by `=`. Exampl
 * `[Spanish="hola" Fijian="Bula"] # Commas are optional.`
 * `['a'="Ant", 'b'="Bird"] # Keys and values can be any KD type, including Lists and Maps.`
 
+<a name="Call"></a>
+### Call
+
+A KD `Call` is a data representations of a function invocation. It supports positional and named parameters. Examples:
+* `rgb(200, 100, 120)`
+* `rgb(200 100 120) # Commas are optional.`
+* `rgb(200, 100, 120, alpha=.5) # positional and named parameters`
+
 <a name="Snip"></a>
 ### Snip
 
@@ -1399,14 +1407,6 @@ We also improved the exception handling and classes. Finally, we ensured there a
      }
  }
  ```
-
-<a name="Call"></a>
-### Call
-
-A KD `Call` is a data representations of a function invocation. It supports positional and named parameters. Examples:
-* `rgb(200, 100, 120)`
-* `rgb(200 100 120) # Commas are optional.`
-* `rgb(200, 100, 120, alpha=.5) # positional and named parameters`
 
 ## Comments
 
