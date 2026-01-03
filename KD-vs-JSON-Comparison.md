@@ -176,7 +176,7 @@ This means:
 | Standard | Description |
 |----------|-------------|
 | [RFC 8259](https://tools.ietf.org/html/rfc8259) | JSON specification |
-| [JSON Schema](https://json-schema.org/) | Validation & documentation |
+| [JSON Schema](https://json-schema.org/) | Validation & documentation - Note: KD Schema is underway. |
 | [JSON Patch](https://tools.ietf.org/html/rfc6902) | Document modification |
 | [JSON Pointer](https://tools.ietf.org/html/rfc6901) | Value addressing |
 | [JSON-LD](https://json-ld.org/) | Linked data |
