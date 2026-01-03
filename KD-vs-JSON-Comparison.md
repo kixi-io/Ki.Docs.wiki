@@ -6,7 +6,7 @@ A comprehensive comparison of KD (Ki Data) format and JSON, highlighting the str
 
 ### 1. Rich Literal Types
 
-KD has native support for 23+ literal types that JSON must encode as strings:
+KD has native support for 27 literal types that JSON must encode as strings:
 
 | Type | KD Example | JSON Equivalent |
 |------|------------|-----------------|
