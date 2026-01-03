@@ -1,15 +1,18 @@
-KD-JVM beta 1 was released on Aug 9, 2020. It is feature complete. Beta 2, which includes KD Schema, will be released
-shortly.
+KD-JVM 2.2.0 was released on Jan 2nd, 2026. It's feature complete. We've begun work on KD Schema. 
 
 # TODO List
-_Rougly by Priority_
+1. _Rougly by Priority_
+1. IDE support for IntelliJ IDEA (done)
+1. KD-Swift
+1. IDE support for Xcode
+1. KD-Go
+1. IDE support for IntelliJ GoLand
 1. KD-Python
-2. IDE support for IntelliJ IDEA (done)
-3. IDE support for Visual Sudio Code
-4. KD-Swift
-5. IDE support for Xcode
-6. KD-.NET
-7. IDE support for Visual Studio
-8. KD-TypeScript
-9. User defined type extensions
-10. Regex literal with unified RE standard
+1. IDE support for IntelliJ PyCharm
+1. KD-.NET (C#)
+1. IDE support for Visual Studio
+1. KD-TypeScript
+1. KD-Rust
+1. KD-Ruby
+1. User defined type extensions
+1. Regex literal with unified RE standard
