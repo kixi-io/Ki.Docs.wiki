@@ -14,5 +14,5 @@
 [KD-JVM Repo](https://github.com/kixi-io/Ki.KD-JVM)<br/>
 [Core-JVM Repo](https://github.com/kixi-io/Ki.Core-JVM)<br/>
 <br/>
-**Issues & Features**<br/>
-[Pivotal Tracker](https://www.pivotaltracker.com/n/projects/2462351) &nearr;
+**Issues**<br/>
+[Issue Tracker](https://github.com/orgs/kixi-io/discussions)
