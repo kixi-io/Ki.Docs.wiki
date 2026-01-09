@@ -115,12 +115,12 @@ KD-.NET requires C# 5.0. There are currently no plans to provide support for ear
 
 <span style="color:rgb(20,90,20)">We are happy to help! :smile:</span> Please post questions here:
 
-| Library | Description | Issues |
-| ------- | ----------- | ------ |
-| [KD](../../Ki.KD-JVM) | The KD language and library | [Message Board](../../Ki.KD-JVM/issues) |
-| [Core](../../Ki.Core-JVM) | Ki.Types &amp; utilities | [Message Board](../../Ki.Core-JVM/issues) |
+| Library | Description | Issues | Discussion |
+| ------- | ----------- | ------ | ---------- |
+| [KD](../../Ki.KD-JVM) | The KD language and library | [Issues](../../Ki.KD-JVM/issues) | [Discussions](https://github.com/orgs/kixi-io/discussions) |
+| [Core](../../Ki.Core-JVM) | Ki.Types &amp; utilities | [Issues](../../Ki.Core-JVM/issues) | [Discussions](https://github.com/orgs/kixi-io/discussions) |
 
-Bugs and feature requests can be posted directly to [Pivotal Tracker](https://www.pivotaltracker.com/n/projects/2462351).
+Bugs and feature requests can be posted directly to [GitHub Issues](https://github.com/kixi-io/Ki.Docs/issues).
 
 # Q: Are the KD libraries thread-safe?
 
@@ -175,4 +175,4 @@ Additionally, KD was designed to cleanly map to and from XML. This is not true f
 <a name="contribution"></a>
 # Q: I want to contribute to KD. Who do I talk to?
 
-<span style="color:rgb(20,90,20)">Great!</span> You can [start a discussion](../../Ki.Docs/issues) in the forum, post an issue or feature request to [Pivotal Tracker](https://www.pivotaltracker.com/n/projects/2462351), or submit a pull request to a [repo](https://github.com/kixi-io).
+<span style="color:rgb(20,90,20)">Great!</span> You can [start a discussion](https://github.com/orgs/kixi-io/discussions) in the forum, post an issue or feature request to [GitHub Issues](https://github.com/kixi-io/Ki.Docs/issues), or submit a pull request to a [repo](https://github.com/kixi-io).
