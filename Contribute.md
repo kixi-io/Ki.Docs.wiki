@@ -10,4 +10,4 @@ and writing unit tests to implementing KD for a new language / platform:
 
 ## Implementations
 [KD-JVM release 2.2.0](https://github.com/kixi-io/Ki.KD-JVM) (Kotlin, Java, Scala, etc.) is feature
-complete. We have leads spinning up implementations for Go and Swift. Our team is actively looking for leads to take on Python, TypeScript, Rust, .NET (C3) and Ruby.
+complete. We have leads spinning up implementations for Go and Swift. Our team is actively looking for leads to take on Python, TypeScript, Rust, .NET (C#) and Ruby.
