@@ -1,4 +1,5 @@
-![KD Schema Diagram](https://github.com/kixi-io/Ki.Docs/blob/master/KD_Schema_Diagram.png)
+
+![KD Schema Diagram](https://github.com/user-attachments/assets/4cc81e4f-112a-49b6-9b97-cafa25b20800)
 
 ## Introduction
 KD Schema (KDS) defines KD document structures. It is simple to express and easy to
