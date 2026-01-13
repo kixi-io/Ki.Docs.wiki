@@ -1,6 +1,6 @@
 ## Introduction
 
-<img align="right" src="https://avatars2.githubusercontent.com/u/60582888?s=88&v=4" alt="Ki Logo">Ki Data (KD) is a
+<img align="right" src="https://github.com/user-attachments/assets/fe0753fd-1000-45d6-bde5-1462678af444" alt="Ki Logo">Ki Data (KD) is a
 simple and concise declarative language used to describe typed values, ranges, lists, maps, trees and
 grids. Although XML is an excellent format for marking up documents and embedding tags in free-form text, it can be
 cumbersome for expressing basic data structures. KD is designed to be readable at a glance. See the [FAQ](FAQ) for a
