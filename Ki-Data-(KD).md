@@ -14,9 +14,13 @@ optionally typed grids, coordinates, geographic coordinates, and binary data.
 
 **KD Tag**
 
+![Anatomy of a Tag](https://github.com/user-attachments/assets/5b3c94af-dc36-4b72-8722-e241dd7a8fd0)
+
 ![Anatomy of a Tag](https://github.com/kixi-io/Ki.Docs/blob/master/KD_Diagram.png)
 
 **Examples**
+
+![KD IntelliJ Plugin](https://github.com/user-attachments/assets/496ef43b-8ba2-4a28-aa24-35ee12a830f5)
 
 ![Anatomy of a Tag](https://github.com/kixi-io/Ki.Docs/blob/master/KD_Intellij_Plugin.png)
 
