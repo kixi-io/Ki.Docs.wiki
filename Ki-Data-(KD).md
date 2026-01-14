@@ -406,7 +406,7 @@ duration of an event, intervals, or chronological distances from a reference poi
 | -00:02:30                 | 2 hours and 30 minutes ago |
 | -2day:00:04:00            | About 2 days ago |
 | 15days                    | 15 days |
-| hours 16h                 | 16 hours |
+| 16h                       | 16 hours |
 | 23min                     | 23 minutes |
 | 2.5min # =150s            | 2.5 minutes |
 | 15s                       | 15 seconds |
